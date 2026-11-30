@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<xmi:XMI xmlns:xmi="http://www.omg.org/spec/XMI/20131001" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:Blocks="http://www.eclipse.org/papyrus/sysml/1.6/SysML/Blocks" xmlns:ConstraintBlocks="http://www.eclipse.org/papyrus/sysml/1.6/SysML/ConstraintBlocks" xmlns:ModelElements="http://www.eclipse.org/papyrus/sysml/1.6/SysML/ModelElements" xmlns:PortsAndFlows="http://www.eclipse.org/papyrus/sysml/1.6/SysML/PortsAndFlows" xmlns:Requirements="http://www.eclipse.org/papyrus/sysml/1.6/SysML/Requirements" xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" xmlns:uml="http://www.eclipse.org/uml2/5.0.0/UML" xmi:version="20131001" xsi:schemaLocation="http://www.eclipse.org/papyrus/sysml/1.6/SysML/Blocks http://www.eclipse.org/papyrus/sysml/1.6/SysML#//blocks http://www.eclipse.org/papyrus/sysml/1.6/SysML/ConstraintBlocks http://www.eclipse.org/papyrus/sysml/1.6/SysML#//constraintblocks http://www.eclipse.org/papyrus/sysml/1.6/SysML/ModelElements http://www.eclipse.org/papyrus/sysml/1.6/SysML#//modelelements http://www.eclipse.org/papyrus/sysml/1.6/SysML/PortsAndFlows http://www.eclipse.org/papyrus/sysml/1.6/SysML#//portsandflows http://www.eclipse.org/papyrus/sysml/1.6/SysML/Requirements http://www.eclipse.org/papyrus/sysml/1.6/SysML#//requirements">
+<xmi:XMI xmi:version="20131001" xmlns:xmi="http://www.omg.org/spec/XMI/20131001" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:Blocks="http://www.eclipse.org/papyrus/sysml/1.6/SysML/Blocks" xmlns:ConstraintBlocks="http://www.eclipse.org/papyrus/sysml/1.6/SysML/ConstraintBlocks" xmlns:ModelElements="http://www.eclipse.org/papyrus/sysml/1.6/SysML/ModelElements" xmlns:PortsAndFlows="http://www.eclipse.org/papyrus/sysml/1.6/SysML/PortsAndFlows" xmlns:Requirements="http://www.eclipse.org/papyrus/sysml/1.6/SysML/Requirements" xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" xmlns:uml="http://www.eclipse.org/uml2/5.0.0/UML" xsi:schemaLocation="http://www.eclipse.org/papyrus/sysml/1.6/SysML/Blocks http://www.eclipse.org/papyrus/sysml/1.6/SysML#//blocks http://www.eclipse.org/papyrus/sysml/1.6/SysML/ConstraintBlocks http://www.eclipse.org/papyrus/sysml/1.6/SysML#//constraintblocks http://www.eclipse.org/papyrus/sysml/1.6/SysML/ModelElements http://www.eclipse.org/papyrus/sysml/1.6/SysML#//modelelements http://www.eclipse.org/papyrus/sysml/1.6/SysML/PortsAndFlows http://www.eclipse.org/papyrus/sysml/1.6/SysML#//portsandflows http://www.eclipse.org/papyrus/sysml/1.6/SysML/Requirements http://www.eclipse.org/papyrus/sysml/1.6/SysML#//requirements">
   <uml:Model xmi:id="_MqWNkOPxEfGg8KH2-CF6mA" name="VxCPS">
     <packageImport xmi:type="uml:PackageImport" xmi:id="_MzMAgePxEfGg8KH2-CF6mA">
       <importedPackage xmi:type="uml:Model" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#_0"/>
@@ -9,28 +9,28 @@
     </packageImport>
     <packagedElement xmi:type="uml:Package" xmi:id="_UiM6oOPxEfGg8KH2-CF6mA" name="Requirements">
       <ownedComment xmi:type="uml:Comment" xmi:id="_6ua2QORuEfGD2PzXPcaESg" annotatedElement="_AaHtQORNEfGD2PzXPcaESg">
-        <body>price = 1.2(BOM + 1000) &lt; 5113.20 ⇔ BOM &lt; 3261 eur&#13;
+        <body>price = 1.2(BOM + 1000) &lt; 5113.20 ⇔ BOM &lt; 3261 eur&#xD;
 . Current BOM = 929 + 334 + 2·999 = 3261 eur</body>
       </ownedComment>
       <ownedComment xmi:type="uml:Comment" xmi:id="_Mz14oORxEfGjsdib3d454A" annotatedElement="_BQApEORxEfGjsdib3d454A">
-        <body>The turner is the only resource that can invert pieces&#13;
+        <body>The turner is the only resource that can invert pieces&#xD;
 </body>
       </ownedComment>
       <ownedComment xmi:type="uml:Comment" xmi:id="_bvA3cORxEfGjsdib3d454A" annotatedElement="_XpkzcORuEfGD2PzXPcaESg">
-        <body>Fixing a field error costs eur&#13;
-1,000,000&#13;
+        <body>Fixing a field error costs eur&#xD;
+1,000,000&#xD;
 </body>
       </ownedComment>
       <ownedComment xmi:type="uml:Comment" xmi:id="_t2OeYOc4EfGMO7H8UnEinw" annotatedElement="_rhacMORQEfGD2PzXPcaESg">
-        <body>Design hypothesis: fast belts. -&gt; To be confirmed after POOSL analysis: Needs to be &gt;=30.2s makespan reduction to offset the 378eur price, and energy &lt;=2.0Mj (PR-01)&#13;
+        <body>Design hypothesis: fast belts. -> To be confirmed after POOSL analysis: Needs to be >=30.2s makespan reduction to offset the 378eur price, and energy &lt;=2.0Mj (PR-01)&#xD;
 </body>
       </ownedComment>
       <ownedComment xmi:type="uml:Comment" xmi:id="_DUproOmmEfGozJ-Gjk-2WA" annotatedElement="_AaHtQORNEfGD2PzXPcaESg">
-        <body>Faster components reduce makespan but raise BOM (BR-01.1) and energy (PR-01).&#13;
+        <body>Faster components reduce makespan but raise BOM (BR-01.1) and energy (PR-01).&#xD;
 </body>
       </ownedComment>
       <ownedComment xmi:type="uml:Comment" xmi:id="_Ed6ZwOmmEfGozJ-Gjk-2WA" annotatedElement="_AaHtQORNEfGD2PzXPcaESg">
-        <body>Reference makespan 270.96 s, inverted tops and normal bottoms&#13;
+        <body>Reference makespan 270.96 s, inverted tops and normal bottoms&#xD;
 </body>
       </ownedComment>
       <packagedElement xmi:type="uml:Class" xmi:id="_8WSvoORFEfGD2PzXPcaESg" name="xCPS requirements" isAbstract="true">
@@ -43,6 +43,8 @@
           <nestedClassifier xmi:type="uml:Class" xmi:id="_LG-jcORLEfGD2PzXPcaESg" name="Piece collision"/>
           <nestedClassifier xmi:type="uml:Class" xmi:id="_VhUbYORLEfGD2PzXPcaESg" name="Belt containmnet"/>
           <nestedClassifier xmi:type="uml:Class" xmi:id="_jl6-kORLEfGD2PzXPcaESg" name="Turner interlock"/>
+          <nestedClassifier xmi:type="uml:Class" xmi:id="_WAk2cOyfEfGjK68NFd5ymA" name="Gantry Arm Collision"/>
+          <nestedClassifier xmi:type="uml:Class" xmi:id="_sTqeAOyfEfGjK68NFd5ymA" name="Piece Handling"/>
         </nestedClassifier>
         <nestedClassifier xmi:type="uml:Class" xmi:id="_pSTr4ORGEfGD2PzXPcaESg" name="Performance requirements" isAbstract="true">
           <nestedClassifier xmi:type="uml:Class" xmi:id="_4RjgIORLEfGD2PzXPcaESg" name="Batch energy"/>
@@ -82,7 +84,7 @@
         <body>Omitted (not used): belt 6, index table 1, switches 1/4/5, sensors 6/7, stopper 7</body>
       </ownedComment>
       <ownedComment xmi:type="uml:Comment" xmi:id="_2Xe6gOTXEfGHHe_n3jyJ4w" annotatedElement="_ISfQgOR1EfGjsdib3d454A">
-        <body>Current config: NormalBelt (all 5), NormalIndexTable, 2× NormalGantryArm. BOM = 929 + 334 + 2*999 = 3,261 eur → price = 5,113.20 eur = defaultPrice . Belt price covers the full belt set; all belts share one speed class.&#13;
+        <body>Current config: NormalBelt (all 5), NormalIndexTable, 2× NormalGantryArm. BOM = 929 + 334 + 2*999 = 3,261 eur → price = 5,113.20 eur = defaultPrice . Belt price covers the full belt set; all belts share one speed class.&#xD;
 </body>
       </ownedComment>
       <packagedElement xmi:type="uml:Class" xmi:id="_7kSfkOR0EfGjsdib3d454A" name="xCPS" useCase="_Fm6VIOPzEfGr5_9O2LRA1g _muz_kOPyEfGr5_9O2LRA1g _69Q14OPyEfGr5_9O2LRA1g">
@@ -156,7 +158,7 @@
       </packagedElement>
       <packagedElement xmi:type="uml:Class" xmi:id="_D_9EUOR1EfGjsdib3d454A" name="ManufacturingModule">
         <ownedComment xmi:type="uml:Comment" xmi:id="_AqQf8OTaEfGHHe_n3jyJ4w" annotatedElement="_XdQfoeR3EfGjsdib3d454A _aOOLYOR3EfGjsdib3d454A">
-          <body>Sensors and stoppers detect/stop pieces on belts - no piece flow through them&#13;
+          <body>Sensors and stoppers detect/stop pieces on belts - no piece flow through them&#xD;
 </body>
         </ownedComment>
         <ownedAttribute xmi:type="uml:Property" xmi:id="_HhbxkuR2EfGjsdib3d454A" name="belt1" type="_ISfQgOR1EfGjsdib3d454A" aggregation="composite" association="_HhZ8YOR2EfGjsdib3d454A">
@@ -516,7 +518,7 @@
         <ownedRule xmi:type="uml:Constraint" xmi:id="_H4-v4ObcEfGP-dqCs_iRcA" name="Constraint5">
           <specification xmi:type="uml:OpaqueExpression" xmi:id="_H4_-AObcEfGP-dqCs_iRcA" name="constraintSpec">
             <language>Natural language</language>
-            <body>BOM = Arm + Belt + Table&#13;
+            <body>BOM = Arm + Belt + Table&#xD;
 </body>
           </specification>
         </ownedRule>
@@ -819,7 +821,7 @@
   <PortsAndFlows:FullPort xmi:id="_zhHE8OwXEfG-0uJH-J03oA" base_Port="_n6tY0OTgEfGHHe_n3jyJ4w"/>
   <PortsAndFlows:FullPort xmi:id="_1v0_QOwXEfG-0uJH-J03oA" base_Port="_H9qC0OTfEfGHHe_n3jyJ4w"/>
   <PortsAndFlows:FullPort xmi:id="_3AWL8OwXEfG-0uJH-J03oA" base_Port="_L_SsQOTfEfGHHe_n3jyJ4w"/>
-<Blocks:NestedConnectorEnd xmi:id="_YkzDeO41TwmNKU60QCtnjQ" base_Element="_zmhoZhTBQCurA8LQZMyzeQ" propertyPath="_HhbxkuR2EfGjsdib3d454A" base_ConnectorEnd="_zmhoZhTBQCurA8LQZMyzeQ"/>
+  <Blocks:NestedConnectorEnd xmi:id="_YkzDeO41TwmNKU60QCtnjQ" base_Element="_zmhoZhTBQCurA8LQZMyzeQ" propertyPath="_HhbxkuR2EfGjsdib3d454A" base_ConnectorEnd="_zmhoZhTBQCurA8LQZMyzeQ"/>
   <Blocks:NestedConnectorEnd xmi:id="_AQnsi_E1QICXMgcXotG3VQ" base_Element="_al42nGP4Tti54TltJdfeFQ" propertyPath="_HhbxkuR2EfGjsdib3d454A" base_ConnectorEnd="_al42nGP4Tti54TltJdfeFQ"/>
   <Blocks:NestedConnectorEnd xmi:id="_5Gb4H4tyTZueVys4dqk8AA" base_Element="_rs_5nrisSainCXJ-WDlcGw" propertyPath="_CuWAkeR3EfGjsdib3d454A" base_ConnectorEnd="_rs_5nrisSainCXJ-WDlcGw"/>
   <Blocks:NestedConnectorEnd xmi:id="_aR1D37v5T2yBpEra1JOZNQ" base_Element="_msPrl18gQ867QEJgrZclUQ" propertyPath="_CuWAkeR3EfGjsdib3d454A" base_ConnectorEnd="_msPrl18gQ867QEJgrZclUQ"/>
@@ -855,4 +857,6 @@
   <Blocks:NestedConnectorEnd xmi:id="_NreDcOEKTTi0JFYVDUDUmg" base_Element="_S40UAt3rTguMkiNASsRWYQ" propertyPath="_FeRnAuR2EfGjsdib3d454A" base_ConnectorEnd="_S40UAt3rTguMkiNASsRWYQ"/>
   <Blocks:NestedConnectorEnd xmi:id="_BcPSvJ9BQzyr2BpqR6c16g" base_Element="_CfuTb1eVQZOxVIXzgLe7VQ" propertyPath="_7cC3ouR2EfGjsdib3d454A" base_ConnectorEnd="_CfuTb1eVQZOxVIXzgLe7VQ"/>
   <Blocks:NestedConnectorEnd xmi:id="_WvIzF80bRI-5NTfDcMqmQg" base_Element="_ldn4MUg-QQWr6gXHEvA3eQ" propertyPath="_FeRnAuR2EfGjsdib3d454A" base_ConnectorEnd="_ldn4MUg-QQWr6gXHEvA3eQ"/>
+  <Requirements:Requirement xmi:id="_WA5mkOyfEfGjK68NFd5ymA" base_NamedElement="_WAk2cOyfEfGjK68NFd5ymA" id="SR-04" text="The gantry arms must never collide with each other" base_Class="_WAk2cOyfEfGjK68NFd5ymA"/>
+  <Requirements:Requirement xmi:id="_sTxLsOyfEfGjK68NFd5ymA" base_NamedElement="_sTqeAOyfEfGjK68NFd5ymA" id="SR-05" text="Tops and Bottoms must not be dropped or misaligned" base_Class="_sTqeAOyfEfGjK68NFd5ymA"/>
 </xmi:XMI>
