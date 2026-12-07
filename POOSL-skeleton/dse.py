@@ -120,12 +120,12 @@ def computeProfit(mks, a, b, i, a1, a2):
     DEFAULT_MAKESPAN = 270.96
 
     # TODO: Make an aspect model of the profit calculation here
-    bom = computeBOM(b, i, a1, a2) # bill-of-material of this configuration
-    selling_price = 0              # selling price of this configuration
-    sales_volume = 0               # expected sales volume
-    profit = 0                     # expected profit
+    bom = computeBOM(b, i, a1, a2)                                                                 # bill-of-material of this configuration
+    selling_price = 1.2*(bom + 1000)                                                               # selling price of this configuration
+    sales_volume = max(0, 1500 + 2 * (5113.20-selling_price) + 25 * (DEFAULT_MAKESPAN - mks))      # expected sales volume
+    profit = sales_volume * (selling_price - bom)                                                  # expected profit
 
-    return (profit, selling_price, sales_volume, bom)    
+    return (profit, selling_price, sales_volume, bom)   
 
 #####################################################################################
 # Modification of things below at your own risk!
