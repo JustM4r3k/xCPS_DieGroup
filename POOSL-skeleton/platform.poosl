@@ -1,0 +1,765 @@
+import "parameters.poosl"
+
+cluster class Platform(p : ModelParameters)
+ports
+    trace
+    platform
+instances
+    fl : PieceFlow(p := p)
+    b1 : Belt(p := p, id := 1)
+    b2 : Belt(p := p, id := 2)
+    b3 : Belt(p := p, id := 3)
+    b4 : Belt(p := p, id := 4)
+    b5 : Belt(p := p, id := 5)
+    sa : StorageArea()
+    g1 : Gantry(p := p, id := 1)
+    g2 : Gantry(p := p, id := 2)
+    s1 : Stopper(p := p, id := 1)
+    s2 : Stopper(p := p, id := 2)
+    s3 : Stopper(p := p, id := 3)
+    s4 : Stopper(p := p, id := 4)
+    s5 : Stopper(p := p, id := 5)
+    s6 : Stopper(p := p, id := 6)
+    t1 : Turner(p := p, id := 1)
+    i2 : IndexTable(p := p, id := 2)
+    sw2 : Switch(p := p, id := 2)
+    sw3 : Switch(p := p, id := 3)
+    pp : PickAndPlace(p := p, id := 1)
+    lc : LifecycleProcess()
+channels
+    { fl.flow, g1.flow, g2.flow, sw2.flow, sw3.flow }
+    { fl.mv, b1.movement, b2.movement, b3.movement, b4.movement, b5.movement, s1.movement, s2.movement, s3.movement,
+        s4.movement, s5.movement, s6.movement }
+    { sa.sa, g1.sa, g2.sa }
+    { trace, fl.trace, b1.trace, b2.trace, b3.trace, b4.trace, b5.trace, g1.trace, g2.trace, s1.trace, s2.trace,
+        s3.trace, s4.trace, s5.trace, s6.trace, t1.trace, i2.trace, sw2.trace, sw3.trace, pp.trace }
+    { platform, lc.plf, fl.plf, b1.platform, b2.platform, b3.platform, b4.platform, b5.platform, g1.platform,
+        g2.platform, s1.platform, s2.platform, s3.platform, s4.platform, s5.platform, s6.platform, t1.platform,
+        i2.platform, sw2.platform, sw3.platform, pp.platform }
+
+/*
+ * The flow of pieces over the belts is influenced by the belts, the gantry arms, the switches and the stoppers.
+ * This flow process models these interactions and provides sensor activations to the application layer.
+ */
+process class PieceFlow(p : ModelParameters)
+ports
+    trace
+    flow
+    plf
+    mv
+messages
+    // Tracing
+    trace!event(Real, String)
+    // Internal API
+    flow?start(Integer, Integer) // invoked by the Gantry process
+    flow?putPieceOnIdx(Integer, Integer) // Invoked by the Switch(2) process; pid, type
+    flow?toOutput(Integer) // Invoked by the Switch(3) process
+    // Messages to the application layer:
+    plf!await1(Integer, Integer) // piece id, type
+    plf!await2(Integer, Integer)
+    plf!await4(Integer, Integer)
+    plf!pass5(Integer, Integer)
+    plf!await8(Integer, Integer)
+    plf!pass20(Integer, Integer)
+    // Dedicated internal interface to the belts and stoppers:
+    mv!transport(Integer, Integer, Integer, Integer, String) // product id, piece type, belt id, distance in mm, tracing attributes
+    mv?transportDone(Integer, Integer, Integer) // product id, piece type, belt id
+    mv!canPass(Integer)
+variables
+
+init
+    initialize()()
+methods
+    initialize()() | |
+        receive()()
+
+    receive()() | pid : Integer, type : Integer |
+        flow?start(pid, type);
+        par
+            if type == 1 then
+                doInvertedTopFlow(pid)()
+            else if type == 2 then
+                doBottomFlow(pid)()
+            fi fi
+        and
+            receive()()
+        rap
+
+    doInvertedTopFlow(pid : Integer)() | i : Integer, type : Integer, beltId : Integer |
+        // Transport over belt 1
+        mv!transport(pid, 1, 1, p pp tr_ungrab_s5, "type=top,traj=tr_ungrab_s5");
+        mv?transportDone(i, type, beltId | (i == pid) & (type == 1) & (beltId == 1));
+        // Transport over belt 2
+        mv!canPass(5);
+        mv!transport(pid, 1, 2, p pp tr_s5_w1, "type=top,traj=tr_s5_w1");
+        mv?transportDone(i, type, beltId | (i == pid) & (type == 1) & (beltId == 2));
+        abort
+            delay 0.00001;
+            {
+                new(Console) writeLine("MODELING ERROR: application cannot receive await1");
+                new(Observer) register halt
+            }
+        with (plf!await1(pid, 1));
+        trace!event(currentTime, "name=sensor_01,event=await,type=top");
+        mv!transport(pid, 1, 2, p pp tr_w1_s1, "type=top,traj=tr_w1_s1");
+        mv?transportDone(i, type, beltId | (i == pid) & (type == 1) & (beltId == 2));
+        mv!canPass(1);
+        mv!transport(pid, 1, 2, p pp tr_s1_w2, "type=top,traj=tr_s1_w2");
+        mv?transportDone(i, type, beltId | (i == pid) & (type == 1) & (beltId == 2));
+        abort
+            delay 0.000001;
+            {
+                new(Console) writeLine("MODELING ERROR: application cannot receive await2");
+                new(Observer) register halt
+            }
+        with (plf!await2(pid, 1));
+        trace!event(currentTime, "name=sensor_02,event=await,type=top");
+        mv!transport(pid, 1, 2, p pp tr_w2_s2, "type=top,traj=tr_w2_s2");
+        mv?transportDone(i, type, beltId | (i == pid) & (type == 1) & (beltId == 2));
+        mv!canPass(2);
+        mv!transport(pid, 1, 2, p pp tr_s2_w4, "type=top,traj=tr_s2_w4");
+        mv?transportDone(i, type, beltId | (i == pid) & (type == 1) & (beltId == 2));
+        abort
+            delay 0.000001;
+            {
+                new(Console) writeLine("MODELING ERROR: application cannot receive await4");
+                new(Observer) register halt
+            }
+        with (plf!await4(pid, 1));
+        trace!event(currentTime, "name=sensor_04,event=await,type=top");
+        mv!transport(pid, 1, 2, p pp tr_w4_s3, "type=top,traj=tr_w4_s3");
+        mv?transportDone(i, type, beltId | (i == pid) & (type == 1) & (beltId == 2));
+        mv!canPass(3);
+        mv!transport(pid, 1, 2, p pp tr_s3_p5, "type=top,traj=tr_s3_p5");
+        mv?transportDone(i, type, beltId | (i == pid) & (type == 1) & (beltId == 2));
+        abort
+            delay 0.000001;
+            {
+                new(Console) writeLine("MODELING ERROR: application cannot receive pass5");
+                new(Observer) register halt
+            }
+        with (plf!pass5(pid, 1));
+        trace!event(currentTime, "name=sensor_05,event=pass,type=top");
+        // Here we model transportation past the switch 2
+        abort
+            mv!transport(pid, 1, 2, p pp tr_p5_b3, "type=top,traj=tr_p5_b3");
+            mv?transportDone(i, type, beltId | (i == pid) & (type == 1) & (beltId == 2))
+        with (
+            flow?putPieceOnIdx(i, type | (i == pid) & (type == 1));
+            {
+                new(Console) writeLine("MODELING ERROR: top pushed on index table 2");
+                new(Observer) register halt
+            }
+        );
+        // Transport over belt 3
+        mv!transport(pid, 1, 3, p pp tr_b3_s4, "type=top,traj=tr_b3_s4");
+        mv?transportDone(i, type, beltId | (i == pid) & (type == 1) & (beltId == 3));
+        abort
+            delay 0.000001;
+            {
+                new(Console) writeLine("MODELING ERROR: application cannot receive await8");
+                new(Observer) register halt
+            }
+        with (plf!await8(pid, 1));
+        trace!event(currentTime, "name=sensor_08,event=await,type=top")
+
+    doBottomFlow(pid : Integer)() | i : Integer, type : Integer, beltId : Integer |
+        // Transport over belt 1
+        mv!transport(pid, 2, 1, p pp tr_ungrab_s5, "type=bottom,traj=tr_ungrab_s5");
+        mv?transportDone(i, type, beltId | (i == pid) & (type == 2) & (beltId == 1));
+        // Transport over belt 2
+        mv!canPass(5);
+        mv!transport(pid, 2, 2, p pp tr_s5_w1, "type=bottom,traj=tr_s5_w1");
+        mv?transportDone(i, type, beltId | (i == pid) & (type == 2) & (beltId == 2));
+        abort
+            delay 0.000001;
+            {
+                new(Console) writeLine("MODELING ERROR: application cannot receive await1");
+                new(Observer) register halt
+            }
+        with (plf!await1(pid, 2));
+        trace!event(currentTime, "name=sensor_01,event=await,type=bottom");
+        mv!transport(pid, 2, 2, p pp tr_w1_s1, "type=bottom,traj=tr_w1_s1");
+        mv?transportDone(i, type, beltId | (i == pid) & (type == 2) & (beltId == 2));
+        mv!canPass(1);
+        mv!transport(pid, 2, 2, p pp tr_s1_w2, "type=bottom,traj=tr_s1_w2");
+        mv?transportDone(i, type, beltId | (i == pid) & (type == 2) & (beltId == 2));
+        abort
+            delay 0.000001;
+            {
+                new(Console) writeLine("MODELING ERROR: application cannot receive await2");
+                new(Observer) register halt
+            }
+        with (plf!await2(pid, 2));
+        trace!event(currentTime, "name=sensor_02,event=await,type=bottom");
+        mv!transport(pid, 2, 2, p pp tr_w2_s2, "type=bottom,traj=tr_w2_s2");
+        mv?transportDone(i, type, beltId | (i == pid) & (type == 2) & (beltId == 2));
+        mv!canPass(2);
+        mv!transport(pid, 2, 2, p pp tr_s2_w4, "type=bottom,traj=tr_s2_w4");
+        mv?transportDone(i, type, beltId | (i == pid) & (type == 2) & (beltId == 2));
+        abort
+            delay 0.000001;
+            {
+                new(Console) writeLine("MODELING ERROR: application cannot receive await4");
+                new(Observer) register halt
+            }
+        with (plf!await4(pid, 2));
+        trace!event(currentTime, "name=sensor_04,event=await,type=bottom");
+        mv!transport(pid, 2, 2, p pp tr_w4_s3, "type=bottom,traj=tr_w4_s3");
+        mv?transportDone(i, type, beltId | (i == pid) & (type == 2) & (beltId == 2));
+        mv!canPass(3);
+        mv!transport(pid, 2, 2, p pp tr_s3_p5, "type=bottom,traj=tr_s3_p5");
+        mv?transportDone(i, type, beltId | (i == pid) & (type == 2) & (beltId == 2));
+        abort
+            delay 0.000001;
+            {
+                new(Console) writeLine("MODELING ERROR: application cannot receive pass5");
+                new(Observer) register halt
+            }
+        with (plf!pass5(pid, 2));
+        trace!event(currentTime, "name=sensor_05,event=pass,type=bottom");
+        // Here we model a 30s time window to shove the bottom onto the index table
+        // a large window because the app mauy have to wait to claim index table 2
+        // because of earlier pieces on the table
+        abort
+            delay 30;
+            {
+                new(Console) writeLine("MODELING ERROR: bottom not pushed on index table 2");
+                new(Observer) register halt
+            }
+        with (flow?putPieceOnIdx(i, type | (i == pid) & (type == 2)));
+        flow?toOutput(i | i == pid);
+        doAssembledPieceFlow(pid)()
+
+    doAssembledPieceFlow(pid : Integer)() | i : Integer, type : Integer, beltId : Integer |
+        mv!transport(pid, 3, 4, p pp tr_sw3_b5, "type=product,traj=tr_sw3_b5");
+        mv?transportDone(i, type, beltId | (i == pid) & (type == 3) & (beltId == 4));
+        mv!transport(pid, 3, 5, p pp tr_b5_p20, "type=product,traj=tr_b5_p20");
+        mv?transportDone(i, type, beltId | (i == pid) & (type == 3) & (beltId == 5));
+        abort
+            delay 0.000001;
+            {
+                new(Console) writeLine("MODELING ERROR: application cannot receive pass20");
+                new(Observer) register halt
+            }
+        with (plf!pass20(pid, 3));
+        trace!event(currentTime, "name=sensor_20,event=pass,type=product")
+
+/*
+ * Model for a physical belt.
+ */
+process class Belt(p : ModelParameters, id : Integer)
+ports
+    trace
+    platform
+    movement
+messages
+    // Tracing:
+    trace!registerResource(String, Real, Boolean, String)
+    trace!claim(Real, Real, String, Real, Real, String)
+    trace!registerSignal(String, String, String)
+    trace!set(String, Real)
+    // API:
+    platform?enableBelt(Integer)
+    platform?disableBelt(Integer)
+    platform?waitUntilMoving(Integer)
+    platform!getBeltEnergy(Real)
+    // Internal interface from the PieceFlow process
+    movement?transport(Integer, Integer, Integer, Integer, String) // product id, piece type, belt id, distance in mm, tracing attributes
+    movement!transportDone(Integer, Integer, Integer) // product id, piece type, belt id
+variables
+    enabled : Boolean
+    tStart : Real
+    energy : Real
+init
+    initialize()()
+methods
+    initialize()()
+        enabled := true;
+        tStart := currentTime;
+        energy := 0.0;
+        trace!registerResource("Belt" + id printString, 1.0, false, "name=Belt_" + id printString);
+        trace!registerSignal("speed" + id printString, "gauge", "name=Belt_" + id printString + "_speed");
+        trace!set("speed" + id printString, p pp beltSpeed);
+        par
+            receiveOnOffPower()()
+        and
+            receiveTransport()()
+        and
+            receiveIsRunning()()
+        rap
+
+    receiveOnOffPower()() | bid : Integer |
+        sel
+            platform?enableBelt(bid | bid == id);
+            trace!set("speed" + id printString, p pp beltSpeed);
+            if !enabled then
+                tStart := currentTime
+            fi;
+            enabled := true
+        or
+            platform?disableBelt(bid | bid == id);
+            trace!set("speed" + id printString, 0.0);
+            if enabled then
+                energy := energy + (currentTime - tStart) * p pp beltPower
+            fi;
+            enabled := false
+        or
+            platform!getBeltEnergy(energy)
+        les;
+        receiveOnOffPower()()
+
+    receiveIsRunning()() | bid : Integer |
+        platform?waitUntilMoving(bid | (bid == id) & (enabled));
+        receiveIsRunning()()
+
+    receiveTransport()() | bid : Integer, type : Integer, pid : Integer, dist : Integer, tracingInfo : String |
+        movement?transport(pid, type, bid, dist, tracingInfo | bid == id);
+        par
+            doTransport(pid, type, dist, tracingInfo)()
+        and
+            receiveTransport()()
+        rap
+
+    doTransport(pid : Integer, type : Integer, dist : Integer, tracingInfo : String)() | t0 : Real,
+            remainingTime : Real, fragCnt : Integer |
+        remainingTime := dist asReal / p pp beltSpeed;
+        fragCnt := 1;
+        while remainingTime > 0.0 do
+            [enabled] t0 := currentTime;
+            abort
+                (
+                    delay remainingTime;
+                    {remainingTime := 0.0}
+                )
+            with (
+                [!enabled] {remainingTime := remainingTime - (currentTime - t0)};
+                if remainingTime > 0.0 then
+                    trace!claim(t0, currentTime, "Belt" + id printString, 0.25, 0.0, "name=Transport,pid=" + pid
+                        printString + "," + tracingInfo + ",frag=" + fragCnt printString);
+                    fragCnt := fragCnt + 1
+                fi
+            )
+        od;
+        trace!claim(t0, currentTime, "Belt" + id printString, 0.25, 0.0, "name=Transport,pid=" + pid printString + "," +
+            tracingInfo + ",frag=" + fragCnt printString);
+        movement!transportDone(pid, type, id)
+
+/*
+ * Model of the Storage area to avoid collisions between Gantry arms.
+ */
+process class StorageArea()
+ports
+    sa
+messages
+    // Internal platform interface, used by the Gantry processes
+    sa?claim()
+    sa?release()
+variables
+
+init
+    receive()()
+methods
+    receive()()
+        sa?claim();
+        sa?release();
+        receive()()
+
+/*
+ * A model of a Gantry arm.
+ */
+process class Gantry(p : ModelParameters, id : Integer)
+ports
+    trace
+    platform
+    flow
+    sa
+messages
+    // Tracing:
+    trace!registerResource(String, Real, Boolean, String)
+    trace!claim(Real, Real, String, Real, Real, String)
+    // Starting a piece flow
+    flow!start(Integer, Integer)
+    // Collision avoidance on storage area (SA)
+    // SA is claimed when an arm moves towards the SA and grabs a piece.
+    // SA is released again when the arm moves away from the SA towards a belt.
+    sa!claim()
+    sa!release()
+    // API:
+    platform?loadTop(Integer, Integer)
+    platform!loadTopDone(Integer, Integer)
+    platform?loadBottom(Integer, Integer)
+    platform!loadBottomDone(Integer, Integer)
+    platform?storeProduct(Integer, Integer)
+    platform!storeProductBeltFree(Integer, Integer)
+    platform!storeProductDone(Integer, Integer)
+    platform!getGantryEnergy(Integer, Real)
+variables
+    pos : GantryPosition
+    energy : Real
+init
+    initialize()()
+methods
+    initialize()()
+        trace!registerResource("Gantry" + id printString, 1.0, false, "name=Gantry_" + id printString);
+        if id == 1 then
+            pos := new(GantryPosition) home1
+        fi;
+        if id == 2 then
+            pos := new(GantryPosition) home2
+        fi;
+        energy := 0.0;
+        doMoves()()
+
+    /*
+     * A Gantry arm is either at home position (y==0 and z==0), or AtBelt1 (x==105 and z==180) or AtBelt5 (x==500 and z==180)
+     */
+    doMoves()() | i : Integer, pid : Integer |
+        sel
+            platform?loadTop(i, pid | i == id);
+            if ((pos x = 105) & (pos z = 180)) then // AtBelt1
+                move(new(GantryPosition) beforeBelt1, pid, "MoveBeforeBelt1")()
+            else if ((pos x = 500) & (pos z = 180)) then // AtBelt5
+                move(new(GantryPosition) beforeBelt5, pid, "MoveBeforeBelt5")()
+            fi fi;
+            sa!claim();
+            move(p ap aboveTop(pid), pid, "MoveAboveTop")();
+            move(p ap atTop(pid), pid, "MoveAtTop", 0.2)(); // FIXME: the VxCPS model seems to have a delay moving between Above and At
+            grab(pid)();
+            move(p ap aboveTop(pid), pid, "MoveAboveTop", 0.2)(); // FIXME: the VxCPS model seems to have a delay moving between Above and At
+            move(new(GantryPosition) beforeBelt1, pid, "MoveBeforeBelt1")();
+            sa!release();
+            move(new(GantryPosition) atBelt1, pid, "MoveAtBelt1")();
+            ungrab(pid)();
+            flow!start(pid, 1);
+            platform!loadTopDone(id, pid);
+            doMoves()()
+        or
+            platform?loadBottom(i, pid | i == id);
+            if ((pos x = 105) & (pos z = 180)) then // AtBelt1
+                move(new(GantryPosition) beforeBelt1, pid, "MoveBeforeBelt1")()
+            else if ((pos x = 500) & (pos z = 180)) then // AtBelt5
+                move(new(GantryPosition) beforeBelt5, pid, "MoveBeforeBelt5")()
+            fi fi;
+            sa!claim();
+            move(p ap aboveBottom(pid), pid, "MoveAboveBottom")();
+            move(p ap atBottom(pid), pid, "MoveAtBottom", 0.2)(); // FIXME: the VxCPS model seems to have a delay moving between Above and At
+            grab(pid)();
+            move(p ap aboveBottom(pid), pid, "MoveAboveBottom", 0.2)(); // FIXME: the VxCPS model seems to have a delay moving between Above and At
+            move(new(GantryPosition) beforeBelt1, pid, "MoveBeforeBelt1")();
+            sa!release();
+            move(new(GantryPosition) atBelt1, pid, "MoveAtBelt1")();
+            ungrab(pid)();
+            flow!start(pid, 2);
+            platform!loadBottomDone(id, pid);
+            doMoves()()
+        or
+            platform?storeProduct(i, pid | i == id);
+            if ((pos x = 105) & (pos z = 180)) then // AtBelt1
+                move(new(GantryPosition) beforeBelt1, pid, "MoveBeforeBelt1")();
+                move(new(GantryPosition) beforeBelt5, pid, "MoveBeforeBelt5")();
+                move(new(GantryPosition) atBelt5, pid, "MoveAtBelt5")()
+            else if ((pos x = 500) & (pos y = 105)) then // AtBelt5
+                skip
+            else
+                move(new(GantryPosition) beforeBelt5, pid, "MoveBeforeBelt5")();
+                move(new(GantryPosition) atBelt5, pid, "MoveAtBelt5")()
+            fi fi;
+            grab(pid)();
+            move(new(GantryPosition) beforeBelt5, pid, "MoveBeforeBelt5")();
+            platform!storeProductBeltFree(id, pid);
+            sa!claim();
+            move(p ap aboveProduct(pid), pid, "MoveAboveProduct")();
+            move(p ap atProduct(pid), pid, "MoveAtProduct", 0.2)(); // FIXME: the VxCPS model seems to have a delay moving between Above and At
+            ungrab(pid)();
+            move(p ap aboveProduct(pid), pid, "MoveAboveProduct", 0.2)(); // FIXME: the VxCPS model seems to have a delay moving between Above and At
+            move(new(GantryPosition) beforeBelt5, pid, "MoveBeforeBelt5")();
+            sa!release();
+            move(new(GantryPosition) atBelt5, pid, "MoveAtBelt5")();
+            platform!storeProductDone(id, pid);
+            doMoves()()
+        or
+            platform!getGantryEnergy(id, energy)
+        les
+
+    move(gp : GantryPosition, pid : Integer, action : String)()
+        move(gp, pid, action, 0.0)()
+
+    move(gp : GantryPosition, pid : Integer, action : String, extraDelay : Real)() | t0 : Real |
+        t0 := currentTime;
+        if id == 1 then
+            delay pos timeTo(gp, p pp arm1SpeedX, p pp arm1SpeedY, p pp arm1SpeedZ) + extraDelay
+        else if id == 2 then
+            delay pos timeTo(gp, p pp arm2SpeedX, p pp arm2SpeedY, p pp arm2SpeedZ) + extraDelay
+        fi fi;
+        pos := gp;
+        if id == 1 then
+            energy := energy + (currentTime - t0) * p pp arm1Power
+        else if id == 2 then
+            energy := energy + (currentTime - t0) * p pp arm2Power
+        fi fi;
+        trace!claim(t0, currentTime, "Gantry" + id printString, 1.0, 0.0, "name=" + action + ",pid=" + pid printString +
+            ",resource=" + "Gantry_" + id printString)
+
+    grab(pid : Integer)() | t0 : Real |
+        t0 := currentTime;
+        delay 0.5;
+        trace!claim(t0, currentTime, "Gantry" + id printString, 1.0, 0.0, "name=Grab,pid=" + pid printString +
+            ",resource=" + "Gantry_" + id printString)
+
+    ungrab(pid : Integer)() | t0 : Real |
+        t0 := currentTime;
+        delay 1.0;
+        trace!claim(t0, currentTime, "Gantry" + id printString, 1.0, 0.0, "name=Ungrab,pid=" + pid printString +
+            ",resource=" + "Gantry_" + id printString)
+
+/*
+ * A model of a Stopper arm
+ */
+process class Stopper(p : ModelParameters, id : Integer)
+ports
+    trace
+    platform
+    movement
+messages
+    trace!registerResource(String, Real, Boolean, String)
+    trace!claim(Real, Real, String, Real, Real, String)
+    platform?stop(Integer, Integer)
+    platform?go(Integer, Integer)
+    // Internal interface for the PieceFlow process
+    movement?canPass(Integer)
+variables
+    canPass : Boolean
+init
+    initialize()()
+methods
+    initialize()()
+        trace!registerResource("Stopper" + id printString, 1.0, false, "name=Stopper_" + id printString);
+        canPass := true;
+        receive()()
+
+    receive()() | i : Integer, pid : Integer |
+        sel
+            movement?canPass(i | (i == id) & canPass)
+        or
+            platform?go(i, pid | i == id);
+            move(pid, "Disable", true)()
+        or
+            platform?stop(i, pid | i == id);
+            move(pid, "Enable", false)()
+        les;
+        receive()()
+
+    move(pid : Integer, action : String, canP : Boolean)() | t0 : Real |
+        t0 := currentTime;
+        delay 0.03;
+        canPass := canP;
+        trace!claim(t0, currentTime, "Stopper" + id printString, 1.0, 0.0, "name=" + action + ",pid=" + pid printString
+            + ",resource=Stopper_" + id printString)
+
+/*
+ * A model of a Turner
+ */
+process class Turner(p : ModelParameters, id : Integer)
+ports
+    trace
+    platform
+messages
+    trace!registerResource(String, Real, Boolean, String)
+    trace!claim(Real, Real, String, Real, Real, String)
+    platform?turnerFlip(Integer, Integer)
+    platform!turnerDone(Integer, Integer)
+    platform!getTurnerEnergy(Real)
+variables
+    energy : Real
+init
+    initialize()()
+methods
+    initialize()()
+        trace!registerResource("Turner" + id printString, 1.0, false, "name=Turner_" + id printString);
+        energy := 0.0;
+        receive()()
+
+    receive()() | pid : Integer, i : Integer, t0 : Real |
+        sel
+            platform?turnerFlip(i, pid | i == id);
+            t0 := currentTime;
+            move(0.5, pid, "Down")();
+            move(0.265, pid, "Grab")();
+            move(0.5, pid, "Up")();
+            move(0.700, pid, "Flip_left")();
+            move(0.5, pid, "Down")();
+            move(0.265, pid, "Ungrab")();
+            move(0.5, pid, "Up")();
+            move(0.700, pid, "Flip_right")();
+            platform!turnerDone(id, pid);
+            energy := energy + (currentTime - t0) * p pp turnerPower
+        or
+            platform!getTurnerEnergy(energy)
+        les;
+        receive()()
+
+    move(dt : Real, pid : Integer, action : String)() | t0 : Real |
+        t0 := currentTime;
+        delay dt;
+        trace!claim(t0, currentTime, "Turner" + id printString, 1.0, 0.0, "name=" + action + ",pid=" + pid printString +
+            ",resource=Turner_" + id printString)
+
+/*
+ * A model of an index table
+ */
+process class IndexTable(p : ModelParameters, id : Integer)
+ports
+    trace
+    platform
+messages
+    trace!registerResource(String, Real, Boolean, String)
+    trace!claim(Real, Real, String, Real, Real, String)
+    platform?indexAlignBelt(Integer, Integer)
+    platform?indexAlignPandP(Integer, Integer)
+    platform!indexDone(Integer, Integer)
+    platform!getIndexEnergy(Integer, Real)
+variables
+    energy : Real
+init
+    initialize()()
+methods
+    initialize()()
+        trace!registerResource("IndexTable" + id printString, 1.0, false, "name=IndexTable_" + id printString);
+        energy := 0.0;
+        doMoves()()
+
+    doMoves()() | i : Integer, pid : Integer |
+        sel
+            platform?indexAlignBelt(i, pid | (i == id));
+            move(pid, "AlignBelt")()
+        or
+            platform?indexAlignPandP(i, pid | (i == id));
+            move(pid, "AlignPandP")()
+        or
+            platform!getIndexEnergy(id, energy)
+        les;
+        doMoves()()
+
+    move(pid : Integer, action : String)() | t0 : Real |
+        t0 := currentTime;
+        delay p pp indexTime;
+        platform!indexDone(id, pid);
+        energy := energy + (currentTime - t0) * p pp indexPower;
+        trace!claim(t0, currentTime, "IndexTable" + id printString, 1.0, 0.0, "name=" + action + ",pid=" + pid
+            printString + ",resource=IndexTable_" + id printString)
+
+/*
+ * A model of an index table
+ */
+process class Switch(p : ModelParameters, id : Integer)
+ports
+    trace
+    platform
+    flow
+messages
+    trace!registerResource(String, Real, Boolean, String)
+    trace!claim(Real, Real, String, Real, Real, String)
+    flow!putPieceOnIdx(Integer, Integer) // pid, type
+    flow!toOutput(Integer)
+    platform?enableSwitch(Integer, Integer, Integer) // switch id, pid, type
+    platform?disableSwitch(Integer, Integer, Integer)
+    platform!switchDone(Integer, Integer, Integer)
+    platform!getSwitchEnergy(Integer, Real)
+variables
+    energy : Real
+    power : Real
+init
+    initialize()()
+methods
+    initialize()()
+        trace!registerResource("Switch" + id printString, 1.0, false, "name=Switch_" + id printString);
+        energy := 0.0;
+        if id == 2 then
+            power := p pp sw2Power
+        else if id == 3 then
+            power := p pp sw3Power
+        fi fi;
+        receive()()
+
+    receive()() | i, pid, type : Integer |
+        sel
+            platform?enableSwitch(i, pid, type | i == id);
+            move(pid, type, "Enable")()
+        or
+            platform?disableSwitch(i, pid, type | i == id);
+            move(pid, type, "Disable")()
+        or
+            platform!getSwitchEnergy(id, energy)
+        les;
+        receive()()
+
+    move(pid, type : Integer, action : String)() | t0 : Real |
+        t0 := currentTime;
+        if id == 2 then
+            delay p pp sw2Time;
+            if action = "Enable" then
+                flow!putPieceOnIdx(pid, type)
+            fi
+        else if id == 3 then
+            if action = "Enable" then
+                delay p pp sw3EnableTime
+            else
+                delay p pp sw3DisableTime;
+                flow!toOutput(pid)
+            fi
+        fi fi;
+        platform!switchDone(id, pid, type);
+        energy := energy + (currentTime - t0) * power;
+        trace!claim(t0, currentTime, "Switch" + id printString, 1.0, 0.0, "name=" + action + ",pid=" + pid printString +
+            ",resource=Switch_" + id printString)
+
+/*
+ * A model of a Pick and place unit
+ */
+process class PickAndPlace(p : ModelParameters, id : Integer)
+ports
+    trace
+    platform
+messages
+    trace!registerResource(String, Real, Boolean, String)
+    trace!claim(Real, Real, String, Real, Real, String)
+    platform?pickAndPlace(Integer, Integer)
+    platform!pickAndPlaceDone(Integer, Integer)
+    platform!getPandPEnergy(Real)
+variables
+    energy : Real
+init
+    initialize()()
+methods
+    initialize()()
+        trace!registerResource("PickPlace" + id printString, 1.0, false, "name=PickPlace_" + id printString);
+        energy := 0.0;
+        receive()()
+
+    receive()() | pid : Integer, i : Integer, t0 : Real |
+        sel
+            platform?pickAndPlace(i, pid | i == id);
+            t0 := currentTime;
+            delay p pp pickAndPlaceTime;
+            trace!claim(t0, currentTime, "PickPlace" + id printString, 1.0, 0.0, "name=Assemble,pid=" + pid printString
+                + ",resource=PickPlace_" + id printString);
+            platform!pickAndPlaceDone(id, pid);
+            energy := energy + (currentTime - t0) * p pp pickAndPlacePower
+        or
+            platform!getPandPEnergy(energy)
+        les;
+        receive()()
+
+process class LifecycleProcess()
+ports
+    plf
+messages
+    plf?close()
+variables
+
+init
+    run()()
+methods
+    run()()
+        plf?close()

@@ -1,0 +1,86 @@
+/*
+ * Wrapper around the actual application model to initialize state, and to log makespan and energy.
+ */
+process class ApplicationManager()
+ports
+    app
+    plf
+messages
+    // For platform initialization:
+    plf!stop(Integer, Integer)
+    plf!enableBelt(Integer)
+    plf!disableBelt(Integer)
+    plf!indexAlignBelt(Integer, Integer)
+    plf?indexDone(Integer, Integer)
+    plf?switchDone(Integer, Integer, Integer)
+    plf!enableSwitch(Integer, Integer, Integer)
+    plf?getBeltEnergy(Real)
+    plf?getGantryEnergy(Integer, Real)
+    plf?getTurnerEnergy(Real)
+    plf?getIndexEnergy(Integer, Real)
+    plf?getSwitchEnergy(Integer, Real)
+    plf?getPandPEnergy(Real)
+    plf!close()
+    // Signal start and wait for end of actual application
+    app!start()
+    app?done()
+variables
+
+init
+    runApplication()()
+methods
+    runApplication()()
+        initPlatform()();
+        app!start();
+        app?done();
+        reportMetrics()();
+        shutdownPlatform()()
+
+    initPlatform()() | i, i2, i3 : Integer |
+        par
+            plf!stop(4, -1)
+        and
+            plf!enableBelt(1)
+        and
+            plf!enableBelt(2)
+        and
+            plf!enableBelt(3)
+        and
+            plf!enableBelt(4)
+        and
+            plf!enableBelt(5)
+        and
+            plf!indexAlignBelt(2, -1);
+            plf?indexDone(i, i2 | (i == 2) & (i2 == -1))
+        and
+            plf!enableSwitch(3, -1, 0);
+            plf?switchDone(i, i2, i3 | (i == 3) & (i2 == -1) & (i3 == 0))
+        rap
+
+    reportMetrics()() | eB, eA1, eA2, eT, eI, eS2, eS3, ePP : Real, id : Integer |
+        plf?getBeltEnergy(eB);
+        plf?getGantryEnergy(id, eA1 | id == 1);
+        plf?getGantryEnergy(id, eA2 | id == 2);
+        plf?getTurnerEnergy(eT);
+        plf?getIndexEnergy(id, eI | id == 2);
+        plf?getSwitchEnergy(id, eS2 | id == 2);
+        plf?getSwitchEnergy(id, eS3 | id == 3);
+        plf?getPandPEnergy(ePP);
+        new(Console) writeLine("Makespan : " + currentTime printString);
+        new(Console) writeLine("Energy   : " + (eB + eA1 + eA2 + eT + eI + eS2 + eS3 + ePP) printString)
+
+    shutdownPlatform()()
+        // The following disable calls are a trick to work around a bug in the TRACE4CPS visualization
+        plf!disableBelt(1);
+        plf!disableBelt(2);
+        plf!disableBelt(3);
+        plf!disableBelt(4);
+        plf!disableBelt(5);
+        delay (1);
+        plf!disableBelt(1);
+        plf!disableBelt(2);
+        plf!disableBelt(3);
+        plf!disableBelt(4);
+        plf!disableBelt(5);
+        plf!close()
+            

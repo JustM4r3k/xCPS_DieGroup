@@ -1,0 +1,66 @@
+process class Syncer(N : Integer)
+ports
+    sync
+messages
+    // Barrier
+    // Leader who decides when signal is is ready
+    sync?go(Integer)
+    // Client who waits on the leader
+    sync?waitFor(Integer)
+    // Mutex
+    sync?claim(Integer)
+    sync?release(Integer)
+variables
+    barrier : Map
+    mutex : Map
+init
+    initialize()()
+methods
+    initialize()() | i : Integer |
+        barrier := new(Map);
+        mutex := new(Map);
+        i := 0;
+        while i < N do
+            barrier putAt(i, false);
+            mutex putAt(i, true);
+            i := i + 1
+        od;
+        par
+            startBarrier(0)()
+        and
+            startMutex(0)()
+        rap
+
+    startBarrier(i : Integer)()
+        par
+            barrier(i)()
+        and
+            if i < N - 1 then
+                startBarrier(i + 1)()
+            fi
+        rap
+
+    barrier(i : Integer)()
+        sel
+            sync?waitFor(i | barrier at(i))
+        or
+            sync?go(i | !(barrier at(i))) {barrier putAt(i, true)}
+        les;
+        barrier(i)()
+
+    startMutex(i : Integer)()
+        par
+            mutex(i)()
+        and
+            if i < N - 1 then
+                startMutex(i + 1)()
+            fi
+        rap
+
+    mutex(i : Integer)()
+        sel
+            sync?claim(i | mutex at(i)) {mutex putAt(i, false)}
+        or
+            sync?release(i | !(mutex at(i))) {mutex putAt(i, true)}
+        les;
+        mutex(i)()

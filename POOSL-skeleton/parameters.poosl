@@ -1,0 +1,451 @@
+/*
+ * This class models the 3D coordinates of the various symbolic gantry arm positions.
+ * It also provides a  method to compute the time to move to another position,
+ * given the speeds in the 3 directions.
+ */
+data class GantryPosition extends Object
+variables
+    x : Integer
+    y : Integer
+    z : Integer
+    name : String
+methods
+    @Init
+    home1() : GantryPosition
+        x := 105;
+        y := 0;
+        z := 0;
+        name := "Home";
+        return self
+
+    @Init
+    home2() : GantryPosition
+        x := 500;
+        y := 0;
+        z := 0;
+        name := "Home";
+        return self
+
+    x() : Integer
+        return x
+
+    y() : Integer
+        return y
+
+    z() : Integer
+        return z
+
+    name() : String
+        return name
+
+    @Init
+    atBelt1() : GantryPosition
+        x := 105;
+        y := 168;
+        z := 180;
+        name := "At_Belt1";
+        return self
+
+    @Init
+    beforeBelt1() : GantryPosition
+        x := 105;
+        y := 280;
+        z := 180;
+        name := "Before_Belt1";
+        return self
+
+    @Init
+    atBelt5() : GantryPosition
+        x := 500;
+        y := 105;
+        z := 180;
+        name := "At_Belt5";
+        return self
+
+    @Init
+    beforeBelt5() : GantryPosition
+        x := 500;
+        y := 280;
+        z := 180;
+        name := "Before_Belt5";
+        return self
+
+    @Init
+    at(xi : Integer, yi : Integer) : GantryPosition
+        x := 268 + (xi - 1) * 50;
+        y := 480 - (yi - 1) * 50;
+        z := 306;
+        name := "At_Storage" + xi printString + "x" + yi printString;
+        return self
+
+    @Init
+    above(xi : Integer, yi : Integer) : GantryPosition
+        x := 268 + (xi - 1) * 50;
+        y := 480 - (yi - 1) * 50;
+        z := 180;
+        name := "Above_Storage" + xi printString + "x" + yi printString;
+        return self
+
+    timeTo(p : GantryPosition, vx : Real, vy : Real, vz : Real) : Real | dx : Integer, dy : Integer, dz : Integer |
+        dx := (x - p x) abs;
+        dy := (y - p y) abs;
+        dz := (z - p z) abs;
+        name := "timeTo";
+        // Direct parallel movement assumed
+        return ((dx asReal) / vx) max((dy asReal) / vy) max((dz asReal) / vz)
+
+/*
+ * This class contains various parameters of the platform.
+ * Distances that pieces travel on belts, the speed of the belts,
+ * and the speeds of the Gantry arms.
+ */
+data class PlatformParameters extends Object
+variables
+    // On  belt 1:
+    tr_ungrab_s5 : Integer
+    // On belt 2:
+    tr_s5_w1 : Integer
+    tr_w1_s1 : Integer
+    tr_s1_w2 : Integer
+    tr_w2_s2 : Integer
+    tr_s2_w4 : Integer
+    tr_w4_s3 : Integer
+    tr_s3_p5 : Integer
+    tr_p5_b3 : Integer
+    // On belt 3:
+    tr_b3_s4 : Integer
+    // On belt 4:
+    tr_sw3_b5 : Integer
+    // On belt 5:
+    tr_b5_p20 : Integer
+    belt_speed_cm_s : Real
+    arm1_speed_x : Real
+    arm1_speed_y : Real
+    arm1_speed_z : Real
+    arm2_speed_x : Real
+    arm2_speed_y : Real
+    arm2_speed_z : Real
+    idx_time : Real
+    sw2_time : Real
+    sw3_time_dis : Real
+    sw3_time_en : Real
+    pp_time : Real
+    // power of components:
+    pBelts : Real
+    pGantry1 : Real
+    pGantry2 : Real
+    pIndex2 : Real
+    // these are not settable:
+    pTurner : Real
+    pSwitch2 : Real
+    pSwitch3 : Real
+    pPandP : Real
+methods
+    @Init
+    setDefaults() : PlatformParameters
+        // trajectories are in millimeters
+        tr_ungrab_s5 := 220;
+        // On belt 2:
+        tr_s5_w1 := 4;
+        tr_w1_s1 := 50;
+        tr_s1_w2 := 14;
+        tr_w2_s2 := 30;
+        tr_s2_w4 := 241;
+        tr_w4_s3 := 20;
+        tr_s3_p5 := 84;
+        tr_p5_b3 := 200;
+        // On belt 3:
+        tr_b3_s4 := 219;
+        // On belt 4:
+        tr_sw3_b5 := 425;
+        // On belt 5:
+        tr_b5_p20 := 300;
+        // The values for these are set via the ModelParameters:
+        belt_speed_cm_s := -1.0; // 100.0;
+        idx_time := -1.0; // 0.560;
+        arm1_speed_x := -1.0; // 250.0;
+        arm1_speed_y := -1.0; // 140.0;
+        arm1_speed_z := -1.0; // 126.0;
+        arm2_speed_x := -1.0; // 250.0;
+        arm2_speed_y := -1.0; // 140.0;
+        arm2_speed_z := -1.0; // 126.0;
+        // Further defaults:
+        sw2_time := 0.700;
+        sw3_time_en := 0.700;
+        sw3_time_dis := 0.700;
+        pp_time := 2.606;
+        // Power defaults
+        pTurner := 15.0 * 100.0;
+        pSwitch2 := 7.0 * 100.0;
+        pSwitch3 := 12.0 * 100.0;
+        pPandP := 23.0 * 100.0;
+        return self
+
+    tr_ungrab_s5() : Integer
+        return tr_ungrab_s5
+
+    tr_s5_w1() : Integer
+        return tr_s5_w1
+
+    tr_w1_s1() : Integer
+        return tr_w1_s1
+
+    tr_s1_w2() : Integer
+        return tr_s1_w2
+
+    tr_w2_s2() : Integer
+        return tr_w2_s2
+
+    tr_s2_w4() : Integer
+        return tr_s2_w4
+
+    tr_w4_s3() : Integer
+        return tr_w4_s3
+
+    tr_s3_p5() : Integer
+        return tr_s3_p5
+
+    tr_p5_b3() : Integer
+        return tr_p5_b3
+
+    tr_b3_s4() : Integer
+        return tr_b3_s4
+
+    tr_sw3_b5() : Integer
+        return tr_sw3_b5
+
+    tr_b5_p20() : Integer
+        return tr_b5_p20
+
+    setBeltSpeedPower(v_cm_s : Real, pw : Real) : PlatformParameters
+        belt_speed_cm_s := v_cm_s;
+        pBelts := pw;
+        return self
+
+    setArm1SpeedPower(vx_mm_s : Real, vy_mm_s : Real, vz_mm_s : Real, pw : Real) : PlatformParameters
+        arm1_speed_x := vx_mm_s;
+        arm1_speed_y := vy_mm_s;
+        arm1_speed_z := vz_mm_s;
+        pGantry1 := pw;
+        return self
+
+    setArm2SpeedPower(vx_mm_s : Real, vy_mm_s : Real, vz_mm_s : Real, pw : Real) : PlatformParameters
+        arm2_speed_x := vx_mm_s;
+        arm2_speed_y := vy_mm_s;
+        arm2_speed_z := vz_mm_s;
+        pGantry2 := pw;
+        return self
+
+    setIndexTimePower(tidx_s : Real, pw : Real) : PlatformParameters
+        idx_time := tidx_s;
+        pIndex2 := pw;
+        return self
+
+    turnerPower() : Real
+        return pTurner
+
+    pickAndPlaceTime() : Real
+        return pp_time
+
+    pickAndPlacePower() : Real
+        return pPandP
+
+    indexTime() : Real
+        if idx_time < 0.0 then
+            new(Observer) halt
+        fi;
+        return idx_time
+
+    indexPower() : Real
+        return pIndex2
+
+    sw2Time() : Real
+        return sw2_time
+
+    sw2Power() : Real
+        return pSwitch2
+
+    sw3EnableTime() : Real
+        return sw3_time_en
+
+    sw3DisableTime() : Real
+        return sw3_time_dis
+
+    sw3Power() : Real
+        return pSwitch3
+
+    beltSpeed() : Real
+        if belt_speed_cm_s < 0.0 then
+            new(Observer) halt
+        fi;
+        return belt_speed_cm_s * 10.0 // in mm/s for computation, cm/s for configuration
+
+    beltPower() : Real
+        return pBelts
+
+    arm1SpeedX() : Real
+        if arm1_speed_x < 0.0 then
+            new(Observer) halt
+        fi;
+        return arm1_speed_x
+
+    arm1SpeedY() : Real
+        if arm1_speed_y < 0.0 then
+            new(Observer) halt
+        fi;
+        return arm1_speed_y
+
+    arm1SpeedZ() : Real
+        if arm1_speed_z < 0.0 then
+            new(Observer) halt
+        fi;
+        return arm1_speed_z
+
+    arm1Power() : Real
+        return pGantry1
+
+    arm2SpeedX() : Real
+        if arm2_speed_x < 0.0 then
+            new(Observer) halt
+        fi;
+        return arm2_speed_x
+
+    arm2SpeedY() : Real
+        if arm2_speed_y < 0.0 then
+            new(Observer) halt
+        fi;
+        return arm2_speed_y
+
+    arm2SpeedZ() : Real
+        if arm2_speed_z < 0.0 then
+            new(Observer) halt
+        fi;
+        return arm2_speed_z
+
+    arm2Power() : Real
+        return pGantry2
+
+/*
+ * This class contains all parameters of the application.
+ * Currently, it only contains methods to convert symbolic
+ * positions for pieces in the storage area to 3D coordinates
+ * for the Gantry arm movements.
+ */
+data class ApplicationParameters extends Object
+variables
+
+methods
+    @Init
+    setDefaults() : ApplicationParameters
+        return self
+
+    aboveTop(pid : Integer) : GantryPosition
+        if pid <= 5 then
+            return new(GantryPosition) above(pid, 1)
+        else
+            return new(GantryPosition) above(pid - 5, 3)
+        fi
+
+    atTop(pid : Integer) : GantryPosition
+        if pid <= 5 then
+            return new(GantryPosition) at(pid, 1)
+        else
+            return new(GantryPosition) at(pid - 5, 3)
+        fi
+
+    aboveBottom(pid : Integer) : GantryPosition
+        if pid <= 5 then
+            return new(GantryPosition) above(pid, 2)
+        else
+            return new(GantryPosition) above(pid - 5, 4)
+        fi
+
+    atBottom(pid : Integer) : GantryPosition
+        if pid <= 5 then
+            return new(GantryPosition) at(pid, 2)
+        else
+            return new(GantryPosition) at(pid - 5, 4)
+        fi
+
+    aboveProduct(pid : Integer) : GantryPosition
+        if pid <= 5 then
+            return self aboveTop(pid)
+        else
+            return self aboveBottom(pid)
+        fi
+
+    atProduct(pid : Integer) : GantryPosition
+        if pid <= 5 then
+            return self atTop(pid)
+        else
+            return self atBottom(pid)
+        fi
+
+/*
+ * This class encapsulates all model parameters.
+ */
+data class ModelParameters extends Object
+variables
+    ap : ApplicationParameters
+    pp : PlatformParameters
+methods
+    @Init
+    setDefaults() : ModelParameters
+        ap := new(ApplicationParameters) setDefaults;
+        pp := new(PlatformParameters) setDefaults;
+        return self
+
+    pp() : PlatformParameters
+        return pp
+
+    ap() : ApplicationParameters
+        return ap
+
+    addSlowBelts() : ModelParameters
+        pp setBeltSpeedPower(7.0, 400.0);
+        return self
+
+    addNormalBelts() : ModelParameters
+        pp setBeltSpeedPower(10.0, 816.0);
+        return self
+
+    addFastBelts() : ModelParameters
+        pp setBeltSpeedPower(13.0, 1379.0);
+        return self
+
+    addSlowIndex() : ModelParameters
+        pp setIndexTimePower(5.0 * 0.558, 1200.0); // 1.5 * 0.558);
+        return self
+
+    addNormalIndex() : ModelParameters
+        pp setIndexTimePower(2.0 * 0.588, 7500.0); // 0.558);
+        return self
+
+    addFastIndex() : ModelParameters
+        pp setIndexTimePower(0.588, 30000.0); // 0.558 / 1.5);
+        return self
+
+    addSlowArm1() : ModelParameters
+        pp setArm1SpeedPower(90.0, 90.0, 90.0, 1600.0);
+        return self
+
+    addSlowArm2() : ModelParameters
+        pp setArm2SpeedPower(90.0, 90.0, 90.0, 1600.0);
+        return self
+
+    addNormalArm1() : ModelParameters
+        pp setArm1SpeedPower(140.0, 140.0, 140.0, 3871.0);
+        return self
+
+    addNormalArm2() : ModelParameters
+        pp setArm2SpeedPower(140.0, 140.0, 140.0, 3871.0);
+        return self
+
+    addFastArm1() : ModelParameters
+        pp setArm1SpeedPower(210.0, 210.0, 210.0, 8709.0);
+        return self
+
+    addFastArm2() : ModelParameters
+        pp setArm2SpeedPower(210.0, 210.0, 210.0, 8709.0);
+        return self
+		

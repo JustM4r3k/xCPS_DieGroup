@@ -1,0 +1,22 @@
+showClaims : true
+showEvents : true
+showClaimEvents : false
+showDependencies : true
+showSignals : true
+showTimeSeries : true
+showSignalMarkers : true
+activityView : false
+claimScaling : RESOURCE_AMOUNT
+sortAlphabetic : true
+showClaimLabels : false
+claimGrouping : name
+eventGrouping : name
+claimColoring : pid
+eventColoring : event
+claimFiltering : 
+eventFiltering : 
+dependencyFiltering : 
+resourceFiltering : 
+signalFiltering : 
+timeSeriesFiltering : 
+range : 0.0 ; 255.28545

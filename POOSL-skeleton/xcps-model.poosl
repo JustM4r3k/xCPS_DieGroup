@@ -1,0 +1,33 @@
+import "parameters.poosl"
+import "app-manager.poosl"
+import "platform.poosl"
+// TODO:
+// (1) Set your application here
+// (2) Ensure that the platform parameters specified in the system declaration below are appropriate
+// (3) Run this file as a POOSL simulation with the trace.ini file.
+import "a0-empty.poosl"
+
+cluster class Everything(p : ModelParameters)
+ports
+	trace
+instances
+	mgr : ApplicationManager()
+	app : Application()
+	plat : Platform(p := p)
+channels
+    { mgr.app, app.appMgr } 
+	{ plat.platform, mgr.plf, app.plf }
+    { trace, plat.trace }
+
+system
+ports
+	trace // external trace port, configured via trace.ini
+instances
+	e : Everything(p := new(ModelParameters) setDefaults
+		addNormalBelts
+		addNormalIndex
+		addNormalArm1
+		addNormalArm2
+	)
+channels
+	{ trace, e.trace }

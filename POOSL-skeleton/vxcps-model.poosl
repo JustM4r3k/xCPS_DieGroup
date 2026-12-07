@@ -1,0 +1,33 @@
+import "parameters.poosl"
+import "app-manager.poosl"
+import "vxcps-platform.poosl"
+// TODO:
+// (1) Set your application here.
+// (2) Ensure that the platform parameters of VxCPS are appropriate: in the vxcspsconfiguration.yaml file
+// (3) Run this file as a POOSL simulation with the vxcps-trace.ini file using the run_poosl.py script.
+import "a0-empty.poosl"
+
+cluster class Everything(p : ModelParameters)
+ports
+    ACport
+instances
+    mgr : ApplicationManager()
+    app : Application()
+    plat : Platform(p := p)
+channels
+    { mgr.app, app.appMgr } 
+    { plat.platform, mgr.plf, app.plf }
+    { ACport, plat.ACport }
+
+system
+ports
+	ACport // external Action Controller port, configured via vxcps-trace.ini
+instances
+	e : Everything(p := new(ModelParameters) setDefaults // speeds are configured in VxCPS config!
+		addNormalBelts
+		addNormalIndex
+		addNormalArm1
+		addNormalArm2
+	)
+channels
+	{ ACport, e.ACport }

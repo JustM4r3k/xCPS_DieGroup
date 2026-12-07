@@ -1,0 +1,794 @@
+import "parameters.poosl"
+
+cluster class Platform(p : ModelParameters)
+ports
+    platform
+    ACport
+instances
+    fl : PieceFlow(p := p)
+    b1 : Belt(p := p, id := 1)
+    b2 : Belt(p := p, id := 2)
+    b3 : Belt(p := p, id := 3)
+    b4 : Belt(p := p, id := 4)
+    b5 : Belt(p := p, id := 5)
+    sa : StorageArea()
+    g1 : Gantry(p := p, id := 1)
+    g2 : Gantry(p := p, id := 2)
+    s1 : Stopper(p := p, id := 1)
+    s2 : Stopper(p := p, id := 2)
+    s3 : Stopper(p := p, id := 3)
+    s4 : Stopper(p := p, id := 4)
+    s5 : Stopper(p := p, id := 5)
+    s6 : Stopper(p := p, id := 6)
+    t1 : Turner(p := p, id := 1)
+    i2 : IndexTable(p := p, id := 2)
+    sw2 : Switch(p := p, id := 2)
+    sw3 : Switch(p := p, id := 3)
+    pp : PickAndPlace(p := p, id := 1)
+    sens1 : Sensor(sensorId := 1)
+    sens2 : Sensor(sensorId := 2)
+    sens4 : Sensor(sensorId := 4)
+    sens5 : Sensor(sensorId := 5)
+    sens8 : Sensor(sensorId := 8)
+    sens20 : Sensor(sensorId := 20)
+    portProc : PortProcess()
+channels
+    { fl.flow, g1.flow, g2.flow, sw2.flow, sw3.flow }
+    { sa.sa, g1.sa, g2.sa }
+    { platform, fl.plf, b1.platform, b2.platform, b3.platform, b4.platform, b5.platform, g1.platform, g2.platform,
+        s1.platform, s2.platform, s3.platform, s4.platform, s5.platform, s6.platform, t1.platform, i2.platform,
+        sw2.platform, sw3.platform, pp.platform, portProc.plf }
+    { portProc.acp, sens1.acp, sens2.acp, sens4.acp, sens5.acp, sens8.acp, sens20.acp, b1.acp, b2.acp, b3.acp, b4.acp,
+        b5.acp, g1.acp, g2.acp, s1.acp, s2.acp, s3.acp, s4.acp, s5.acp, s6.acp, t1.acp, i2.acp, sw2.acp, sw3.acp,
+        pp.acp }
+    { ACport, portProc.ACport }
+    { fl.sens, sens1.sens, sens2.sens, sens4.sens, sens5.sens, sens8.sens, sens20.sens }
+
+/*
+ * The flow of pieces over the belts is influenced by the belts, the gantry arms, the switches and the stoppers.
+ * This flow process models these interactions and provides sensor activations to the application layer.
+ */
+process class PieceFlow(p : ModelParameters)
+ports
+    flow
+    plf
+    sens
+messages
+    // Internal API
+    flow?start(Integer, Integer) // invoked by the Gantry process
+    flow?putPieceOnIdx(Integer, Integer) // Invoked by the Switch(2) process; pid, type
+    flow?toOutput(Integer) // Invoked by the Switch(3) process
+    // Messages to the application layer:
+    plf!await1(Integer, Integer) // piece id, type
+    plf!await2(Integer, Integer)
+    plf!await4(Integer, Integer)
+    plf!pass5(Integer, Integer)
+    plf!await8(Integer, Integer)
+    plf!pass20(Integer, Integer)
+    sens!wait(Integer, Integer, Integer) // Sensor id, product id, type
+    sens!pass(Integer, Integer, Integer) // Sensor id, product id, type
+    sens?waitDone(Integer, Integer, Integer) // Sensor id, product id, type
+variables
+
+init
+    initialize()()
+methods
+    initialize()() | |
+        run()()
+
+    run()() | pid : Integer, type : Integer, sensorId : Integer |
+        sel
+            sens?waitDone(sensorId, pid, type | sensorId == 1);
+            abort
+                delay 0.000001;
+                {
+                    new(Console) writeLine("MODELING ERROR: application cannot receive await1Done");
+                    new(Observer) register halt
+                }
+            with (plf!await1(pid, type))
+        or
+            sens?waitDone(sensorId, pid, type | sensorId == 2);
+            abort
+                delay 0.000001;
+                {
+                    new(Console) writeLine("MODELING ERROR: application cannot receive await2Done");
+                    new(Observer) register halt
+                }
+            with (plf!await2(pid, type))
+        or
+            sens?waitDone(sensorId, pid, type | sensorId == 4);
+            abort
+                delay 0.000001;
+                {
+                    new(Console) writeLine("MODELING ERROR: application cannot receive await4Done");
+                    new(Observer) register halt
+                }
+            with (plf!await4(pid, type))
+        or
+            sens?waitDone(sensorId, pid, type | sensorId == 8);
+            abort
+                delay 0.000001;
+                {
+                    new(Console) writeLine("MODELING ERROR: application cannot receive await8Done");
+                    new(Observer) register halt
+                }
+            with (plf!await8(pid, type))
+        or
+            sens?waitDone(sensorId, pid, type | sensorId == 5);
+            abort
+                delay 0.000001;
+                {
+                    new(Console) writeLine("MODELING ERROR: application cannot receive pass5Done");
+                    new(Observer) register halt
+                }
+            with (plf!pass5(pid, type))
+        or
+            sens?waitDone(sensorId, pid, type | sensorId == 20);
+            abort
+                delay 0.000001;
+                {
+                    new(Console) writeLine("MODELING ERROR: application cannot receive pass20Done");
+                    new(Observer) register halt
+                }
+            with (plf!pass20(pid, type))
+        or
+            flow?start(pid, type);
+            // Set the order of sensors that will be triggered
+            sens!wait(1, pid, type);
+            sens!wait(2, pid, type);
+            sens!wait(4, pid, type);
+            sens!pass(5, pid, type);
+            if type == 1 then
+                sens!wait(8, pid, 1)
+            fi
+        or
+            flow?putPieceOnIdx(pid, type)
+        or
+            flow?toOutput(pid);
+            // Set the order of sensors that will be triggered
+            sens!pass(20, pid, 3)
+        les;
+        run()()
+
+process class Sensor(sensorId : Integer)
+ports
+    sens
+    acp
+messages
+    acp!write(String)
+    acp?read(String)
+    sens?wait(Integer, Integer, Integer) // Sensor id, product id, type
+    sens?pass(Integer, Integer, Integer) // Sensor id, product id, type
+    sens!waitDone(Integer, Integer, Integer) // Sensor id, product id, type
+variables
+    iReady : Integer
+    iAccepted : Integer
+init
+    initialize()()
+methods
+    initialize()()
+        iReady := 1;
+        iAccepted := 0;
+        run()()
+
+    run()() | sid : Integer, pid : Integer, type : Integer |
+        sel
+            sens?wait(sid, pid, type | sid == sensorId);
+            iAccepted := iAccepted + 1;
+            par
+                waitForSensorTrigger(iAccepted, pid, type)()
+            and
+                run()()
+            rap
+        or
+            sens?pass(sid, pid, type | sid == sensorId);
+            iAccepted := iAccepted + 1;
+            par
+                waitForSensorPass(iAccepted, pid, type)()
+            and
+                run()()
+            rap
+        les
+
+    waitForSensorTrigger(iTrigger : Integer, pid : Integer, type : Integer)() | id : String, idPass : String,
+            str : String |
+        [iReady = iTrigger] skip;
+        id := (10000 + sensorId * 100 + (iTrigger * 2)) printString;
+        idPass := (10000 + sensorId * 100 + (iTrigger * 2 + 1)) printString;
+        acp!write("Action,Sensor" + sensorId printString + "Await," + id + ",Sensor" + sensorId printString +
+            ".sensor.sAwait,10000,10000,0;");
+        acp!write("Release " + id + ";");
+        acp?read(str | str = "{" + id + "@COMP");
+        // Indicate that waiting on sensor is done
+        sens!waitDone(sensorId, pid, type);
+        // Now wait until the sensor is not triggered anymore before we allow the next product to be sensed
+        acp!write("Action,Sensor" + sensorId printString + "Pass," + idPass + ",Sensor" + sensorId printString +
+            ".sensor.sPass,10000,10000,0;");
+        acp!write("Release " + idPass + ";");
+        acp?read(str | str = "{" + idPass + "@COMP");
+        iReady := iReady + 1
+
+    waitForSensorPass(iTrigger : Integer, pid : Integer, type : Integer)() | id : String, str : String |
+        [iReady = iTrigger] skip;
+        id := (10000 + sensorId * 100 + (iTrigger * 2)) printString;
+        acp!write("Action,Sensor" + sensorId printString + "Pass," + id + ",Sensor" + sensorId printString +
+            ".sensor.sPass,10000,10000,0;");
+        acp!write("Release " + id + ";");
+        acp?read(str | str = "{" + id + "@COMP");
+        sens!waitDone(sensorId, pid, type);
+        iReady := iReady + 1
+
+/*
+ * Model for a physical belt.
+ */
+process class Belt(p : ModelParameters, id : Integer)
+ports
+    platform
+    acp
+messages
+    // API:
+    platform?enableBelt(Integer)
+    platform?disableBelt(Integer)
+    platform?waitUntilMoving(Integer)
+    platform!getBeltEnergy(Real)
+    acp!write(String)
+    acp?read(String)
+variables
+    enabled : Boolean
+    iAction : Integer
+init
+    initialize()()
+methods
+    initialize()() | actionID : Integer, str : String |
+        enabled := true;
+        iAction := 0;
+        actionID := 20000 + id * 100 + iAction;
+        iAction := iAction + 1;
+        acp!write("Action,Belt" + id printString + "Enable," + actionID printString + ",Belt" + id printString +
+            ".motor.enable,0,0,0;");
+        acp!write("Release " + actionID printString + ";");
+        acp?read(str | str = "{" + actionID printString + "@COMP");
+        par
+            receiveOnOffPower()()
+        and
+            receiveIsRunning()()
+        rap
+
+    receiveOnOffPower()() | bid : Integer, actionID : Integer, str : String |
+        sel
+            platform?enableBelt(bid | bid == id);
+            actionID := 20000 + id * 100 + iAction;
+            iAction := iAction + 1;
+            acp!write("Action,Belt" + id printString + "Enable," + actionID printString + ",Belt" + id printString +
+                ".motor.enable,0,0,0;");
+            acp!write("Release " + actionID printString + ";");
+            acp?read(str | str = "{" + actionID printString + "@COMP");
+            enabled := true
+        or
+            platform?disableBelt(bid | bid == id);
+            actionID := 20000 + id * 100 + iAction;
+            iAction := iAction + 1;
+            acp!write("Action,Belt" + id printString + "Disable," + actionID printString + ",Belt" + id printString +
+                ".motor.disable,0,0,0;");
+            acp!write("Release " + actionID printString + ";");
+            acp?read(str | str = "{" + actionID printString + "@COMP");
+            enabled := false
+        or
+            platform!getBeltEnergy(-1.0)
+        les;
+        receiveOnOffPower()()
+
+    receiveIsRunning()() | bid : Integer |
+        platform?waitUntilMoving(bid | (bid == id) & (enabled));
+        receiveIsRunning()()
+
+/*
+ * Model of the Storage area to avoid collisions between Gantry arms.
+ */
+process class StorageArea()
+ports
+    sa
+messages
+    // Internal platform interface, used by the Gantry processes
+    sa?claim()
+    sa?release()
+variables
+
+init
+    receive()()
+methods
+    receive()()
+        sa?claim();
+        sa?release();
+        receive()()
+
+/*
+ * A model of a Gantry arm.
+ */
+process class Gantry(p : ModelParameters, id : Integer)
+ports
+    platform
+    flow
+    sa
+    acp
+messages
+    // Starting a piece flow
+    flow!start(Integer, Integer)
+    // Collision avoidance on storage area (SA)
+    // SA is claimed when an arm moves towards the SA and grabs a piece.
+    // SA is released again when the arm moves away from the SA towards a belt.
+    sa!claim()
+    sa!release()
+    // API:
+    platform?loadTop(Integer, Integer)
+    platform!loadTopDone(Integer, Integer)
+    platform?loadBottom(Integer, Integer)
+    platform!loadBottomDone(Integer, Integer)
+    platform?storeProduct(Integer, Integer)
+    platform!storeProductBeltFree(Integer, Integer)
+    platform!storeProductDone(Integer, Integer)
+//	platform?moveArmAtBelt5(Integer, Integer)
+    platform!getGantryEnergy(Integer, Real)
+    acp!write(String)
+    acp?read(String)
+variables
+    pos : GantryPosition
+    iAction : Integer
+    actionID : Integer
+init
+    initialize()()
+methods
+    initialize()() | str : String |
+        iAction := 0;
+        if id == 1 then
+            pos := new(GantryPosition) home1;
+            actionID := 30000 + id * 1000 + iAction;
+            iAction := iAction + 1;
+            acp!write("MoveToAction,Home1," + actionID printString +
+                ",move Arm1.xyz to Home with speed profile normal,0,0,0;");
+            acp!write("Release " + actionID printString + ";");
+            acp?read(str | str = "{" + actionID printString + "@COMP")
+        fi;
+        if id == 2 then
+            pos := new(GantryPosition) home2;
+            actionID := 30000 + id * 1000 + iAction;
+            iAction := iAction + 1;
+            acp!write("MoveToAction,Home2," + actionID printString +
+                ",move Arm2.xyz to Home with speed profile normal,0,0,0;");
+            acp!write("Release " + actionID printString + ";");
+            acp?read(str | str = "{" + actionID printString + "@COMP")
+        fi;
+        doMoves()()
+
+    /*
+     * A Gantry arm is either at home position (y==0 and z==0), or AtBelt1 (x==105 and z==180) or AtBelt5 (x==500 and z==180)
+     */
+    doMoves()() | i : Integer, pid : Integer |
+        sel
+            platform?loadTop(i, pid | i == id);
+            if ((pos x = 105) & (pos z = 180)) then // AtBelt1
+                move(new(GantryPosition) beforeBelt1, pid, "MoveBeforeBelt1")()
+            else if ((pos x = 500) & (pos z = 180)) then // AtBelt5
+                move(new(GantryPosition) beforeBelt5, pid, "MoveBeforeBelt5")()
+            fi fi;
+            sa!claim();
+            move(p ap aboveTop(pid), pid, "MoveAboveTop")();
+            move(p ap atTop(pid), pid, "MoveAtTop")();
+            grab(pid)();
+            move(p ap aboveTop(pid), pid, "MoveAboveTop")();
+            move(new(GantryPosition) beforeBelt1, pid, "MoveBeforeBelt1")();
+            sa!release();
+            move(new(GantryPosition) atBelt1, pid, "MoveAtBelt1")();
+            ungrab(pid)();
+            flow!start(pid, 1);
+            platform!loadTopDone(id, pid);
+            doMoves()()
+        or
+            platform?loadBottom(i, pid | i == id);
+            if ((pos x = 105) & (pos z = 180)) then // AtBelt1
+                move(new(GantryPosition) beforeBelt1, pid, "MoveBeforeBelt1")()
+            else if ((pos x = 500) & (pos z = 180)) then // AtBelt5
+                move(new(GantryPosition) beforeBelt5, pid, "MoveBeforeBelt5")()
+            fi fi;
+            sa!claim();
+            move(p ap aboveBottom(pid), pid, "MoveAboveBottom")();
+            move(p ap atBottom(pid), pid, "MoveAtBottom")();
+            grab(pid)();
+            move(p ap aboveBottom(pid), pid, "MoveAboveBottom")();
+            move(new(GantryPosition) beforeBelt1, pid, "MoveBeforeBelt1")();
+            sa!release();
+            move(new(GantryPosition) atBelt1, pid, "MoveAtBelt1")();
+            ungrab(pid)();
+            flow!start(pid, 2);
+            platform!loadBottomDone(id, pid);
+            doMoves()()
+        or
+            platform?storeProduct(i, pid | i == id);
+            if ((pos x = 105) & (pos z = 180)) then // AtBelt1
+                move(new(GantryPosition) beforeBelt1, pid, "MoveBeforeBelt1")();
+                move(new(GantryPosition) beforeBelt5, pid, "MoveBeforeBelt5")();
+                move(new(GantryPosition) atBelt5, pid, "MoveAtBelt5")()
+            else if ((pos x = 500) & (pos y = 105)) then // AtBelt5
+                skip
+            else
+                move(new(GantryPosition) beforeBelt5, pid, "MoveBeforeBelt5")();
+                move(new(GantryPosition) atBelt5, pid, "MoveAtBelt5")()
+            fi fi;
+            grab(pid)();
+            move(new(GantryPosition) beforeBelt5, pid, "MoveBeforeBelt5")();
+            platform!storeProductBeltFree(id, pid);
+            sa!claim();
+            move(p ap aboveProduct(pid), pid, "MoveAboveProduct")();
+            move(p ap atProduct(pid), pid, "MoveAtProduct")();
+            ungrab(pid)();
+            move(p ap aboveProduct(pid), pid, "MoveAboveProduct")();
+            move(new(GantryPosition) beforeBelt5, pid, "MoveBeforeBelt5")();
+            sa!release();
+            move(new(GantryPosition) atBelt5, pid, "MoveAtBelt5")();
+            platform!storeProductDone(id, pid);
+            doMoves()()
+//		or
+//			platform?moveArmAtBelt5(i, pid | i == id);
+//			move(new(GantryPosition) atBelt5, pid, "MoveAtBelt5")();
+//			doMoves()()
+        or
+            platform!getGantryEnergy(id, -1.0);
+            doMoves()()
+        les
+
+    move(gp : GantryPosition, pid : Integer, action : String)() | str : String |
+        actionID := 30000 + id * 1000 + iAction;
+        iAction := iAction + 1;
+        acp!write("MoveToAction, " + gp name + "," + actionID printString + ",move Arm" + id printString + ".xyz to " +
+            gp name + " with speed profile normal,0,0,0;");
+        acp!write("Release " + actionID printString + ";");
+        acp?read(str | str = "{" + actionID printString + "@COMP");
+        pos := gp
+
+    grab(pid : Integer)() | str : String |
+        actionID := 30000 + id * 1000 + iAction;
+        iAction := iAction + 1;
+        acp!write("Action,Grab," + actionID printString + ",Arm" + id printString + ".clamp.grab,0,0,0;");
+        acp!write("Release " + actionID printString + ";");
+        acp?read(str | str = "{" + actionID printString + "@COMP")
+
+    ungrab(pid : Integer)() | str : String |
+        actionID := 30000 + id * 1000 + iAction;
+        iAction := iAction + 1;
+        acp!write("Action,Ungrab," + actionID printString + ",Arm" + id printString + ".clamp.ungrab,0,0,0;");
+        acp!write("Release " + actionID printString + ";");
+        acp?read(str | str = "{" + actionID printString + "@COMP")
+
+/*
+ * A model of a Stopper arm
+ */
+process class Stopper(p : ModelParameters, id : Integer)
+ports
+    platform
+    acp
+messages
+    platform?stop(Integer, Integer)
+    platform?go(Integer, Integer)
+    acp!write(String)
+    acp?read(String)
+variables
+    canPass : Boolean
+    iAction : Integer
+    beltIDs : Array // Stores on which belt each stopper is located
+init
+    initialize()()
+methods
+    initialize()()
+        beltIDs := new(Array) resize(6) putAt(1, 2) putAt(2, 2) putAt(3, 2) putAt(4, 3) putAt(5, 1) putAt(6, 5);
+        iAction := 0;
+        canPass := true;
+        receive()()
+
+    receive()() | i : Integer, pid : Integer |
+        sel
+            platform?go(i, pid | i == id);
+            move(pid, "disable", true)()
+        or
+            platform?stop(i, pid | i == id);
+            move(pid, "enable", false)()
+        les;
+        receive()()
+
+    move(pid : Integer, action : String, canP : Boolean)() | str : String, actionID : Integer |
+        canPass := canP;
+        actionID := 40000 + id * 100 + iAction;
+        iAction := iAction + 1;
+        acp!write("Action,Stop" + id printString + action + "," + actionID printString + ",Belt" + beltIDs at(id)
+            printString + ".stopper" + id printString + "." + action + ",0,0,0;");
+        acp!write("Release " + actionID printString + ";");
+        acp?read(str | str = "{" + actionID printString + "@COMP")
+
+/*
+ * A model of a Turner
+ */
+process class Turner(p : ModelParameters, id : Integer)
+ports
+    platform
+    acp
+messages
+    platform?turnerFlip(Integer, Integer)
+    platform!turnerDone(Integer, Integer)
+    platform!getTurnerEnergy(Real)
+    acp!write(String)
+    acp?read(String)
+variables
+    iAction : Integer
+init
+    initialize()()
+methods
+    initialize()()
+        iAction := 0;
+        receive()()
+
+    receive()() | pid : Integer, i : Integer |
+        sel
+            platform?turnerFlip(i, pid | i == id);
+            move(0.5, pid, "down")();
+            move(0.05, pid, "grab")();
+            move(0.5, pid, "up")();
+            move(0.35, pid, "flip_left")();
+            move(0.5, pid, "down")();
+            move(0.04, pid, "ungrab")();
+            move(0.5, pid, "up")();
+            move(0.35, pid, "flip_right")();
+            platform!turnerDone(id, pid)
+        or
+            platform!getTurnerEnergy(-1.0)
+        les;
+        receive()()
+
+    move(dt : Real, pid : Integer, action : String)() | str : String, actionID : Integer, feedback : String |
+        delay dt;
+        actionID := 50000 + id * 100 + iAction;
+        iAction := iAction + 1;
+        feedback := "";
+        if (action = "down") then
+            acp!write("MoveToAction,Down," + actionID printString +
+                ",move Turner.zMotor to At_Belt with speed profile normal,0,0,0;")
+        else if (action = "up") then
+            acp!write("MoveToAction,Up," + actionID printString +
+                ",move Turner.zMotor to Above_Belt with speed profile normal,0,0,0;")
+        else if (action = "grab") | (action = "ungrab") then
+            acp!write("Action," + action + "," + actionID printString + ",Turner.gripper." + action + ",0,0,0;")
+        else
+            acp!write("Action," + action + "," + actionID printString + ",Turner.turner." + action + ",0,0,0;");
+            feedback := "#SUCC"
+        fi fi fi;
+        acp!write("Release " + actionID printString + ";");
+        acp?read(str | str = "{" + actionID printString + "@COMP" + feedback)
+
+/*
+ * A model of an index table
+ */
+process class IndexTable(p : ModelParameters, id : Integer)
+ports
+    platform
+    acp
+messages
+    platform?indexAlignBelt(Integer, Integer)
+    platform?indexAlignPandP(Integer, Integer)
+    platform!indexDone(Integer, Integer)
+    platform!getIndexEnergy(Integer, Real)
+    acp!write(String)
+    acp?read(String)
+variables
+    iAction : Integer
+init
+    initialize()()
+methods
+    initialize()()
+        iAction := 0;
+        doMoves()()
+
+    doMoves()() | i : Integer, pid : Integer |
+        sel
+            platform?indexAlignBelt(i, pid | (i == id));
+            move(pid, "alignWithBelt")()
+        or
+            platform?indexAlignPandP(i, pid | (i == id));
+            move(pid, "alignWithOther")()
+        or
+            platform!getIndexEnergy(id, -1.0)
+        les;
+        doMoves()()
+
+    move(pid : Integer, action : String)() | str : String, actionID : Integer |
+        delay p pp indexTime;
+        actionID := 60000 + id * 100 + iAction;
+        iAction := iAction + 1;
+        acp!write("Action," + action + id printString + "," + actionID printString + ",IndexingTable" + id printString +
+            ".aligner." + action + ",0,0,0;");
+        acp!write("Release " + actionID printString + ";");
+        acp?read(str | str = "{" + actionID printString + "@COMP");
+        platform!indexDone(id, pid)
+
+/*
+ * A model of an index table
+ */
+process class Switch(p : ModelParameters, id : Integer)
+ports
+    platform
+    flow
+    acp
+messages
+    flow!putPieceOnIdx(Integer, Integer) // pid, type
+    flow!toOutput(Integer)
+    platform?enableSwitch(Integer, Integer, Integer) // switch id, pid, type
+    platform?disableSwitch(Integer, Integer, Integer)
+    platform!switchDone(Integer, Integer, Integer)
+    platform!getSwitchEnergy(Integer, Real)
+    acp!write(String)
+    acp?read(String)
+variables
+    iAction : Integer
+init
+    initialize()()
+methods
+    initialize()()
+        iAction := 0;
+        receive()()
+
+    receive()() | i, pid, type : Integer |
+        sel
+            platform?enableSwitch(i, pid, type | i == id);
+            move(pid, type, "enable")()
+        or
+            platform?disableSwitch(i, pid, type | i == id);
+            move(pid, type, "disable")()
+        or
+            platform!getSwitchEnergy(id, -1.0)
+        les;
+        receive()()
+
+    move(pid, type : Integer, action : String)() | str : String, actionID : Integer |
+        if id == 2 then
+            delay p pp sw2Time;
+            if action = "enable" then
+                flow!putPieceOnIdx(pid, type)
+            fi
+        else if id == 3 then
+            if action = "enable" then
+                delay p pp sw3EnableTime
+            else
+                delay p pp sw3DisableTime;
+                flow!toOutput(pid)
+            fi
+        fi fi;
+        actionID := 70000 + id * 100 + iAction;
+        iAction := iAction + 1;
+        acp!write("Action,Switch" + id printString + action + "," + actionID printString + ",Switch" + id printString +
+            ".switch." + action + ",0,0,0;");
+        acp!write("Release " + actionID printString + ";");
+        acp?read(str | str = "{" + actionID printString + "@COMP");
+        platform!switchDone(id, pid, type)
+
+/*
+ * A model of a Pick and place unit
+ */
+process class PickAndPlace(p : ModelParameters, id : Integer)
+ports
+    platform
+    acp
+messages
+    platform?pickAndPlace(Integer, Integer)
+    platform!pickAndPlaceDone(Integer, Integer)
+    platform!getPandPEnergy(Real)
+    acp!write(String)
+    acp?read(String)
+variables
+    iAction : Integer
+init
+    initialize()()
+methods
+    initialize()()
+        iAction := 0;
+        par
+            receive()()
+        and
+            provideEnergy()()
+        rap
+
+    provideEnergy()()
+        platform!getPandPEnergy(-1.0);
+        provideEnergy()()
+
+    receive()() | pid : Integer, i : Integer, actionID : Integer, str : String |
+        platform?pickAndPlace(i, pid | i == id);
+        delay p pp pickAndPlaceTime;
+        actionID := 80000 + id * 100 + iAction;
+        iAction := iAction + 1;
+        acp!write("Action,VacuumOn," + actionID printString + ",PickPlace.vacuum.grab,0,0,0;");
+        acp!write("Release " + actionID printString + ";");
+        acp?read(str | str = "{" + actionID printString + "@COMP");
+        actionID := 80000 + id * 100 + iAction;
+        iAction := iAction + 1;
+        acp!write("MoveToAction,AtBelt," + actionID printString +
+            ",move PickPlace.yzMotor to At_Belt with speed profile normal,0,0,0;");
+        acp!write("Release " + actionID printString + ";");
+        acp?read(str | str = "{" + actionID printString + "@COMP");
+        actionID := 80000 + id * 100 + iAction;
+        iAction := iAction + 1;
+        acp!write("MoveToAction,AboveBelt," + actionID printString +
+            ",move PickPlace.yzMotor to Above_Belt with speed profile normal,0,0,0;");
+        acp!write("Release " + actionID printString + ";");
+        acp?read(str | str = "{" + actionID printString + "@COMP");
+        actionID := 80000 + id * 100 + iAction;
+        iAction := iAction + 1;
+        acp!write("MoveToAction,AboveTable," + actionID printString +
+            ",move PickPlace.yzMotor to Above_Table with speed profile normal,0,0,0;");
+        acp!write("Release " + actionID printString + ";");
+        acp?read(str | str = "{" + actionID printString + "@COMP");
+        actionID := 80000 + id * 100 + iAction;
+        iAction := iAction + 1;
+        acp!write("MoveToAction,AtTable," + actionID printString +
+            ",move PickPlace.yzMotor to At_Table with speed profile normal,0,0,0;");
+        acp!write("Release " + actionID printString + ";");
+        acp?read(str | str = "{" + actionID printString + "@COMP");
+        actionID := 80000 + id * 100 + iAction;
+        iAction := iAction + 1;
+        acp!write("Action,VacuumOff," + actionID printString + ",PickPlace.vacuum.ungrab,0,0,0;");
+        acp!write("Release " + actionID printString + ";");
+        acp?read(str | str = "{" + actionID printString + "@COMP");
+        actionID := 80000 + id * 100 + iAction;
+        iAction := iAction + 1;
+        acp!write("MoveToAction,AboveTableBack," + actionID printString +
+            ",move PickPlace.yzMotor to Above_Table with speed profile normal,0,0,0;");
+        acp!write("Release " + actionID printString + ";");
+        acp?read(str | str = "{" + actionID printString + "@COMP");
+        actionID := 80000 + id * 100 + iAction;
+        iAction := iAction + 1;
+        acp!write("MoveToAction,AboveBeltBack," + actionID printString +
+            ",move PickPlace.yzMotor to Above_Belt with speed profile normal,0,0,0;");
+        acp!write("Release " + actionID printString + ";");
+        acp?read(str | str = "{" + actionID printString + "@COMP");
+        platform!pickAndPlaceDone(id, pid);
+        receive()()
+
+process class PortProcess()
+ports
+    ACport
+    acp
+    plf
+messages
+    ACport!write(String)
+    ACport?readUntil(String)
+    ACport!setReadUntilSeparator(Char)
+    ACport!close()
+    acp?write(String)
+    acp!read(String)
+    plf?close()
+variables
+
+init
+    initialize()()
+methods
+    initialize()()
+        ACport!setReadUntilSeparator('}');
+        run()()
+
+    run()() | writeStr : String, readStr : String |
+        sel
+            acp?write(writeStr);
+            new(Console) writeLine("Writing to AC: " + writeStr);
+            ACport!write(writeStr);
+            run()()
+        or
+            ACport?readUntil(readStr | readStr != nil);
+            new(Console) writeLine("Receiving from AC: " + readStr);
+            abort
+                delay 0.000001;
+                {
+                    new(Console) writeLine("MODELING ERROR: application cannot receive read( " + readStr + ")");
+                    new(Observer) register halt
+                }
+            with (acp!read(readStr));
+            run()()
+        or
+            plf?close();
+            ACport!close()
+        les
