@@ -1180,11 +1180,11 @@
         <ownedComment xmi:type="uml:Comment" xmi:id="_hxLGQEh3UbG51hHFmE6_HQ" annotatedElement="_nuWUEObeEfGP-dqCs_iRcA">
           <body>Use component costs for the selected configuration and supply the batch makespan and energy from the performance analysis. For a one-arm design, use zero for arm2Cost. Convert energy to megajoules before checking PR-01. The economics and eligibility diagrams bind the same analysis properties.</body>
         </ownedComment>
-        <ownedAttribute xmi:type="uml:Property" xmi:id="_qPfbIObeEfGP-dqCs_iRcA" name="cBOM" type="_u5ZF0ObbEfGP-dqCs_iRcA" aggregation="composite"/>
-        <ownedAttribute xmi:type="uml:Property" xmi:id="_tevlYObeEfGP-dqCs_iRcA" name="cPrice" type="_vTKQsObbEfGP-dqCs_iRcA" aggregation="composite"/>
-        <ownedAttribute xmi:type="uml:Property" xmi:id="_wXSf0ObeEfGP-dqCs_iRcA" name="cVolume" type="_vJIyAObbEfGP-dqCs_iRcA" aggregation="composite"/>
-        <ownedAttribute xmi:type="uml:Property" xmi:id="_zPmwwObeEfGP-dqCs_iRcA" name="cProfit" type="_vdWugObbEfGP-dqCs_iRcA" aggregation="composite"/>
-        <ownedAttribute xmi:type="uml:Property" xmi:id="_e2Ii-OPXUralAY6g_tv1pg" name="cLimits" type="_FI4XXNkwV8ORKAznIbBntg" aggregation="composite"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="_qPfbIObeEfGP-dqCs_iRcA" name="cBOM" type="_u5ZF0ObbEfGP-dqCs_iRcA" aggregation="composite" association="_YvijNjWEVamxZHyrlhftyw"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="_tevlYObeEfGP-dqCs_iRcA" name="cPrice" type="_vTKQsObbEfGP-dqCs_iRcA" aggregation="composite" association="_HbOUnGJEWN-KaCQDDUIPpQ"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="_wXSf0ObeEfGP-dqCs_iRcA" name="cVolume" type="_vJIyAObbEfGP-dqCs_iRcA" aggregation="composite" association="_NMEPeCTiWmSJi6H3l7RehA"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="_zPmwwObeEfGP-dqCs_iRcA" name="cProfit" type="_vdWugObbEfGP-dqCs_iRcA" aggregation="composite" association="_uky_DIjmXGOoaVKHh7WooA"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="_e2Ii-OPXUralAY6g_tv1pg" name="cLimits" type="_FI4XXNkwV8ORKAznIbBntg" aggregation="composite" association="_bKi0hCPRXKubJzrQnKkjqQ"/>
         <ownedAttribute xmi:type="uml:Property" xmi:id="_T5tW-kXDUQi28e5DqsxHdQ" name="arm1Cost" visibility="public">
           <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Real"/>
         </ownedAttribute>
@@ -1301,6 +1301,21 @@
       <packagedElement xmi:type="uml:Abstraction" xmi:id="_4OlP4_z4XZWA2_xEvgU5HQ" name="Refine BR-01" client="_FI4XXNkwV8ORKAznIbBntg" supplier="_1vmEQORMEfGD2PzXPcaESg"/>
       <packagedElement xmi:type="uml:Abstraction" xmi:id="_Q4sEN2ceVtOsccStRdIECg" name="Refine BR-01.1" client="_FI4XXNkwV8ORKAznIbBntg" supplier="_AaHtQORNEfGD2PzXPcaESg"/>
       <packagedElement xmi:type="uml:Abstraction" xmi:id="_s22fMV_GWwihTqdTzvU30Q" name="Refine BR-02" client="_vdWugObbEfGP-dqCs_iRcA" supplier="_KuuJkORNEfGD2PzXPcaESg"/>
+      <packagedElement xmi:type="uml:Association" xmi:id="_YvijNjWEVamxZHyrlhftyw" memberEnd="_qPfbIObeEfGP-dqCs_iRcA _g5lJhHtvX12RKwHEx8BKSg">
+        <ownedEnd xmi:type="uml:Property" xmi:id="_g5lJhHtvX12RKwHEx8BKSg" type="_nuWUEObeEfGP-dqCs_iRcA" association="_YvijNjWEVamxZHyrlhftyw"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="_HbOUnGJEWN-KaCQDDUIPpQ" memberEnd="_tevlYObeEfGP-dqCs_iRcA _eLu_ki4WWXOmXLgnfoR72w">
+        <ownedEnd xmi:type="uml:Property" xmi:id="_eLu_ki4WWXOmXLgnfoR72w" type="_nuWUEObeEfGP-dqCs_iRcA" association="_HbOUnGJEWN-KaCQDDUIPpQ"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="_NMEPeCTiWmSJi6H3l7RehA" memberEnd="_wXSf0ObeEfGP-dqCs_iRcA _zbGWZ6-1Vx271Ao0rrbp-g">
+        <ownedEnd xmi:type="uml:Property" xmi:id="_zbGWZ6-1Vx271Ao0rrbp-g" type="_nuWUEObeEfGP-dqCs_iRcA" association="_NMEPeCTiWmSJi6H3l7RehA"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="_uky_DIjmXGOoaVKHh7WooA" memberEnd="_zPmwwObeEfGP-dqCs_iRcA _0KAtt8cPVZ2HQlWq_KHSJA">
+        <ownedEnd xmi:type="uml:Property" xmi:id="_0KAtt8cPVZ2HQlWq_KHSJA" type="_nuWUEObeEfGP-dqCs_iRcA" association="_uky_DIjmXGOoaVKHh7WooA"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="_bKi0hCPRXKubJzrQnKkjqQ" memberEnd="_e2Ii-OPXUralAY6g_tv1pg _egWHb-0NWDudLBNQgmI0qQ">
+        <ownedEnd xmi:type="uml:Property" xmi:id="_egWHb-0NWDudLBNQgmI0qQ" type="_nuWUEObeEfGP-dqCs_iRcA" association="_bKi0hCPRXKubJzrQnKkjqQ"/>
+      </packagedElement>
     </packagedElement>
     <profileApplication xmi:type="uml:ProfileApplication" xmi:id="_Muhi8OPxEfGg8KH2-CF6mA">
       <eAnnotations xmi:type="ecore:EAnnotation" xmi:id="_MunpkOPxEfGg8KH2-CF6mA" source="http://www.eclipse.org/uml2/2.0.0/UML">
