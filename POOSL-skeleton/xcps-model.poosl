@@ -5,7 +5,7 @@ import "platform.poosl"
 // (1) Set your application here
 // (2) Ensure that the platform parameters specified in the system declaration below are appropriate
 // (3) Run this file as a POOSL simulation with the trace.ini file.
-import "a0-empty.poosl"
+import "a1-load-bottoms.poosl"
 
 cluster class Everything(p : ModelParameters)
 ports

@@ -1,1 +1,4 @@
-/.metadata/
+.metadata/
+*.etf
+simulator/trace.view
+dse-work/

@@ -1,0 +1,214 @@
+import "parameters.poosl"
+import "helpers.poosl"
+
+cluster class Application()
+ports
+    appMgr
+    plf
+instances
+    s : Syncer(N := 10)
+    pr1 : Product(pid := 1)
+    pr2 : Product(pid := 2)
+    pr3 : Product(pid := 3)
+    pr4 : Product(pid := 4)
+    pr5 : Product(pid := 5)
+    pr6 : Product(pid := 6)
+channels
+    { appMgr, pr1.appMgr, pr2.appMgr, pr3.appMgr, pr4.appMgr, pr5.appMgr, pr6.appMgr }
+    { plf, pr1.plf, pr2.plf, pr3.plf, pr4.plf, pr5.plf, pr6.plf }
+    { s.sync, pr1.sync, pr2.sync, pr3.sync, pr4.sync, pr5.sync, pr6.sync }
+
+
+/*
+ * This process class manages the top and bottom flow for product pid. 
+ */
+process class Product(pid : Integer)
+ports
+    appMgr
+    plf
+    sync
+messages
+    // ApplicationManager interface
+    appMgr?start()
+    appMgr!done()
+    // Synchronization between product processes:
+    sync!go(Integer)
+    sync!waitFor(Integer)
+    sync!claim(Integer)
+    sync!release(Integer)
+    // Gantry arm interface
+    plf!loadTop(Integer, Integer)
+    plf?loadTopDone(Integer, Integer)
+    plf!loadBottom(Integer, Integer)
+    plf?loadBottomDone(Integer, Integer)
+    plf!storeProduct(Integer, Integer)
+    plf?storeProductBeltFree(Integer, Integer)
+    plf?storeProductDone(Integer, Integer)
+    // Flow interface: sensor inputs and belt control
+    plf?await1(Integer, Integer) // pid, type (1=top, 2=bottom, 3=product)
+    plf?await2(Integer, Integer)
+    plf?await4(Integer, Integer)
+    plf?pass5(Integer, Integer)
+    plf?await8(Integer, Integer)
+    plf?pass20(Integer, Integer)
+    plf!enableBelt(Integer)
+    plf!disableBelt(Integer)
+    plf!waitUntilMoving(Integer)
+    // Stopper interface
+    plf!stop(Integer, Integer)
+    plf!go(Integer, Integer)
+    // Flipper interface
+    plf!turnerFlip(Integer, Integer)
+    plf?turnerDone(Integer, Integer)
+    // Index table interface
+    plf!indexAlignBelt(Integer, Integer)
+    plf!indexAlignPandP(Integer, Integer)
+    plf?indexDone(Integer, Integer)
+    // Switch interface
+    plf!enableSwitch(Integer, Integer, Integer)
+    plf!disableSwitch(Integer, Integer, Integer)
+    plf?switchDone(Integer, Integer, Integer)
+    // Pick-and-place interface
+    plf!pickAndPlace(Integer, Integer)
+    plf?pickAndPlaceDone(Integer, Integer)
+variables
+
+init
+    produceProduct()()
+methods
+    /*
+     * Step 1: load 6 bottoms onto the 6 holders of index table 2.
+     * Product pid loads bottom pid, pushes it on the table, and turns the
+     * table 60 deg so the next empty holder faces belt 2.
+     */
+    produceProduct()()
+        waitForStart()();
+        loadBottom(1)();                 // gantry 1: storage -> belt 1
+        waitForBottomAtSensor1()();      // every sensor must be awaited
+        waitForBottomAtSensor2()();
+        waitForBottomAtSensor4()();
+        waitForBottomPastSensor5()();
+        pushBottomOnIndexTable()();      // switch 2 enable + disable, both confirmed
+        signalStartNextProduct()();      // next bottom needs >= 6.6 s to reach switch 2; 60 deg turn <= 5.58 s
+        if pid < 6 then
+            rotate30fromBelt()();        // 30 deg
+            rotate30fromPandP()()        // +30 deg = 60 deg: next empty holder at belt 2
+        else
+            appMgr!done()
+        fi
+
+    waitForStart()()
+        if pid == 1 then
+            appMgr?start()
+        else if pid > 1 then
+            sync!waitFor(pid - 1)
+        fi fi
+
+    signalStartNextProduct()()
+        if pid < 6 then
+            sync!go(pid)
+        fi
+
+    loadTop(gid : Integer)() | i1, i2 : Integer |
+        plf!loadTop(gid, pid);
+        plf?loadTopDone(i1, i2 | (i1 == gid) & (i2 == pid))
+
+    loadBottom(gid : Integer)() | i1, i2 : Integer |
+        plf!loadBottom(gid, pid);
+        plf?loadBottomDone(i1, i2 | (i1 == gid) & (i2 == pid))
+
+    grabProduct(gid : Integer)() | i1, i2 : Integer |
+        plf!storeProduct(gid, pid);
+        plf?storeProductBeltFree(i1, i2 | (i1 == gid) & (i2 == pid))
+
+    storeProduct(gid : Integer)() | i1, i2 : Integer |
+        plf?storeProductDone(i1, i2 | (i1 == gid) & (i2 == pid))
+
+    waitForTopAtSensor1()() | i, type : Integer |
+        plf?await1(i, type | (i == pid) & (type == 1))
+
+    waitForTopAtSensor2()() | i, type : Integer |
+        plf?await2(i, type | (i == pid) & (type == 1))
+
+    waitForTopAtSensor4()() | i, type : Integer |
+        plf?await4(i, type | (i == pid) & (type == 1))
+
+    waitForTopPastSensor5()() | i, type : Integer |
+        plf?pass5(i, type | (i == pid) & (type == 1))
+
+    waitForTopAtSensor8()() | i, type : Integer |
+        plf?await8(i, type | (i == pid) & (type == 1))
+
+    waitForBottomAtSensor1()() | i, type : Integer |
+        plf?await1(i, type | (i == pid) & (type == 2))
+
+    waitForBottomAtSensor2()() | i, type : Integer |
+        plf?await2(i, type | (i == pid) & (type == 2))
+
+    waitForBottomAtSensor4()() | i, type : Integer |
+        plf?await4(i, type | (i == pid) & (type == 2))
+
+    waitForBottomPastSensor5()() | i, type : Integer |
+        plf?pass5(i, type | (i == pid) & (type == 2))
+
+    waitForProductPastSensor20()() | i, type : Integer |
+        plf?pass20(i, type | (i == pid) & (type == 3))
+
+    startBelt(bid : Integer)()
+        plf!enableBelt(bid)
+
+    stopBelt(bid : Integer)()
+        plf!disableBelt(bid)
+
+    rotate30fromBelt()() | i1, i2 : Integer |
+        plf!indexAlignPandP(2, pid);
+        plf?indexDone(i1, i2 | (i1 == 2) & (i2 == pid))
+
+    rotate30fromPandP()() | i1, i2 : Integer |
+        plf!indexAlignBelt(2, pid);
+        plf?indexDone(i1, i2 | (i1 == 2) & (i2 == pid))
+
+    rotate90fromBelt()() | i1, i2 : Integer |
+        plf!indexAlignPandP(2, pid);
+        plf?indexDone(i1, i2 | (i1 == 2) & (i2 == pid));
+        plf!indexAlignBelt(2, pid);
+        plf?indexDone(i1, i2 | (i1 == 2) & (i2 == pid));
+        plf!indexAlignPandP(2, pid);
+        plf?indexDone(i1, i2 | (i1 == 2) & (i2 == pid))
+
+    rotate90fromPandP()() | i1, i2 : Integer |
+        plf!indexAlignBelt(2, pid);
+        plf?indexDone(i1, i2 | (i1 == 2) & (i2 == pid));
+        plf!indexAlignPandP(2, pid);
+        plf?indexDone(i1, i2 | (i1 == 2) & (i2 == pid));
+        plf!indexAlignBelt(2, pid);
+        plf?indexDone(i1, i2 | (i1 == 2) & (i2 == pid))
+
+    blockUntilBeltIsMoving(bid : Integer)()
+        plf!waitUntilMoving(bid)
+
+    extendStopper(sid : Integer)()
+        plf!stop(sid, pid)
+
+    retractStopper(sid : Integer)()
+        plf!go(sid, pid)
+
+    flipPiece()() | i1, i2 : Integer |
+        plf!turnerFlip(1, pid);
+        plf?turnerDone(i1, i2 | (i1 == 1) & (i2 == pid))
+
+    pushBottomOnIndexTable()() | i1, i2, i3 : Integer |
+        plf!enableSwitch(2, pid, 2);
+        plf?switchDone(i1, i2, i3 | (i1 == 2) & (i2 == pid) & (i3 == 2));
+        plf!disableSwitch(2, pid, 2);
+        plf?switchDone(i1, i2, i3 | (i1 == 2) & (i2 == pid) & (i3 == 2))
+
+    pushProductToBelt4()() | i1, i2, i3 : Integer |
+        plf!disableSwitch(3, pid, 3);
+        plf?switchDone(i1, i2, i3 | (i1 == 3) & (i2 == pid) & (i3 == 3));
+        plf!enableSwitch(3, pid, 3);
+        plf?switchDone(i1, i2, i3 | (i1 == 3) & (i2 == pid) & (i3 == 3))
+
+    pickAndPlace()() | i1, i2 : Integer |
+        plf!pickAndPlace(1, pid);
+        plf?pickAndPlaceDone(i1, i2 | (i1 == 1) & (i2 == pid))
