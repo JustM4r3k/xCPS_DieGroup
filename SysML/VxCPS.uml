@@ -511,134 +511,796 @@
           <ownedEnd xmi:type="uml:Property" xmi:id="_bVTewOP0EfGr5_9O2LRA1g" name="machine operator" type="_Z-cO8OPzEfGr5_9O2LRA1g" association="_bVMxEOP0EfGr5_9O2LRA1g"/>
         </packagedElement>
       </packagedElement>
-      <packagedElement xmi:type="uml:Package" xmi:id="_ummQoOPxEfGr5_9O2LRA1g" name="Activities"/>
+      <packagedElement xmi:type="uml:Package" xmi:id="_ummQoOPxEfGr5_9O2LRA1g" name="Activities">
+        <packagedElement xmi:type="uml:Activity" xmi:id="_YLopuv0_V2uercmojDsvKg" name="Assemble batch" node="_TgDX4Nc0WSObkaxI6bO-uw _i5vdepGvUw-ew_ZR1O0fQw _dV2QQgD-XfqR19Iclv1_mQ _6jLXeizBVka_b2_FN9nIxA _pCZsHlSHVre0xioaQ6y8Ow _94TmGzjPWTmYpm-PTe-o0A _GrJG2q9iUSWYP002AlwTJA _NVJPBvpbUj-JZzoRbf7YGg _hXl2tQ50VsO-UZhnwlV-8Q">
+          <ownedComment xmi:type="uml:Comment" xmi:id="_VImsmj82UbaSKBMMHvBezg" annotatedElement="_YLopuv0_V2uercmojDsvKg">
+            <body>Coordinate assembly of ten products from ten tops and ten bottoms. Product requests may overlap, subject to resource admission. A product counts toward the batch only after its storage confirmation has been recorded.</body>
+          </ownedComment>
+          <edge xmi:type="uml:ControlFlow" xmi:id="_JOPma1X5Umenn8sMzcJVFQ" source="_TgDX4Nc0WSObkaxI6bO-uw" target="_i5vdepGvUw-ew_ZR1O0fQw"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="_nF3-N81MUGOVrvopcpazNQ" source="_i5vdepGvUw-ew_ZR1O0fQw" target="_dV2QQgD-XfqR19Iclv1_mQ"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="_Lav3WyKCWhKfJA7DUS2LYA" source="_dV2QQgD-XfqR19Iclv1_mQ" target="_6jLXeizBVka_b2_FN9nIxA"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="_MmMLVhRxXEuzzGDvrMeUOA" source="_6jLXeizBVka_b2_FN9nIxA" target="_pCZsHlSHVre0xioaQ6y8Ow"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="_3zHLfiIXVA-Eq4ADQYnR6A" source="_pCZsHlSHVre0xioaQ6y8Ow" target="_94TmGzjPWTmYpm-PTe-o0A"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="_vhuYVXyDWYyl6EcRwbH5-w" source="_94TmGzjPWTmYpm-PTe-o0A" target="_GrJG2q9iUSWYP002AlwTJA"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="_Di19G7hLXTSOO04WYtik7w" source="_GrJG2q9iUSWYP002AlwTJA" target="_6jLXeizBVka_b2_FN9nIxA">
+            <guard xmi:type="uml:OpaqueExpression" xmi:id="_qQblKWiSU9iSIse4gi0Jiw">
+              <language>Text</language>
+              <body>fewer than 10 started</body>
+            </guard>
+          </edge>
+          <edge xmi:type="uml:ControlFlow" xmi:id="_O7jwHlT8VB6Qty6UdIjpWA" source="_GrJG2q9iUSWYP002AlwTJA" target="_NVJPBvpbUj-JZzoRbf7YGg">
+            <guard xmi:type="uml:OpaqueExpression" xmi:id="_LkxwExLbX5K_--2ibY4wrw">
+              <language>Text</language>
+              <body>10 started</body>
+            </guard>
+          </edge>
+          <edge xmi:type="uml:ControlFlow" xmi:id="_5sKyv0YRXL2fLO2if_ll6w" source="_NVJPBvpbUj-JZzoRbf7YGg" target="_hXl2tQ50VsO-UZhnwlV-8Q"/>
+          <node xmi:type="uml:InitialNode" xmi:id="_TgDX4Nc0WSObkaxI6bO-uw" outgoing="_JOPma1X5Umenn8sMzcJVFQ"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="_i5vdepGvUw-ew_ZR1O0fQw" name="Wait for operator to start batch" incoming="_JOPma1X5Umenn8sMzcJVFQ" outgoing="_nF3-N81MUGOVrvopcpazNQ">
+            <language>Text</language>
+            <body>Begin on the operator's batch-start request for ten matched tops and bottoms.</body>
+          </node>
+          <node xmi:type="uml:OpaqueAction" xmi:id="_dV2QQgD-XfqR19Iclv1_mQ" name="Open batch record" incoming="_nF3-N81MUGOVrvopcpazNQ" outgoing="_Lav3WyKCWhKfJA7DUS2LYA">
+            <language>Text</language>
+            <body>Start the batch with zero assembly starts and zero products stored.</body>
+          </node>
+          <node xmi:type="uml:MergeNode" xmi:id="_6jLXeizBVka_b2_FN9nIxA" incoming="_Lav3WyKCWhKfJA7DUS2LYA _Di19G7hLXTSOO04WYtik7w" outgoing="_MmMLVhRxXEuzzGDvrMeUOA"/>
+          <node xmi:type="uml:CallBehaviorAction" xmi:id="_pCZsHlSHVre0xioaQ6y8Ow" name="Start one product assembly" behavior="__ll-h418Wy67S1lkq6DTfQ" isSynchronous="false" incoming="_MmMLVhRxXEuzzGDvrMeUOA" outgoing="_3zHLfiIXVA-Eq4ADQYnR6A"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="_94TmGzjPWTmYpm-PTe-o0A" name="Count product started" incoming="_3zHLfiIXVA-Eq4ADQYnR6A" outgoing="_vhuYVXyDWYyl6EcRwbH5-w">
+            <language>Text</language>
+            <body>Increment the number of assemblies started in this batch.</body>
+          </node>
+          <node xmi:type="uml:DecisionNode" xmi:id="_GrJG2q9iUSWYP002AlwTJA" incoming="_vhuYVXyDWYyl6EcRwbH5-w" outgoing="_Di19G7hLXTSOO04WYtik7w _O7jwHlT8VB6Qty6UdIjpWA"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="_NVJPBvpbUj-JZzoRbf7YGg" name="Wait for 10 storage confirmations" incoming="_O7jwHlT8VB6Qty6UdIjpWA" outgoing="_5sKyv0YRXL2fLO2if_ll6w">
+            <language>Text</language>
+            <body>Wait until ten products from this batch have been stored. Include completions recorded while assemblies were still being started.</body>
+          </node>
+          <node xmi:type="uml:ActivityFinalNode" xmi:id="_hXl2tQ50VsO-UZhnwlV-8Q" incoming="_5sKyv0YRXL2fLO2if_ll6w"/>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Activity" xmi:id="__ll-h418Wy67S1lkq6DTfQ" name="Assemble product" node="_gRbjYKW0VcmR2-Vd3IENuA _Rv8NTvvCX1ipkW6ywjUQAg _FKURfroaW7ywkiggy0AT8g _Bpiia0blWiCyzpNCTGzXEQ _53TesYd2Xk2RdH34WyZkJA _OHbRhZQcV2i80k_zunn2xQ _L_CPQRpXXJ6fZhCy7R0MGw _jrQXWJDLVZGAnyZLZY0xbQ _mtY391_bX3yxZn79uOERBA">
+          <ownedComment xmi:type="uml:Comment" xmi:id="_jWoyosocWNCzgU5ct4pTow" annotatedElement="__ll-h418Wy67S1lkq6DTfQ">
+            <body>Coordinate assembly of one product. Stage the top before releasing its matching bottom into the shared feed. The stored-product confirmation is retained by the batch coordinator, including confirmations received during dispatch.</body>
+          </ownedComment>
+          <edge xmi:type="uml:ControlFlow" xmi:id="_jNejTOwwVzm85fXHDKbQcQ" source="_gRbjYKW0VcmR2-Vd3IENuA" target="_Rv8NTvvCX1ipkW6ywjUQAg"/>
+          <edge xmi:type="uml:ObjectFlow" xmi:id="_hX8VI0t4V7yFFC8rM6uYoA" source="_gb2eL_EYX0yg4uVZvRZgzA" target="_m0no1vhVWhawVHa-etvMOA"/>
+          <edge xmi:type="uml:ObjectFlow" xmi:id="_2JpPFYEFWKKlEbEQtSBk3Q" source="_MHbW31smVAGGUVI9yZFcWA" target="_6we0K3XDXJOCD3bDquLkSQ"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="_GoYtiJr3Wey1ErIg75HWNQ" source="_FKURfroaW7ywkiggy0AT8g" target="_Bpiia0blWiCyzpNCTGzXEQ"/>
+          <edge xmi:type="uml:ObjectFlow" xmi:id="_DHelshzdXImk_Orr1kh0QA" source="_lFZQlZoMVFiw7YVXxpdZOQ" target="_nmQ2JufNUcayxhaFpo-pUQ"/>
+          <edge xmi:type="uml:ObjectFlow" xmi:id="_PCrLzk2AXwq0EDb3L0KtPw" source="_PXHwRhzwWfSzR_LIgCI2gg" target="_qyxs_TSYXFKUkpT9u8ppUw"/>
+          <edge xmi:type="uml:ObjectFlow" xmi:id="_Muq6_UzKVgCyICrjD3QzIg" source="_f910Ku6UX1CHQWb4ER9DyQ" target="_7YXWyhWGUGaCssVOWsXHCw"/>
+          <edge xmi:type="uml:ObjectFlow" xmi:id="_GLDzpMjwVPCvOrT9kUU60A" source="_K0Z0jtxdUdGv0Td8tdFUQg" target="_M_-WR34PVGKogAEAgLMJsg"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="_uWaNhPxFWG-zdR_dM9bj-g" source="_L_CPQRpXXJ6fZhCy7R0MGw" target="_jrQXWJDLVZGAnyZLZY0xbQ"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="_qSWSxWy9V5CDsaz7wKgB4w" source="_jrQXWJDLVZGAnyZLZY0xbQ" target="_mtY391_bX3yxZn79uOERBA"/>
+          <node xmi:type="uml:InitialNode" xmi:id="_gRbjYKW0VcmR2-Vd3IENuA" outgoing="_jNejTOwwVzm85fXHDKbQcQ"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="_Rv8NTvvCX1ipkW6ywjUQAg" name="Select one top and one bottom" incoming="_jNejTOwwVzm85fXHDKbQcQ">
+            <outputValue xmi:type="uml:OutputPin" xmi:id="_gb2eL_EYX0yg4uVZvRZgzA" name="top" type="_-mhjEOTYEfGHHe_n3jyJ4w" outgoing="_hX8VI0t4V7yFFC8rM6uYoA"/>
+            <outputValue xmi:type="uml:OutputPin" xmi:id="_MHbW31smVAGGUVI9yZFcWA" name="bottom" type="_AwC0UOTZEfGHHe_n3jyJ4w" outgoing="_2JpPFYEFWKKlEbEQtSBk3Q"/>
+            <language>Text</language>
+            <body>Reserve one available top and one available bottom in storage for this product assembly.</body>
+          </node>
+          <node xmi:type="uml:CallBehaviorAction" xmi:id="_FKURfroaW7ywkiggy0AT8g" name="Stage top at pick-up" behavior="_w_OciJJlUSS0-vfFzQ5A8w" outgoing="_GoYtiJr3Wey1ErIg75HWNQ">
+            <argument xmi:type="uml:InputPin" xmi:id="_m0no1vhVWhawVHa-etvMOA" name="raw top" type="_-mhjEOTYEfGHHe_n3jyJ4w" incoming="_hX8VI0t4V7yFFC8rM6uYoA"/>
+            <result xmi:type="uml:OutputPin" xmi:id="_lFZQlZoMVFiw7YVXxpdZOQ" name="top at pick-up" type="_-mhjEOTYEfGHHe_n3jyJ4w" outgoing="_DHelshzdXImk_Orr1kh0QA"/>
+          </node>
+          <node xmi:type="uml:CallBehaviorAction" xmi:id="_Bpiia0blWiCyzpNCTGzXEQ" name="Stage bottom on indexing table" behavior="_AUJJhCxTV4-dFbWe0xeKVg" incoming="_GoYtiJr3Wey1ErIg75HWNQ">
+            <argument xmi:type="uml:InputPin" xmi:id="_6we0K3XDXJOCD3bDquLkSQ" name="raw bottom" type="_AwC0UOTZEfGHHe_n3jyJ4w" incoming="_2JpPFYEFWKKlEbEQtSBk3Q"/>
+            <result xmi:type="uml:OutputPin" xmi:id="_PXHwRhzwWfSzR_LIgCI2gg" name="bottom in pocket" type="_AwC0UOTZEfGHHe_n3jyJ4w" outgoing="_PCrLzk2AXwq0EDb3L0KtPw"/>
+          </node>
+          <node xmi:type="uml:CallBehaviorAction" xmi:id="_53TesYd2Xk2RdH34WyZkJA" name="Place top on bottom" behavior="_tHt__QyxWNugEh5etxAWjA">
+            <argument xmi:type="uml:InputPin" xmi:id="_nmQ2JufNUcayxhaFpo-pUQ" name="top at pick-up" type="_-mhjEOTYEfGHHe_n3jyJ4w" incoming="_DHelshzdXImk_Orr1kh0QA"/>
+            <argument xmi:type="uml:InputPin" xmi:id="_qyxs_TSYXFKUkpT9u8ppUw" name="bottom in pocket" type="_AwC0UOTZEfGHHe_n3jyJ4w" incoming="_PCrLzk2AXwq0EDb3L0KtPw"/>
+            <result xmi:type="uml:OutputPin" xmi:id="_f910Ku6UX1CHQWb4ER9DyQ" name="product in pocket" type="_COiLkOTZEfGHHe_n3jyJ4w" outgoing="_Muq6_UzKVgCyICrjD3QzIg"/>
+          </node>
+          <node xmi:type="uml:CallBehaviorAction" xmi:id="_OHbRhZQcV2i80k_zunn2xQ" name="Discharge product to Belt 5" behavior="_eleFMNvGWGOTuQGgXWk6bw">
+            <argument xmi:type="uml:InputPin" xmi:id="_7YXWyhWGUGaCssVOWsXHCw" name="product in pocket" type="_COiLkOTZEfGHHe_n3jyJ4w" incoming="_Muq6_UzKVgCyICrjD3QzIg"/>
+            <result xmi:type="uml:OutputPin" xmi:id="_K0Z0jtxdUdGv0Td8tdFUQg" name="product at Belt 5 pick-up" type="_COiLkOTZEfGHHe_n3jyJ4w" outgoing="_GLDzpMjwVPCvOrT9kUU60A"/>
+          </node>
+          <node xmi:type="uml:CallBehaviorAction" xmi:id="_L_CPQRpXXJ6fZhCy7R0MGw" name="Store finished product" behavior="_rV3BHJk0WWWeBN7VlI1YsQ" outgoing="_uWaNhPxFWG-zdR_dM9bj-g">
+            <argument xmi:type="uml:InputPin" xmi:id="_M_-WR34PVGKogAEAgLMJsg" name="product at Belt 5 pick-up" type="_COiLkOTZEfGHHe_n3jyJ4w" incoming="_GLDzpMjwVPCvOrT9kUU60A"/>
+          </node>
+          <node xmi:type="uml:OpaqueAction" xmi:id="_jrQXWJDLVZGAnyZLZY0xbQ" name="Record storage confirmation" incoming="_uWaNhPxFWG-zdR_dM9bj-g" outgoing="_qSWSxWy9V5CDsaz7wKgB4w">
+            <language>Text</language>
+            <body>Count one stored product for the batch when the storage activity completes.</body>
+          </node>
+          <node xmi:type="uml:ActivityFinalNode" xmi:id="_mtY391_bX3yxZn79uOERBA" incoming="_qSWSxWy9V5CDsaz7wKgB4w"/>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Activity" xmi:id="_eAO-yG-gViWdugEUnLOqbQ" name="Load a raw piece" node="_JAVmXRioWh24rcTp4_Grug _KWPNux_yWHK_F-ToGLLkrg _VeDMpmBcXJuugGW6Gs3KnA _Tv8uPBPwUZOXElmjcX-oNQ _WNh8ZJbIXbCiJEtZXXBhtw _aKW65MYGWAu44rOgx8nCLg _TX9TMPu1UBGVK2H1AlkJlA _Mk3TBSTdVN6XNfYeaB8Ipg _61npOBMyVte_iZOBau2Zpg _HIf_hLEAWMekwHS1lHSlng">
+          <ownedComment xmi:type="uml:Comment" xmi:id="_pNuGPng_UZO92H5rosHSEA" annotatedElement="_eAO-yG-gViWdugEUnLOqbQ">
+            <body>Transfer one identified top or bottom from storage to Belt 1. Reserve the entry before taking an arm. Gantry 1 performs both loading and storage in the one-arm configuration. A two-arm configuration can assign the roles separately.</body>
+          </ownedComment>
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="_8dw06olDV-exxFa0Dho4Zg" name="raw piece" type="_TkrPcOwVEfG-0uJH-J03oA"/>
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="_iPV_4BmDW82MXR9IXQYiEA" name="piece on Belt 1" direction="out" type="_TkrPcOwVEfG-0uJH-J03oA"/>
+          <edge xmi:type="uml:ObjectFlow" xmi:id="_sd9ExPpNVbCBmoreq__eww" source="_JAVmXRioWh24rcTp4_Grug" target="_Zj4sWSiBUem_hZuJPighrw"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="_WBgZdKeRV6Otg925mE1ucw" source="_VeDMpmBcXJuugGW6Gs3KnA" target="_Tv8uPBPwUZOXElmjcX-oNQ"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="_kWaTP035UYeTN_imvZ5L5g" source="_Tv8uPBPwUZOXElmjcX-oNQ" target="_WNh8ZJbIXbCiJEtZXXBhtw"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="_kaUp_T-jWZGd1Bz-9t_R3A" source="_WNh8ZJbIXbCiJEtZXXBhtw" target="_aKW65MYGWAu44rOgx8nCLg"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="_kQymSmRLV6ilcBwnFKJOyw" source="_aKW65MYGWAu44rOgx8nCLg" target="_TX9TMPu1UBGVK2H1AlkJlA"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="_SbK1WiCxWP-sbI7j3XbN_w" source="_TX9TMPu1UBGVK2H1AlkJlA" target="_Mk3TBSTdVN6XNfYeaB8Ipg"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="_ZETTTHT2VPOdT7mI0faybA" source="_Mk3TBSTdVN6XNfYeaB8Ipg" target="_61npOBMyVte_iZOBau2Zpg"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="_qEphkTQ4VQ-uqDtMG2GZvA" source="_61npOBMyVte_iZOBau2Zpg" target="_HIf_hLEAWMekwHS1lHSlng"/>
+          <edge xmi:type="uml:ObjectFlow" xmi:id="_I4teOVUIWTCpn-eg1ffSmQ" source="_N62xPz7QWPqppWHgFteSBw" target="_KWPNux_yWHK_F-ToGLLkrg"/>
+          <node xmi:type="uml:ActivityParameterNode" xmi:id="_JAVmXRioWh24rcTp4_Grug" name="raw piece" parameter="_8dw06olDV-exxFa0Dho4Zg" type="_TkrPcOwVEfG-0uJH-J03oA" outgoing="_sd9ExPpNVbCBmoreq__eww"/>
+          <node xmi:type="uml:ActivityParameterNode" xmi:id="_KWPNux_yWHK_F-ToGLLkrg" name="piece on Belt 1" parameter="_iPV_4BmDW82MXR9IXQYiEA" type="_TkrPcOwVEfG-0uJH-J03oA" incoming="_I4teOVUIWTCpn-eg1ffSmQ"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="_VeDMpmBcXJuugGW6Gs3KnA" name="Reserve Belt 1 entry" outgoing="_WBgZdKeRV6Otg925mE1ucw">
+            <inputValue xmi:type="uml:InputPin" xmi:id="_Zj4sWSiBUem_hZuJPighrw" name="piece" type="_TkrPcOwVEfG-0uJH-J03oA" incoming="_sd9ExPpNVbCBmoreq__eww"/>
+            <language>Text</language>
+            <body>Wait for a reserved Belt 1 entry position for this piece before picking it up.</body>
+          </node>
+          <node xmi:type="uml:OpaqueAction" xmi:id="_Tv8uPBPwUZOXElmjcX-oNQ" name="Acquire loading gantry" incoming="_WBgZdKeRV6Otg925mE1ucw" outgoing="_kWaTP035UYeTN_imvZ5L5g">
+            <language>Text</language>
+            <body>Wait for the configured loading arm. Acquire Gantry 1 when it is the only arm.</body>
+          </node>
+          <node xmi:type="uml:OpaqueAction" xmi:id="_WNh8ZJbIXbCiJEtZXXBhtw" name="Claim shared storage zone" incoming="_kWaTP035UYeTN_imvZ5L5g" outgoing="_kaUp_T-jWZGd1Bz-9t_R3A">
+            <language>Text</language>
+            <body>Acquire exclusive access before moving into the area shared by the arms.</body>
+          </node>
+          <node xmi:type="uml:OpaqueAction" xmi:id="_aKW65MYGWAu44rOgx8nCLg" name="Pick piece from storage" incoming="_kaUp_T-jWZGd1Bz-9t_R3A" outgoing="_kQymSmRLV6ilcBwnFKJOyw">
+            <language>Text</language>
+            <body>Pick the selected top or bottom from its reserved storage position.</body>
+          </node>
+          <node xmi:type="uml:OpaqueAction" xmi:id="_TX9TMPu1UBGVK2H1AlkJlA" name="Move arm clear of storage zone" incoming="_kQymSmRLV6ilcBwnFKJOyw" outgoing="_SbK1WiCxWP-sbI7j3XbN_w"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="_Mk3TBSTdVN6XNfYeaB8Ipg" name="Release shared storage zone" incoming="_SbK1WiCxWP-sbI7j3XbN_w" outgoing="_ZETTTHT2VPOdT7mI0faybA"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="_61npOBMyVte_iZOBau2Zpg" name="Place piece on Belt 1" incoming="_ZETTTHT2VPOdT7mI0faybA" outgoing="_qEphkTQ4VQ-uqDtMG2GZvA">
+            <language>Text</language>
+            <body>Deposit the piece in its reserved position. The belt entry now holds that piece.</body>
+          </node>
+          <node xmi:type="uml:OpaqueAction" xmi:id="_HIf_hLEAWMekwHS1lHSlng" name="Release loading gantry" incoming="_qEphkTQ4VQ-uqDtMG2GZvA">
+            <outputValue xmi:type="uml:OutputPin" xmi:id="_N62xPz7QWPqppWHgFteSBw" name="loaded" type="_TkrPcOwVEfG-0uJH-J03oA" outgoing="_I4teOVUIWTCpn-eg1ffSmQ"/>
+            <language>Text</language>
+            <body>Release the arm after confirmed placement. Pass the same piece to conveyor handling.</body>
+          </node>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Activity" xmi:id="_okSiNnNsVrSe3ubMxTkgRg" name="Advance through stopper buffers" node="_0ygK89cnWHypwXb7A8siMg _BgqYGp2fXOyPsXS-SUgvqg __50awU7pXXOgMiSyd3ha6g _S4M8GKhgXbqpmoMkXnt-9g _SEpSeZ8ZVuqcuJVYfJ6kcA _lOKnbbG5XxGN206OrPi10A _k9UK5r51Xu6-QWcmvlixFQ _ivs4CKldV0a4MtVayfdznA _p0InPXSgUdKY25ullZX7pA _Ax185xnPVguVmHcUapnUlg _GsAvrrTpV8qcbmavMACytA _54NhSOG5UcS09AmtlCowFg">
+          <ownedComment xmi:type="uml:Comment" xmi:id="_D5vbiOwqWqSgPvVrlUBGjg" annotatedElement="_okSiNnNsVrSe3ubMxTkgRg">
+            <body>Transfer one piece through the stopper zones ordered for the current route segment. A zone is a reserved section of belt. The piece stays at its current stopper until it has reserved the next zone. Retain the current reservation until the trailing edge clears.</body>
+          </ownedComment>
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="_7EMiSSu-VOiLQYEFvQ4nIQ" name="piece in current zone" type="_TkrPcOwVEfG-0uJH-J03oA"/>
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="_M6NAtceOVSKUYwhthFgtgw" name="piece in destination zone" direction="out" type="_TkrPcOwVEfG-0uJH-J03oA"/>
+          <edge xmi:type="uml:ObjectFlow" xmi:id="_OhwNZIseUuy9l5NCU4o2vg" source="_0ygK89cnWHypwXb7A8siMg" target="_B0ENs-WMWVOlcHMAwKXbjQ"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="_bFVhP01ZWZW3hVGJVXRhug" source="__50awU7pXXOgMiSyd3ha6g" target="_S4M8GKhgXbqpmoMkXnt-9g"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="_XkE_oekIWx2JlZIjvtlgjA" source="_S4M8GKhgXbqpmoMkXnt-9g" target="_SEpSeZ8ZVuqcuJVYfJ6kcA"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="_2pcBTKryVwaFEceo1sD8CQ" source="_SEpSeZ8ZVuqcuJVYfJ6kcA" target="_lOKnbbG5XxGN206OrPi10A"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="_UXfHsRC6UJeDhHagRjPXeA" source="_lOKnbbG5XxGN206OrPi10A" target="_k9UK5r51Xu6-QWcmvlixFQ"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="_cTFGBF2eWQuBurxqhhto8Q" source="_k9UK5r51Xu6-QWcmvlixFQ" target="_ivs4CKldV0a4MtVayfdznA"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="_SWL8nYAsXwi1ZCOHczY_TQ" source="_ivs4CKldV0a4MtVayfdznA" target="_p0InPXSgUdKY25ullZX7pA"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="_w2Ww_H8_UamwdE3l-jTQ4A" source="_p0InPXSgUdKY25ullZX7pA" target="_Ax185xnPVguVmHcUapnUlg"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="_CMXTYmgCUxWpsf_r2X_lcQ" source="_Ax185xnPVguVmHcUapnUlg" target="_GsAvrrTpV8qcbmavMACytA"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="_ioy-gW-8WmWfF-YUGgkI_w" source="_GsAvrrTpV8qcbmavMACytA" target="_S4M8GKhgXbqpmoMkXnt-9g">
+            <guard xmi:type="uml:OpaqueExpression" xmi:id="_KjKj8qpjVmGWrJOGfKxvtA">
+              <language>Text</language>
+              <body>more zones</body>
+            </guard>
+          </edge>
+          <edge xmi:type="uml:ControlFlow" xmi:id="_GSW2OIvSVtiFiNwClP64_g" source="_GsAvrrTpV8qcbmavMACytA" target="_54NhSOG5UcS09AmtlCowFg">
+            <guard xmi:type="uml:OpaqueExpression" xmi:id="_FaFOKjEcU_SrIaAc0W4xow">
+              <language>Text</language>
+              <body>destination reached</body>
+            </guard>
+          </edge>
+          <edge xmi:type="uml:ObjectFlow" xmi:id="_-Yj6TFvAX56IPGtWW15wAQ" source="_mKXhxe3JVJuVvWdrW33b6A" target="_BgqYGp2fXOyPsXS-SUgvqg"/>
+          <node xmi:type="uml:ActivityParameterNode" xmi:id="_0ygK89cnWHypwXb7A8siMg" name="piece in current zone" parameter="_7EMiSSu-VOiLQYEFvQ4nIQ" type="_TkrPcOwVEfG-0uJH-J03oA" outgoing="_OhwNZIseUuy9l5NCU4o2vg"/>
+          <node xmi:type="uml:ActivityParameterNode" xmi:id="_BgqYGp2fXOyPsXS-SUgvqg" name="piece in destination zone" parameter="_M6NAtceOVSKUYwhthFgtgw" type="_TkrPcOwVEfG-0uJH-J03oA" incoming="_-Yj6TFvAX56IPGtWW15wAQ"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="__50awU7pXXOgMiSyd3ha6g" name="Identify zones for this route segment" outgoing="_bFVhP01ZWZW3hVGJVXRhug">
+            <inputValue xmi:type="uml:InputPin" xmi:id="_B0ENs-WMWVOlcHMAwKXbjQ" name="piece" type="_TkrPcOwVEfG-0uJH-J03oA" incoming="_OhwNZIseUuy9l5NCU4o2vg"/>
+            <language>Text</language>
+            <body>Use the segment defined by the caller. The shared feed starts at Stopper 5 on Belt 1 and uses Stoppers 1, 2 and 3 on Belt 2 as applicable.</body>
+          </node>
+          <node xmi:type="uml:MergeNode" xmi:id="_S4M8GKhgXbqpmoMkXnt-9g" incoming="_bFVhP01ZWZW3hVGJVXRhug _ioy-gW-8WmWfF-YUGgkI_w" outgoing="_XkE_oekIWx2JlZIjvtlgjA"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="_SEpSeZ8ZVuqcuJVYfJ6kcA" name="Hold piece at current stopper" incoming="_XkE_oekIWx2JlZIjvtlgjA" outgoing="_2pcBTKryVwaFEceo1sD8CQ">
+            <language>Text</language>
+            <body>Keep the stopper extended while the piece occupies its current zone.</body>
+          </node>
+          <node xmi:type="uml:OpaqueAction" xmi:id="_lOKnbbG5XxGN206OrPi10A" name="Wait for downstream reservation" incoming="_2pcBTKryVwaFEceo1sD8CQ" outgoing="_UXfHsRC6UJeDhHagRjPXeA">
+            <language>Text</language>
+            <body>Wait until the next receiving zone has usable capacity. Claim that capacity before allowing the piece to move.</body>
+          </node>
+          <node xmi:type="uml:OpaqueAction" xmi:id="_k9UK5r51Xu6-QWcmvlixFQ" name="Retract stopper" incoming="_UXfHsRC6UJeDhHagRjPXeA" outgoing="_cTFGBF2eWQuBurxqhhto8Q">
+            <language>Text</language>
+            <body>Release this piece toward the reserved receiving zone.</body>
+          </node>
+          <node xmi:type="uml:OpaqueAction" xmi:id="_ivs4CKldV0a4MtVayfdznA" name="Wait for trailing edge to clear" incoming="_cTFGBF2eWQuBurxqhhto8Q" outgoing="_SWL8nYAsXwi1ZCOHczY_TQ">
+            <language>Text</language>
+            <body>Use the applicable clearance evidence for this zone before resetting the stopper.</body>
+          </node>
+          <node xmi:type="uml:OpaqueAction" xmi:id="_p0InPXSgUdKY25ullZX7pA" name="Extend stopper" incoming="_SWL8nYAsXwi1ZCOHczY_TQ" outgoing="_w2Ww_H8_UamwdE3l-jTQ4A"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="_Ax185xnPVguVmHcUapnUlg" name="Release vacated zone" incoming="_w2Ww_H8_UamwdE3l-jTQ4A" outgoing="_CMXTYmgCUxWpsf_r2X_lcQ">
+            <language>Text</language>
+            <body>Return the upstream reservation. Keep the receiving zone occupied by the transferred piece.</body>
+          </node>
+          <node xmi:type="uml:DecisionNode" xmi:id="_GsAvrrTpV8qcbmavMACytA" incoming="_CMXTYmgCUxWpsf_r2X_lcQ" outgoing="_ioy-gW-8WmWfF-YUGgkI_w _GSW2OIvSVtiFiNwClP64_g"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="_54NhSOG5UcS09AmtlCowFg" name="Hand off at destination zone" incoming="_GSW2OIvSVtiFiNwClP64_g">
+            <outputValue xmi:type="uml:OutputPin" xmi:id="_mKXhxe3JVJuVvWdrW33b6A" name="piece" type="_TkrPcOwVEfG-0uJH-J03oA" outgoing="_-Yj6TFvAX56IPGtWW15wAQ"/>
+            <language>Text</language>
+            <body>Return the same piece at the last zone of the segment.</body>
+          </node>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Activity" xmi:id="_w_OciJJlUSS0-vfFzQ5A8w" name="Stage top at pick-up" node="_GeLR98vfVjmPOoY9SM5OsA _65mB1VjFWsauuK-fUb7xnw _2k8VeNzmWyWtMhwPBZv3bA _YzOaCE0eWQCxeDwacmm-9A _9IzfbMIRVZaAHzRBRWqCZQ _n4q9HLG-X5yi8DQbogmxHw _3Pg8kJclWjSinQUX8a8NPg _DA4wFI7kVFemewJeHxGfLg _-YC4V0MLWY-tFElW8hqOHQ _Q7X6PLLAXda2Zb5ubzo-fg _5zmVD4zWXx2SYLvCuTTq8w">
+          <ownedComment xmi:type="uml:Comment" xmi:id="_GR74Cm2oXTqwHrKj7zw4CA" annotatedElement="_w_OciJJlUSS0-vfFzQ5A8w">
+            <body>Reserve the top pick-up position before admitting the top to the common feed. Use the Belt 2 turner only for an inverted top, then continue past Switch 2 to Belt 3. The top remains at the Belt 3 pick-up until it is used in this product assembly.</body>
+          </ownedComment>
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="_SeBgRRBcV2KvM-9zmp8LOg" name="raw top" type="_-mhjEOTYEfGHHe_n3jyJ4w"/>
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="_MH_XvUFjWcW5p_YLEitgLA" name="top at pick-up" direction="out" type="_-mhjEOTYEfGHHe_n3jyJ4w"/>
+          <edge xmi:type="uml:ObjectFlow" xmi:id="_teQohggcXBGkFoR4UgZl3g" source="_GeLR98vfVjmPOoY9SM5OsA" target="_p88F074LVqunJ92PVJDmaw"/>
+          <edge xmi:type="uml:ObjectFlow" xmi:id="_LKcHQhC2WPmJezdsxkXf9g" source="_FPsnB4_IUcOkIqzrPuhz0w" target="_SYkF_PiRXEaV3UyQtXQuGA"/>
+          <edge xmi:type="uml:ObjectFlow" xmi:id="_EnZFSv53WLyHLCIlSRLVKw" source="_u6CAhOkaVYmsNM2FJTPmZA" target="_U6uZUnycUQybu7Rvp-rEwg"/>
+          <edge xmi:type="uml:ObjectFlow" xmi:id="_Lhm0TziyXSuNJp3hEjrQUQ" source="_8memIAtVVyKc1w7wLdJxKg" target="_6IT0_d-wW8-qwNMEpOcK8w"/>
+          <edge xmi:type="uml:ObjectFlow" xmi:id="_c2xW2W5YXDqrMk5UmdHKjw" source="_9SjPtvRgWm2KfSYqRo6QCQ" target="_3Pg8kJclWjSinQUX8a8NPg"/>
+          <edge xmi:type="uml:ObjectFlow" xmi:id="_we5O_9nhVcKYDgG08qn1OQ" source="_3Pg8kJclWjSinQUX8a8NPg" target="_r4M73_CZUlS1ctZtnlVcfA">
+            <guard xmi:type="uml:OpaqueExpression" xmi:id="_8waj7KIoUWeHV3IZY-20tw">
+              <language>Text</language>
+              <body>inverted</body>
+            </guard>
+          </edge>
+          <edge xmi:type="uml:ObjectFlow" xmi:id="_Y-vR5BMAVTa0DRsORGEKRA" source="_3Pg8kJclWjSinQUX8a8NPg" target="_-YC4V0MLWY-tFElW8hqOHQ">
+            <guard xmi:type="uml:OpaqueExpression" xmi:id="_0y3xKEMYXuq2xZ6xtGcESw">
+              <language>Text</language>
+              <body>normal</body>
+            </guard>
+          </edge>
+          <edge xmi:type="uml:ObjectFlow" xmi:id="_Hqj_hyfPUkyTkuEc2FPh8w" source="_MNVfiFIrX1i9NNxtrALNkQ" target="_-YC4V0MLWY-tFElW8hqOHQ"/>
+          <edge xmi:type="uml:ObjectFlow" xmi:id="_wtwbzBzSXPmULHLvfkNt0Q" source="_-YC4V0MLWY-tFElW8hqOHQ" target="_qeCn7phGX9Cwa8qLxqu9EA"/>
+          <edge xmi:type="uml:ObjectFlow" xmi:id="_kOCuuE8fUTimX48qomNVlw" source="_GQjFq6NdVWacdWJ2VnfKlA" target="_GzfXcZDxWAGAEJBc1bcwng"/>
+          <edge xmi:type="uml:ObjectFlow" xmi:id="_GUFOYgnQWB-wkQMiENkAqQ" source="_tBESoZ3tU_uiroZRxQ8Qdg" target="_65mB1VjFWsauuK-fUb7xnw"/>
+          <node xmi:type="uml:ActivityParameterNode" xmi:id="_GeLR98vfVjmPOoY9SM5OsA" name="raw top" parameter="_SeBgRRBcV2KvM-9zmp8LOg" type="_-mhjEOTYEfGHHe_n3jyJ4w" outgoing="_teQohggcXBGkFoR4UgZl3g"/>
+          <node xmi:type="uml:ActivityParameterNode" xmi:id="_65mB1VjFWsauuK-fUb7xnw" name="top at pick-up" parameter="_MH_XvUFjWcW5p_YLEitgLA" type="_-mhjEOTYEfGHHe_n3jyJ4w" incoming="_GUFOYgnQWB-wkQMiENkAqQ"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="_2k8VeNzmWyWtMhwPBZv3bA" name="Reserve Belt 3 pick-up position">
+            <inputValue xmi:type="uml:InputPin" xmi:id="_p88F074LVqunJ92PVJDmaw" name="top" type="_-mhjEOTYEfGHHe_n3jyJ4w" incoming="_teQohggcXBGkFoR4UgZl3g"/>
+            <outputValue xmi:type="uml:OutputPin" xmi:id="_FPsnB4_IUcOkIqzrPuhz0w" name="piece" type="_TkrPcOwVEfG-0uJH-J03oA" outgoing="_LKcHQhC2WPmJezdsxkXf9g"/>
+            <language>Text</language>
+            <body>Wait for exclusive use of the top pick-up position before this top enters the shared feed.</body>
+          </node>
+          <node xmi:type="uml:CallBehaviorAction" xmi:id="_YzOaCE0eWQCxeDwacmm-9A" name="Load top onto Belt 1" behavior="_eAO-yG-gViWdugEUnLOqbQ">
+            <argument xmi:type="uml:InputPin" xmi:id="_SYkF_PiRXEaV3UyQtXQuGA" name="raw piece" type="_TkrPcOwVEfG-0uJH-J03oA" incoming="_LKcHQhC2WPmJezdsxkXf9g"/>
+            <result xmi:type="uml:OutputPin" xmi:id="_u6CAhOkaVYmsNM2FJTPmZA" name="piece on Belt 1" type="_TkrPcOwVEfG-0uJH-J03oA" outgoing="_EnZFSv53WLyHLCIlSRLVKw"/>
+          </node>
+          <node xmi:type="uml:CallBehaviorAction" xmi:id="_9IzfbMIRVZaAHzRBRWqCZQ" name="Advance to turner zone" behavior="_okSiNnNsVrSe3ubMxTkgRg">
+            <argument xmi:type="uml:InputPin" xmi:id="_U6uZUnycUQybu7Rvp-rEwg" name="piece in current zone" type="_TkrPcOwVEfG-0uJH-J03oA" incoming="_EnZFSv53WLyHLCIlSRLVKw"/>
+            <result xmi:type="uml:OutputPin" xmi:id="_8memIAtVVyKc1w7wLdJxKg" name="piece in destination zone" type="_TkrPcOwVEfG-0uJH-J03oA" outgoing="_Lhm0TziyXSuNJp3hEjrQUQ"/>
+          </node>
+          <node xmi:type="uml:OpaqueAction" xmi:id="_n4q9HLG-X5yi8DQbogmxHw" name="Check top orientation">
+            <inputValue xmi:type="uml:InputPin" xmi:id="_6IT0_d-wW8-qwNMEpOcK8w" name="current" type="_TkrPcOwVEfG-0uJH-J03oA" incoming="_Lhm0TziyXSuNJp3hEjrQUQ"/>
+            <outputValue xmi:type="uml:OutputPin" xmi:id="_9SjPtvRgWm2KfSYqRo6QCQ" name="top" type="_-mhjEOTYEfGHHe_n3jyJ4w" outgoing="_c2xW2W5YXDqrMk5UmdHKjw"/>
+            <language>Text</language>
+            <body>Use the orientation known for this top. The selected route enters the turner only for an inverted top.</body>
+          </node>
+          <node xmi:type="uml:DecisionNode" xmi:id="_3Pg8kJclWjSinQUX8a8NPg" incoming="_c2xW2W5YXDqrMk5UmdHKjw" outgoing="_we5O_9nhVcKYDgG08qn1OQ _Y-vR5BMAVTa0DRsORGEKRA"/>
+          <node xmi:type="uml:CallBehaviorAction" xmi:id="_DA4wFI7kVFemewJeHxGfLg" name="Invert top" behavior="_jQmpHdQCXp-2fQv3kZPB0g">
+            <argument xmi:type="uml:InputPin" xmi:id="_r4M73_CZUlS1ctZtnlVcfA" name="inverted top" type="_-mhjEOTYEfGHHe_n3jyJ4w" incoming="_we5O_9nhVcKYDgG08qn1OQ"/>
+            <result xmi:type="uml:OutputPin" xmi:id="_MNVfiFIrX1i9NNxtrALNkQ" name="corrected top" type="_-mhjEOTYEfGHHe_n3jyJ4w" outgoing="_Hqj_hyfPUkyTkuEc2FPh8w"/>
+          </node>
+          <node xmi:type="uml:MergeNode" xmi:id="_-YC4V0MLWY-tFElW8hqOHQ" incoming="_Y-vR5BMAVTa0DRsORGEKRA _Hqj_hyfPUkyTkuEc2FPh8w" outgoing="_wtwbzBzSXPmULHLvfkNt0Q"/>
+          <node xmi:type="uml:CallBehaviorAction" xmi:id="_Q7X6PLLAXda2Zb5ubzo-fg" name="Advance past Switch 2 to Belt 3" behavior="_okSiNnNsVrSe3ubMxTkgRg">
+            <argument xmi:type="uml:InputPin" xmi:id="_qeCn7phGX9Cwa8qLxqu9EA" name="piece in current zone" type="_TkrPcOwVEfG-0uJH-J03oA" incoming="_wtwbzBzSXPmULHLvfkNt0Q"/>
+            <result xmi:type="uml:OutputPin" xmi:id="_GQjFq6NdVWacdWJ2VnfKlA" name="piece in destination zone" type="_TkrPcOwVEfG-0uJH-J03oA" outgoing="_kOCuuE8fUTimX48qomNVlw"/>
+          </node>
+          <node xmi:type="uml:OpaqueAction" xmi:id="_5zmVD4zWXx2SYLvCuTTq8w" name="Confirm top at pick-up">
+            <inputValue xmi:type="uml:InputPin" xmi:id="_GzfXcZDxWAGAEJBc1bcwng" name="piece" type="_TkrPcOwVEfG-0uJH-J03oA" incoming="_kOCuuE8fUTimX48qomNVlw"/>
+            <outputValue xmi:type="uml:OutputPin" xmi:id="_tBESoZ3tU_uiroZRxQ8Qdg" name="top" type="_-mhjEOTYEfGHHe_n3jyJ4w" outgoing="_GUFOYgnQWB-wkQMiENkAqQ"/>
+            <language>Text</language>
+            <body>Confirm arrival of this top at Sensor 8 and hand it off held at the reserved Belt 3 pick-up.</body>
+          </node>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Activity" xmi:id="_jQmpHdQCXp-2fQv3kZPB0g" name="Invert top" node="_IOPuBVleUnm3_Cjtj_4Unw _PcBo5GzPWSyg1cW4TZEXwA _3ULPqEGZU0yPznLJf6_V6Q _R_pDolZ-Uk2y062Uz7Fzng _OSCXOQAgX8e8GEQDZYQB6g _tAJvADOFXpegrTIg588VkQ">
+          <ownedComment xmi:type="uml:Comment" xmi:id="_vaWp0uACV767ueDtxNOgDw" annotatedElement="_jQmpHdQCXp-2fQv3kZPB0g">
+            <body>Correct an inverted top at the Belt 2 turner. The turner is exclusively held during the cycle. Rotation starts after the top is seated and transfer motion has ended.</body>
+          </ownedComment>
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="_3PzqaqhDVjiFINqsg5e-rA" name="inverted top" type="_-mhjEOTYEfGHHe_n3jyJ4w"/>
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="_HadswrnbVtS_-geTSGf5tw" name="corrected top" direction="out" type="_-mhjEOTYEfGHHe_n3jyJ4w"/>
+          <edge xmi:type="uml:ObjectFlow" xmi:id="__kNI_zhDWo2WUaPwphTgoQ" source="_IOPuBVleUnm3_Cjtj_4Unw" target="_7hbTPxC9W4Cnub_rqtAvlg"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="_qT8DQfw0WxyvzQFGgJI2tA" source="_3ULPqEGZU0yPznLJf6_V6Q" target="_R_pDolZ-Uk2y062Uz7Fzng"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="_mp6bna3KVUWE3UQ7cdBWqg" source="_R_pDolZ-Uk2y062Uz7Fzng" target="_OSCXOQAgX8e8GEQDZYQB6g"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="_Wbi7zVhmU8-qnATuyNqtVg" source="_OSCXOQAgX8e8GEQDZYQB6g" target="_tAJvADOFXpegrTIg588VkQ"/>
+          <edge xmi:type="uml:ObjectFlow" xmi:id="_mABgbMJcUIKXRadPviwKSg" source="_o1KpRedqU0aAm1YbVmaMww" target="_PcBo5GzPWSyg1cW4TZEXwA"/>
+          <node xmi:type="uml:ActivityParameterNode" xmi:id="_IOPuBVleUnm3_Cjtj_4Unw" name="inverted top" parameter="_3PzqaqhDVjiFINqsg5e-rA" type="_-mhjEOTYEfGHHe_n3jyJ4w" outgoing="__kNI_zhDWo2WUaPwphTgoQ"/>
+          <node xmi:type="uml:ActivityParameterNode" xmi:id="_PcBo5GzPWSyg1cW4TZEXwA" name="corrected top" parameter="_HadswrnbVtS_-geTSGf5tw" type="_-mhjEOTYEfGHHe_n3jyJ4w" incoming="_mABgbMJcUIKXRadPviwKSg"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="_3ULPqEGZU0yPznLJf6_V6Q" name="Capture top at turner" outgoing="_qT8DQfw0WxyvzQFGgJI2tA">
+            <inputValue xmi:type="uml:InputPin" xmi:id="_7hbTPxC9W4Cnub_rqtAvlg" name="top" type="_-mhjEOTYEfGHHe_n3jyJ4w" incoming="__kNI_zhDWo2WUaPwphTgoQ"/>
+            <language>Text</language>
+            <body>Claim the turner and secure the inverted top in its turning position.</body>
+          </node>
+          <node xmi:type="uml:OpaqueAction" xmi:id="_R_pDolZ-Uk2y062Uz7Fzng" name="Confirm transfer motion has ended" incoming="_qT8DQfw0WxyvzQFGgJI2tA" outgoing="_mp6bna3KVUWE3UQ7cdBWqg">
+            <language>Text</language>
+            <body>Wait until the top has fully entered and no piece is entering or leaving the turner.</body>
+          </node>
+          <node xmi:type="uml:OpaqueAction" xmi:id="_OSCXOQAgX8e8GEQDZYQB6g" name="Flip top" incoming="_mp6bna3KVUWE3UQ7cdBWqg" outgoing="_Wbi7zVhmU8-qnATuyNqtVg">
+            <language>Text</language>
+            <body>Run the turner and wait for its completion feedback before transferring the corrected top.</body>
+          </node>
+          <node xmi:type="uml:OpaqueAction" xmi:id="_tAJvADOFXpegrTIg588VkQ" name="Return top to Belt 2" incoming="_Wbi7zVhmU8-qnATuyNqtVg">
+            <outputValue xmi:type="uml:OutputPin" xmi:id="_o1KpRedqU0aAm1YbVmaMww" name="top" type="_-mhjEOTYEfGHHe_n3jyJ4w" outgoing="_mABgbMJcUIKXRadPviwKSg"/>
+            <language>Text</language>
+            <body>Return the same top in assembly orientation. Release the turner once it is clear.</body>
+          </node>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Activity" xmi:id="_AUJJhCxTV4-dFbWe0xeKVg" name="Stage bottom on indexing table" node="_GL6FkqIyV7G0aZCAhY4P7Q _rwtOQPRIWhyceepc1RCzmw _3wAS89R4Ut2tGWjOFDJuSw _LS4bGJ_5VnW6XerEU-VPkA _9fbiHiS2W0ezPNx_eASG1Q _ABRhwnkOVlWVFIVsx3oSkQ _4BJsHGDzUP-bqJG9I1zJKw _Uml5iEsGWF2t9RRHZDttSw _CaXQziv8WjayLoVd-K4L-A _S-n2Sf-zX-iBETCd_9pAXg _wS_uYUskWh-T3d58tYjwcw _IgE_yVCkV4qRkWLnVuI6LQ _x6LKvSgtUPSFtKmm34lkVQ _x17BGJ-qWrKN8xMpUkGwkA _-G0z0P50WNGDL7EHEwtrKA">
+          <ownedComment xmi:type="uml:Comment" xmi:id="_HpQ_dJ5DX7y9rO41OatSjQ" annotatedElement="_AUJJhCxTV4-dFbWe0xeKVg">
+            <body>Admit a bottom from Belt 2 to a reserved pocket on Index Table 2 through Switch 2. Reserve only an unoccupied, unreserved pocket that can receive the piece. Capacity is the number of usable pockets. Keep the pocket occupied through placement and until confirmed ejection.</body>
+          </ownedComment>
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="_PbVTLLVdVumCQpm3_AZ6Lg" name="raw bottom" type="_AwC0UOTZEfGHHe_n3jyJ4w"/>
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="_8kV6bg-JVVqubTRoBDOOwg" name="bottom in pocket" direction="out" type="_AwC0UOTZEfGHHe_n3jyJ4w"/>
+          <edge xmi:type="uml:ObjectFlow" xmi:id="_AvTtaeX7WZqPZWck2sewfg" source="_GL6FkqIyV7G0aZCAhY4P7Q" target="_-c74FW6LUUWDOn6SVGOYLA"/>
+          <edge xmi:type="uml:ObjectFlow" xmi:id="_eHQMBojsVlK5bvA4jNePZA" source="_jqo2z8h-UkGKLMll6zfzsA" target="_o4ahbmJaUDOxtYYw1KNkFQ"/>
+          <edge xmi:type="uml:ObjectFlow" xmi:id="_OIO2cNyKVKSQEdSOUMJ2qw" source="_pbPsGcvXXpOTjDL1zA9SYw" target="_FILSl1_uVF6dHZIfeka_Iw"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="_0GLZqh53WDOJ4OKaM_yQhw" source="_9fbiHiS2W0ezPNx_eASG1Q" target="_ABRhwnkOVlWVFIVsx3oSkQ"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="_ovxNZNeuWF6zGd0JQxsIjg" source="_ABRhwnkOVlWVFIVsx3oSkQ" target="_4BJsHGDzUP-bqJG9I1zJKw"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="_jvkcWUvjUmefKAPD1Vt6-w" source="_4BJsHGDzUP-bqJG9I1zJKw" target="_Uml5iEsGWF2t9RRHZDttSw"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="_ErHQ35vFXxykoFq0HremYA" source="_Uml5iEsGWF2t9RRHZDttSw" target="_S-n2Sf-zX-iBETCd_9pAXg">
+            <guard xmi:type="uml:OpaqueExpression" xmi:id="_56zjiHdxWoGjbUnrh55V7w">
+              <language>Text</language>
+              <body>pocket reserved</body>
+            </guard>
+          </edge>
+          <edge xmi:type="uml:ControlFlow" xmi:id="_4OO2trHkWN-psUS_zeVH5g" source="_Uml5iEsGWF2t9RRHZDttSw" target="_CaXQziv8WjayLoVd-K4L-A">
+            <guard xmi:type="uml:OpaqueExpression" xmi:id="_Pl2N2QGiVSG6bMnFdDURyg">
+              <language>Text</language>
+              <body>waiting for pocket</body>
+            </guard>
+          </edge>
+          <edge xmi:type="uml:ControlFlow" xmi:id="_Eu2iUuQcXNyv3US5Ca_0kA" source="_CaXQziv8WjayLoVd-K4L-A" target="_ABRhwnkOVlWVFIVsx3oSkQ"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="_R3vvgKsbUeeiQymxRKJmpA" source="_S-n2Sf-zX-iBETCd_9pAXg" target="_wS_uYUskWh-T3d58tYjwcw"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="_CvqdUU4YX_SjVzuHdTCNkQ" source="_wS_uYUskWh-T3d58tYjwcw" target="_IgE_yVCkV4qRkWLnVuI6LQ"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="_p--9gHl-WqSswW0kH0rCFQ" source="_IgE_yVCkV4qRkWLnVuI6LQ" target="_x6LKvSgtUPSFtKmm34lkVQ"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="_goKPEXSyUzesK9018TQobA" source="_x6LKvSgtUPSFtKmm34lkVQ" target="_x17BGJ-qWrKN8xMpUkGwkA"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="_K_d4Q2dOXn24ZXntJsakyA" source="_x17BGJ-qWrKN8xMpUkGwkA" target="_-G0z0P50WNGDL7EHEwtrKA"/>
+          <edge xmi:type="uml:ObjectFlow" xmi:id="_7tXuEnKKWnOyos0sHu7j-A" source="_F4Elm4caVBeHznZWS9dlPw" target="_rwtOQPRIWhyceepc1RCzmw"/>
+          <node xmi:type="uml:ActivityParameterNode" xmi:id="_GL6FkqIyV7G0aZCAhY4P7Q" name="raw bottom" parameter="_PbVTLLVdVumCQpm3_AZ6Lg" type="_AwC0UOTZEfGHHe_n3jyJ4w" outgoing="_AvTtaeX7WZqPZWck2sewfg"/>
+          <node xmi:type="uml:ActivityParameterNode" xmi:id="_rwtOQPRIWhyceepc1RCzmw" name="bottom in pocket" parameter="_8kV6bg-JVVqubTRoBDOOwg" type="_AwC0UOTZEfGHHe_n3jyJ4w" incoming="_7tXuEnKKWnOyos0sHu7j-A"/>
+          <node xmi:type="uml:CallBehaviorAction" xmi:id="_3wAS89R4Ut2tGWjOFDJuSw" name="Load bottom onto Belt 1" behavior="_eAO-yG-gViWdugEUnLOqbQ">
+            <argument xmi:type="uml:InputPin" xmi:id="_-c74FW6LUUWDOn6SVGOYLA" name="raw piece" type="_TkrPcOwVEfG-0uJH-J03oA" incoming="_AvTtaeX7WZqPZWck2sewfg"/>
+            <result xmi:type="uml:OutputPin" xmi:id="_jqo2z8h-UkGKLMll6zfzsA" name="piece on Belt 1" type="_TkrPcOwVEfG-0uJH-J03oA" outgoing="_eHQMBojsVlK5bvA4jNePZA"/>
+          </node>
+          <node xmi:type="uml:CallBehaviorAction" xmi:id="_LS4bGJ_5VnW6XerEU-VPkA" name="Advance to Stopper 3 on Belt 2" behavior="_okSiNnNsVrSe3ubMxTkgRg">
+            <argument xmi:type="uml:InputPin" xmi:id="_o4ahbmJaUDOxtYYw1KNkFQ" name="piece in current zone" type="_TkrPcOwVEfG-0uJH-J03oA" incoming="_eHQMBojsVlK5bvA4jNePZA"/>
+            <result xmi:type="uml:OutputPin" xmi:id="_pbPsGcvXXpOTjDL1zA9SYw" name="piece in destination zone" type="_TkrPcOwVEfG-0uJH-J03oA" outgoing="_OIO2cNyKVKSQEdSOUMJ2qw"/>
+          </node>
+          <node xmi:type="uml:OpaqueAction" xmi:id="_9fbiHiS2W0ezPNx_eASG1Q" name="Hold bottom at Stopper 3" outgoing="_0GLZqh53WDOJ4OKaM_yQhw">
+            <inputValue xmi:type="uml:InputPin" xmi:id="_FILSl1_uVF6dHZIfeka_Iw" name="bottom" type="_TkrPcOwVEfG-0uJH-J03oA" incoming="_OIO2cNyKVKSQEdSOUMJ2qw"/>
+            <language>Text</language>
+            <body>Keep this bottom at the last Belt 2 stopper while waiting for permission to enter the table.</body>
+          </node>
+          <node xmi:type="uml:MergeNode" xmi:id="_ABRhwnkOVlWVFIVsx3oSkQ" incoming="_0GLZqh53WDOJ4OKaM_yQhw _Eu2iUuQcXNyv3US5Ca_0kA" outgoing="_ovxNZNeuWF6zGd0JQxsIjg"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="_4BJsHGDzUP-bqJG9I1zJKw" name="Try to reserve empty table pocket" incoming="_ovxNZNeuWF6zGd0JQxsIjg" outgoing="_jvkcWUvjUmefKAPD1Vt6-w">
+            <language>Text</language>
+            <body>Reserve one available pocket for this bottom in a single operation. Report whether the reservation succeeded.</body>
+          </node>
+          <node xmi:type="uml:DecisionNode" xmi:id="_Uml5iEsGWF2t9RRHZDttSw" incoming="_jvkcWUvjUmefKAPD1Vt6-w" outgoing="_ErHQ35vFXxykoFq0HremYA _4OO2trHkWN-psUS_zeVH5g"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="_CaXQziv8WjayLoVd-K4L-A" name="Wait for pocket availability" incoming="_4OO2trHkWN-psUS_zeVH5g" outgoing="_Eu2iUuQcXNyv3US5Ca_0kA">
+            <language>Text</language>
+            <body>Wait for a pocket-release or eligibility change, keeping Stopper 3 extended. Then retry the reservation.</body>
+          </node>
+          <node xmi:type="uml:OpaqueAction" xmi:id="_S-n2Sf-zX-iBETCd_9pAXg" name="Claim table access" incoming="_ErHQ35vFXxykoFq0HremYA" outgoing="_R3vvgKsbUeeiQymxRKJmpA">
+            <language>Text</language>
+            <body>Take exclusive access for alignment and the Switch 2 transfer. Retain the pocket reservation after releasing table access.</body>
+          </node>
+          <node xmi:type="uml:OpaqueAction" xmi:id="_wS_uYUskWh-T3d58tYjwcw" name="Align pocket with Belt 2" incoming="_R3vvgKsbUeeiQymxRKJmpA" outgoing="_CvqdUU4YX_SjVzuHdTCNkQ">
+            <language>Text</language>
+            <body>Bring the reserved pocket to Switch 2 and wait for the table to confirm alignment.</body>
+          </node>
+          <node xmi:type="uml:OpaqueAction" xmi:id="_IgE_yVCkV4qRkWLnVuI6LQ" name="Release bottom to Switch 2" incoming="_CvqdUU4YX_SjVzuHdTCNkQ" outgoing="_p--9gHl-WqSswW0kH0rCFQ">
+            <language>Text</language>
+            <body>Release Stopper 3 only after alignment and grant. Confirm this bottom has passed Sensor 5 and reset the stopper after its trailing edge clears.</body>
+          </node>
+          <node xmi:type="uml:OpaqueAction" xmi:id="_x6LKvSgtUPSFtKmm34lkVQ" name="Push bottom into reserved pocket" incoming="_p--9gHl-WqSswW0kH0rCFQ" outgoing="_goKPEXSyUzesK9018TQobA">
+            <language>Text</language>
+            <body>Use Switch 2 and wait for acknowledgement that the identified bottom has entered its assigned pocket.</body>
+          </node>
+          <node xmi:type="uml:OpaqueAction" xmi:id="_x17BGJ-qWrKN8xMpUkGwkA" name="Reset Switch 2" incoming="_goKPEXSyUzesK9018TQobA" outgoing="_K_d4Q2dOXn24ZXntJsakyA">
+            <language>Text</language>
+            <body>Wait for the switch to return to its clear position before permitting table rotation.</body>
+          </node>
+          <node xmi:type="uml:OpaqueAction" xmi:id="_-G0z0P50WNGDL7EHEwtrKA" name="Release table access" incoming="_K_d4Q2dOXn24ZXntJsakyA">
+            <outputValue xmi:type="uml:OutputPin" xmi:id="_F4Elm4caVBeHznZWS9dlPw" name="staged" type="_AwC0UOTZEfGHHe_n3jyJ4w" outgoing="_7tXuEnKKWnOyos0sHu7j-A"/>
+            <language>Text</language>
+            <body>Release the table movement lock. Keep the occupied pocket assigned to this bottom.</body>
+          </node>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Activity" xmi:id="_tHt__QyxWNugEh5etxAWjA" name="Place top on bottom" node="_yx2S1nz8X1aeXmIc9YJTvw _Dj-hHWw-WpuXk_JuvkLisQ _hTd3L3CrV1q5NhBokMyGjQ _9psmN67XViqu45ip6f3StQ _auAnJTE_UR-WqVCpwcfCVw _i-LcR5j_WUWdjnNkHzBHKw _TdafGmxWVTyXeGIAYClZlQ _fADFX6vJUBiGwkC2qix0QQ">
+          <ownedComment xmi:type="uml:Comment" xmi:id="_zG89dYAsW_OyFYxLYTKTEQ" annotatedElement="_tHt__QyxWNugEh5etxAWjA">
+            <body>Run one pick-and-place cycle for matching parts. Require the top at the Belt 3 pick-up and its own bottom in the aligned table pocket. Keep table movement exclusive during the placement cycle.</body>
+          </ownedComment>
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="_8mPmGOH6W0yFVNnkBYhtog" name="top at pick-up" type="_-mhjEOTYEfGHHe_n3jyJ4w"/>
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="_iGqMBAfmWxO0vwKu3Y1F2A" name="bottom in pocket" type="_AwC0UOTZEfGHHe_n3jyJ4w"/>
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="_F9xxXwI6WH-deMGkcgS7aQ" name="product in pocket" direction="out" type="_COiLkOTZEfGHHe_n3jyJ4w"/>
+          <edge xmi:type="uml:ObjectFlow" xmi:id="_pFKuCdTDVu6_ZUmvcC-BOQ" source="_yx2S1nz8X1aeXmIc9YJTvw" target="_vAIEwKeFVJ-zKf5-ktpiOg"/>
+          <edge xmi:type="uml:ObjectFlow" xmi:id="_lixu9K9KXWuTqV_tEeOECw" source="_Dj-hHWw-WpuXk_JuvkLisQ" target="_CsBD8kADXr-YaePixq5b-A"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="_DXHFxropVkGW9f3Q56SQAA" source="_9psmN67XViqu45ip6f3StQ" target="_auAnJTE_UR-WqVCpwcfCVw"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="_eQQP_lPRUIGyidOPj4zDbg" source="_auAnJTE_UR-WqVCpwcfCVw" target="_i-LcR5j_WUWdjnNkHzBHKw"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="_WUsdiztFWGOValtPNb2Xug" source="_i-LcR5j_WUWdjnNkHzBHKw" target="_TdafGmxWVTyXeGIAYClZlQ"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="_rWcNz4mnWvinp-_6dysASA" source="_TdafGmxWVTyXeGIAYClZlQ" target="_fADFX6vJUBiGwkC2qix0QQ"/>
+          <edge xmi:type="uml:ObjectFlow" xmi:id="_q_OIA_mZV1SFQj_bkpbj-Q" source="_M4iYhwKAWPGypWVHBFWSPg" target="_hTd3L3CrV1q5NhBokMyGjQ"/>
+          <node xmi:type="uml:ActivityParameterNode" xmi:id="_yx2S1nz8X1aeXmIc9YJTvw" name="top at pick-up" parameter="_8mPmGOH6W0yFVNnkBYhtog" type="_-mhjEOTYEfGHHe_n3jyJ4w" outgoing="_pFKuCdTDVu6_ZUmvcC-BOQ"/>
+          <node xmi:type="uml:ActivityParameterNode" xmi:id="_Dj-hHWw-WpuXk_JuvkLisQ" name="bottom in pocket" parameter="_iGqMBAfmWxO0vwKu3Y1F2A" type="_AwC0UOTZEfGHHe_n3jyJ4w" outgoing="_lixu9K9KXWuTqV_tEeOECw"/>
+          <node xmi:type="uml:ActivityParameterNode" xmi:id="_hTd3L3CrV1q5NhBokMyGjQ" name="product in pocket" parameter="_F9xxXwI6WH-deMGkcgS7aQ" type="_COiLkOTZEfGHHe_n3jyJ4w" incoming="_q_OIA_mZV1SFQj_bkpbj-Q"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="_9psmN67XViqu45ip6f3StQ" name="Claim table access for placement" outgoing="_DXHFxropVkGW9f3Q56SQAA">
+            <inputValue xmi:type="uml:InputPin" xmi:id="_vAIEwKeFVJ-zKf5-ktpiOg" name="top" type="_-mhjEOTYEfGHHe_n3jyJ4w" incoming="_pFKuCdTDVu6_ZUmvcC-BOQ"/>
+            <inputValue xmi:type="uml:InputPin" xmi:id="_CsBD8kADXr-YaePixq5b-A" name="bottom" type="_AwC0UOTZEfGHHe_n3jyJ4w" incoming="_lixu9K9KXWuTqV_tEeOECw"/>
+            <language>Text</language>
+            <body>Wait for the staged top and bottom from this assembly activity, then claim exclusive table access.</body>
+          </node>
+          <node xmi:type="uml:OpaqueAction" xmi:id="_auAnJTE_UR-WqVCpwcfCVw" name="Align pocket with pick-and-place" incoming="_DXHFxropVkGW9f3Q56SQAA" outgoing="_eQQP_lPRUIGyidOPj4zDbg">
+            <language>Text</language>
+            <body>Wait for alignment of this bottom's pocket to be confirmed.</body>
+          </node>
+          <node xmi:type="uml:OpaqueAction" xmi:id="_i-LcR5j_WUWdjnNkHzBHKw" name="Place top onto bottom" incoming="_eQQP_lPRUIGyidOPj4zDbg" outgoing="_WUsdiztFWGOValtPNb2Xug">
+            <language>Text</language>
+            <body>Run the pick-and-place cycle using the staged top and bottom.</body>
+          </node>
+          <node xmi:type="uml:OpaqueAction" xmi:id="_TdafGmxWVTyXeGIAYClZlQ" name="Confirm placement complete" incoming="_WUsdiztFWGOValtPNb2Xug" outgoing="_rWcNz4mnWvinp-_6dysASA">
+            <language>Text</language>
+            <body>Confirm the pick-and-place cycle is clear of the pocket and that the pick-up position can accept the next top.</body>
+          </node>
+          <node xmi:type="uml:OpaqueAction" xmi:id="_fADFX6vJUBiGwkC2qix0QQ" name="Release table access" incoming="_rWcNz4mnWvinp-_6dysASA">
+            <outputValue xmi:type="uml:OutputPin" xmi:id="_M4iYhwKAWPGypWVHBFWSPg" name="product" type="_COiLkOTZEfGHHe_n3jyJ4w" outgoing="_q_OIA_mZV1SFQj_bkpbj-Q"/>
+            <language>Text</language>
+            <body>Hand off the completed product and retain its pocket occupancy until ejection.</body>
+          </node>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Activity" xmi:id="_eleFMNvGWGOTuQGgXWk6bw" name="Discharge product to Belt 5" node="_JZU__OEJWQe8XgcoZqSbqw _zAxH7e0-XfCUGfNLHrbGhg _kvHZzhKnWCahkWgpFId2sA _W8pnKDtVWNaby8vckKAinA _IAfrRvnDX5aa2QCdOnndyA _AzZI7YrSWB-Tnjp6RdFbSQ _RcaYFGvGWCCH9EmCygn6Lg _kmuM199hVf2IQi9KAU5H9A _OnkctpxWUj2BXpgxEZiHbg _q9z2fY6PWVCjdzwtPEOCLQ _weBplmJOWpiyJQjWBbQUrA">
+          <ownedComment xmi:type="uml:Comment" xmi:id="_zTYX4xOHUwKj8OTvtVVb0A" annotatedElement="_eleFMNvGWGOTuQGgXWk6bw">
+            <body>Move the product from Index Table 2 via Switch 3 and Belts 4 and 5 to the gantry pick-up. Reserve downstream space before ejection and release the pocket once the product has cleared it.</body>
+          </ownedComment>
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="_j99JStA5XTSUutblZWIlog" name="product in pocket" type="_COiLkOTZEfGHHe_n3jyJ4w"/>
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="_4e8T3GL7UbOBvlt3-oM04A" name="product at Belt 5 pick-up" direction="out" type="_COiLkOTZEfGHHe_n3jyJ4w"/>
+          <edge xmi:type="uml:ObjectFlow" xmi:id="_dF2B4EziVIihI_Ag0edLcA" source="_JZU__OEJWQe8XgcoZqSbqw" target="_TBnjdiuIUdGo85TXyZGjpA"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="__BXEfCbyXmqAe-9SHRSJ4Q" source="_kvHZzhKnWCahkWgpFId2sA" target="_W8pnKDtVWNaby8vckKAinA"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="_zGaC-xDUUgC_Zyco3I6GYA" source="_W8pnKDtVWNaby8vckKAinA" target="_IAfrRvnDX5aa2QCdOnndyA"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="_uujROxwoWmO2rPLc82XKiw" source="_IAfrRvnDX5aa2QCdOnndyA" target="_AzZI7YrSWB-Tnjp6RdFbSQ"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="_JcJbgebgWmmmNsvV-jD4xA" source="_AzZI7YrSWB-Tnjp6RdFbSQ" target="_RcaYFGvGWCCH9EmCygn6Lg"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="_isar8jtPVXWv9El5hYsfEQ" source="_RcaYFGvGWCCH9EmCygn6Lg" target="_kmuM199hVf2IQi9KAU5H9A"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="_vE4y9gucX2Sb6gHvczKm8w" source="_kmuM199hVf2IQi9KAU5H9A" target="_OnkctpxWUj2BXpgxEZiHbg"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="_7V_vj3mhXe22gxySa5p7ig" source="_OnkctpxWUj2BXpgxEZiHbg" target="_q9z2fY6PWVCjdzwtPEOCLQ"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="_2IvwtGuCWuaoXtoM4HMKIw" source="_q9z2fY6PWVCjdzwtPEOCLQ" target="_weBplmJOWpiyJQjWBbQUrA"/>
+          <edge xmi:type="uml:ObjectFlow" xmi:id="_tYOgJ4NQWEeVQkqYBCoyew" source="_xyIJ2LBUXIaPvt-CfVIPKg" target="_zAxH7e0-XfCUGfNLHrbGhg"/>
+          <node xmi:type="uml:ActivityParameterNode" xmi:id="_JZU__OEJWQe8XgcoZqSbqw" name="product in pocket" parameter="_j99JStA5XTSUutblZWIlog" type="_COiLkOTZEfGHHe_n3jyJ4w" outgoing="_dF2B4EziVIihI_Ag0edLcA"/>
+          <node xmi:type="uml:ActivityParameterNode" xmi:id="_zAxH7e0-XfCUGfNLHrbGhg" name="product at Belt 5 pick-up" parameter="_4e8T3GL7UbOBvlt3-oM04A" type="_COiLkOTZEfGHHe_n3jyJ4w" incoming="_tYOgJ4NQWEeVQkqYBCoyew"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="_kvHZzhKnWCahkWgpFId2sA" name="Reserve space on output route" outgoing="__BXEfCbyXmqAe-9SHRSJ4Q">
+            <inputValue xmi:type="uml:InputPin" xmi:id="_TBnjdiuIUdGo85TXyZGjpA" name="product" type="_COiLkOTZEfGHHe_n3jyJ4w" incoming="_dF2B4EziVIihI_Ag0edLcA"/>
+            <language>Text</language>
+            <body>Reserve downstream capacity starting at Belt 4 before ejecting the product from the table.</body>
+          </node>
+          <node xmi:type="uml:OpaqueAction" xmi:id="_W8pnKDtVWNaby8vckKAinA" name="Claim table access for ejection" incoming="__BXEfCbyXmqAe-9SHRSJ4Q" outgoing="_zGaC-xDUUgC_Zyco3I6GYA"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="_IAfrRvnDX5aa2QCdOnndyA" name="Align pocket with Belt 4" incoming="_zGaC-xDUUgC_Zyco3I6GYA" outgoing="_uujROxwoWmO2rPLc82XKiw">
+            <language>Text</language>
+            <body>Wait for alignment of the occupied pocket to Switch 3 and Belt 4.</body>
+          </node>
+          <node xmi:type="uml:OpaqueAction" xmi:id="_AzZI7YrSWB-Tnjp6RdFbSQ" name="Eject product with Switch 3" incoming="_uujROxwoWmO2rPLc82XKiw" outgoing="_JcJbgebgWmmmNsvV-jD4xA">
+            <language>Text</language>
+            <body>Transfer the assembled product onto Belt 4 and confirm that it has cleared the pocket.</body>
+          </node>
+          <node xmi:type="uml:OpaqueAction" xmi:id="_RcaYFGvGWCCH9EmCygn6Lg" name="Reset Switch 3" incoming="_JcJbgebgWmmmNsvV-jD4xA" outgoing="_isar8jtPVXWv9El5hYsfEQ">
+            <language>Text</language>
+            <body>Wait for Switch 3 to return to its clear position.</body>
+          </node>
+          <node xmi:type="uml:OpaqueAction" xmi:id="_kmuM199hVf2IQi9KAU5H9A" name="Release empty pocket" incoming="_isar8jtPVXWv9El5hYsfEQ" outgoing="_vE4y9gucX2Sb6gHvczKm8w">
+            <language>Text</language>
+            <body>Make the cleared pocket eligible for reservation.</body>
+          </node>
+          <node xmi:type="uml:OpaqueAction" xmi:id="_OnkctpxWUj2BXpgxEZiHbg" name="Release table access" incoming="_vE4y9gucX2Sb6gHvczKm8w" outgoing="_7V_vj3mhXe22gxySa5p7ig"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="_q9z2fY6PWVCjdzwtPEOCLQ" name="Convey product to Belt 5" incoming="_7V_vj3mhXe22gxySa5p7ig" outgoing="_2IvwtGuCWuaoXtoM4HMKIw">
+            <language>Text</language>
+            <body>Move the product through the reserved output route from Belt 4 to Belt 5.</body>
+          </node>
+          <node xmi:type="uml:OpaqueAction" xmi:id="_weBplmJOWpiyJQjWBbQUrA" name="Confirm product at Belt 5 pick-up" incoming="_2IvwtGuCWuaoXtoM4HMKIw">
+            <outputValue xmi:type="uml:OutputPin" xmi:id="_xyIJ2LBUXIaPvt-CfVIPKg" name="product" type="_COiLkOTZEfGHHe_n3jyJ4w" outgoing="_tYOgJ4NQWEeVQkqYBCoyew"/>
+            <language>Text</language>
+            <body>Match the product to Sensor 20 clearance and hold it at the gantry pick-up until collected.</body>
+          </node>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Activity" xmi:id="_rV3BHJk0WWWeBN7VlI1YsQ" name="Store finished product" node="_2p7lGRHEX5uTDSjlnwjPRg _yuPk7ZbnVr6rqBulz_3F2Q _xrVtibENV_mRJZ8vxHM3Fg _nBVywzf1VXeQ9pe1D90QcA _CCFMNXncX5ycL7iD_WO5NQ _yAlWrJ10U8uQfw66K7tGnA _S99EXlHUVSSJW8GOjVQa0Q _UTIsIh2VXdG3mLEzDbABZg _Evhmq5aqV4eWnZOWKq8LHA _APAPUxh8XMWeZK44f9CcXw">
+          <ownedComment xmi:type="uml:Comment" xmi:id="_av9S3OltXNag19EnslF_kw" annotatedElement="_rV3BHJk0WWWeBN7VlI1YsQ">
+            <body>Return one finished product from the Belt 5 pick-up to its storage position. Select the configured unloading arm. With one arm, use the same Gantry 1 resource as loading.</body>
+          </ownedComment>
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="_IqGV1JMHV6K4FZvqkGLhPQ" name="product at Belt 5 pick-up" type="_COiLkOTZEfGHHe_n3jyJ4w"/>
+          <edge xmi:type="uml:ObjectFlow" xmi:id="_hRV7jBdQVnqMXzEbFYxjmA" source="_2p7lGRHEX5uTDSjlnwjPRg" target="_jz471xP9XD6bskuusO6LhQ"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="_wv6Fr3cwVhmD0VsvC2cN7g" source="_yuPk7ZbnVr6rqBulz_3F2Q" target="_xrVtibENV_mRJZ8vxHM3Fg"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="_CdKgfZhXU6Ci5eTptXY6FQ" source="_xrVtibENV_mRJZ8vxHM3Fg" target="_nBVywzf1VXeQ9pe1D90QcA"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="_DKCFin9cWRmFFMFeYxulhw" source="_nBVywzf1VXeQ9pe1D90QcA" target="_CCFMNXncX5ycL7iD_WO5NQ"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="_cuZNQS4VVuaeqMVSgLhyVA" source="_CCFMNXncX5ycL7iD_WO5NQ" target="_yAlWrJ10U8uQfw66K7tGnA"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="_76nfmu5nUA6RuDuedobAyg" source="_yAlWrJ10U8uQfw66K7tGnA" target="_S99EXlHUVSSJW8GOjVQa0Q"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="_syBw5AIjV8uU-oJIVKR_vQ" source="_S99EXlHUVSSJW8GOjVQa0Q" target="_UTIsIh2VXdG3mLEzDbABZg"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="_Uani1zJiW5uWTlnwpV_NGQ" source="_UTIsIh2VXdG3mLEzDbABZg" target="_Evhmq5aqV4eWnZOWKq8LHA"/>
+          <edge xmi:type="uml:ControlFlow" xmi:id="__dPdOT0MWCesR453tHp3gA" source="_Evhmq5aqV4eWnZOWKq8LHA" target="_APAPUxh8XMWeZK44f9CcXw"/>
+          <node xmi:type="uml:ActivityParameterNode" xmi:id="_2p7lGRHEX5uTDSjlnwjPRg" name="product at Belt 5 pick-up" parameter="_IqGV1JMHV6K4FZvqkGLhPQ" type="_COiLkOTZEfGHHe_n3jyJ4w" outgoing="_hRV7jBdQVnqMXzEbFYxjmA"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="_yuPk7ZbnVr6rqBulz_3F2Q" name="Acquire unloading gantry" outgoing="_wv6Fr3cwVhmD0VsvC2cN7g">
+            <inputValue xmi:type="uml:InputPin" xmi:id="_jz471xP9XD6bskuusO6LhQ" name="product" type="_COiLkOTZEfGHHe_n3jyJ4w" incoming="_hRV7jBdQVnqMXzEbFYxjmA"/>
+            <language>Text</language>
+            <body>Acquire the configured unloading arm. Use Gantry 1 when it is the only available arm.</body>
+          </node>
+          <node xmi:type="uml:OpaqueAction" xmi:id="_xrVtibENV_mRJZ8vxHM3Fg" name="Lift product from Belt 5" incoming="_wv6Fr3cwVhmD0VsvC2cN7g" outgoing="_CdKgfZhXU6Ci5eTptXY6FQ">
+            <language>Text</language>
+            <body>Grip the product and retract the arm clear of the output pick-up zone.</body>
+          </node>
+          <node xmi:type="uml:OpaqueAction" xmi:id="_nBVywzf1VXeQ9pe1D90QcA" name="Release Belt 5 pick-up zone" incoming="_CdKgfZhXU6Ci5eTptXY6FQ" outgoing="_DKCFin9cWRmFFMFeYxulhw">
+            <language>Text</language>
+            <body>Confirm that the arm is clear of Belt 5. Allow the next product to enter the pick-up zone.</body>
+          </node>
+          <node xmi:type="uml:OpaqueAction" xmi:id="_CCFMNXncX5ycL7iD_WO5NQ" name="Claim shared storage zone" incoming="_DKCFin9cWRmFFMFeYxulhw" outgoing="_cuZNQS4VVuaeqMVSgLhyVA"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="_yAlWrJ10U8uQfw66K7tGnA" name="Deposit product in storage" incoming="_cuZNQS4VVuaeqMVSgLhyVA" outgoing="_76nfmu5nUA6RuDuedobAyg">
+            <language>Text</language>
+            <body>Place the product in an available output position in storage.</body>
+          </node>
+          <node xmi:type="uml:OpaqueAction" xmi:id="_S99EXlHUVSSJW8GOjVQa0Q" name="Move arm clear of storage zone" incoming="_76nfmu5nUA6RuDuedobAyg" outgoing="_syBw5AIjV8uU-oJIVKR_vQ"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="_UTIsIh2VXdG3mLEzDbABZg" name="Release shared storage zone" incoming="_syBw5AIjV8uU-oJIVKR_vQ" outgoing="_Uani1zJiW5uWTlnwpV_NGQ"/>
+          <node xmi:type="uml:OpaqueAction" xmi:id="_Evhmq5aqV4eWnZOWKq8LHA" name="Release unloading gantry" incoming="_Uani1zJiW5uWTlnwpV_NGQ" outgoing="__dPdOT0MWCesR453tHp3gA">
+            <language>Text</language>
+            <body>Complete the store operation after the product is positioned and the arm is clear.</body>
+          </node>
+          <node xmi:type="uml:ActivityFinalNode" xmi:id="_APAPUxh8XMWeZK44f9CcXw" incoming="__dPdOT0MWCesR453tHp3gA"/>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Package" xmi:id="_xPJFg2rMVv-WYUl-J9cAcQ" name="Traces">
+          <packagedElement xmi:type="uml:Abstraction" xmi:id="_yPb6EX1eUnqu8asruRz5nA" name="Refine FR-01" client="_YLopuv0_V2uercmojDsvKg" supplier="_g9_24ORHEfGD2PzXPcaESg"/>
+          <packagedElement xmi:type="uml:Abstraction" xmi:id="_PyOYnHVzVxCOltrAPRMfug" name="Refine FR-07" client="_YLopuv0_V2uercmojDsvKg" supplier="_8GdKkORKEfGD2PzXPcaESg"/>
+          <packagedElement xmi:type="uml:Abstraction" xmi:id="_DS8Yl0oKW0WTTshSKHpRSg" name="Refine Assemble Batch" client="_YLopuv0_V2uercmojDsvKg" supplier="_Fm6VIOPzEfGr5_9O2LRA1g"/>
+          <packagedElement xmi:type="uml:Abstraction" xmi:id="_5VS69fbmUoe1ztVWglKXIQ" name="Refine Assemble product" client="__ll-h418Wy67S1lkq6DTfQ" supplier="_muz_kOPyEfGr5_9O2LRA1g"/>
+          <packagedElement xmi:type="uml:Abstraction" xmi:id="_Bw6lZ8AHUYCPDV4a2xVduw" name="Refine FR-03" client="_eAO-yG-gViWdugEUnLOqbQ" supplier="_6UiWcORJEfGD2PzXPcaESg"/>
+          <packagedElement xmi:type="uml:Abstraction" xmi:id="_OHhzMcFZWPKmdgrxAkPasA" name="Refine SR-04" client="_eAO-yG-gViWdugEUnLOqbQ" supplier="_WAk2cOyfEfGjK68NFd5ymA"/>
+          <packagedElement xmi:type="uml:Abstraction" xmi:id="_4dpLmiAqUoaIo_dIfh7fhg" name="Refine SR-05" client="_eAO-yG-gViWdugEUnLOqbQ" supplier="_sTqeAOyfEfGjK68NFd5ymA"/>
+          <packagedElement xmi:type="uml:Abstraction" xmi:id="_EhucXPlGUbCyd-Hx3Mriug" name="Refine CR-02" client="_eAO-yG-gViWdugEUnLOqbQ" supplier="_yrrDcORQEfGD2PzXPcaESg"/>
+          <packagedElement xmi:type="uml:Abstraction" xmi:id="_8G5LywMuWqawVkXnLNbLlw" name="Refine FR-04" client="_okSiNnNsVrSe3ubMxTkgRg" supplier="_MGDQQORKEfGD2PzXPcaESg"/>
+          <packagedElement xmi:type="uml:Abstraction" xmi:id="_grVkbllPWfuap-tro0itEw" name="Refine SR-01" client="_okSiNnNsVrSe3ubMxTkgRg" supplier="_LG-jcORLEfGD2PzXPcaESg"/>
+          <packagedElement xmi:type="uml:Abstraction" xmi:id="_tvoRthxgWIedNDgUn0Qr0g" name="Refine SR-02" client="_okSiNnNsVrSe3ubMxTkgRg" supplier="_VhUbYORLEfGD2PzXPcaESg"/>
+          <packagedElement xmi:type="uml:Abstraction" xmi:id="_gwp9KYRYWq6q_E3zVyg1tA" name="Refine FR-02" client="_w_OciJJlUSS0-vfFzQ5A8w" supplier="_6-tDEORwEfGjsdib3d454A"/>
+          <packagedElement xmi:type="uml:Abstraction" xmi:id="_cOXwJ0N3W9mqPLRFggQAXw" name="Refine FR-04" client="_w_OciJJlUSS0-vfFzQ5A8w" supplier="_MGDQQORKEfGD2PzXPcaESg"/>
+          <packagedElement xmi:type="uml:Abstraction" xmi:id="_bXnvE_7FVNqHMQZTkF8cdg" name="Refine FR-02.1" client="_jQmpHdQCXp-2fQv3kZPB0g" supplier="_BQApEORxEfGjsdib3d454A"/>
+          <packagedElement xmi:type="uml:Abstraction" xmi:id="_MK-__5HOWAqW7GRH7Re58w" name="Refine SR-03" client="_jQmpHdQCXp-2fQv3kZPB0g" supplier="_jl6-kORLEfGD2PzXPcaESg"/>
+          <packagedElement xmi:type="uml:Abstraction" xmi:id="_Py69uqH0VBeWyHmm9k-RcA" name="Refine Invert top" client="_jQmpHdQCXp-2fQv3kZPB0g" supplier="_69Q14OPyEfGr5_9O2LRA1g"/>
+          <packagedElement xmi:type="uml:Abstraction" xmi:id="_caCPVziEUDeN_lE3HFmGTQ" name="Refine FR-04" client="_AUJJhCxTV4-dFbWe0xeKVg" supplier="_MGDQQORKEfGD2PzXPcaESg"/>
+          <packagedElement xmi:type="uml:Abstraction" xmi:id="_lyFnY9d6U4-DrJZ-RkM5Uw" name="Refine SR-01" client="_AUJJhCxTV4-dFbWe0xeKVg" supplier="_LG-jcORLEfGD2PzXPcaESg"/>
+          <packagedElement xmi:type="uml:Abstraction" xmi:id="_9QB6JDRTXeSrSSK3bhz61A" name="Refine FR-05" client="_tHt__QyxWNugEh5etxAWjA" supplier="_axE6QORKEfGD2PzXPcaESg"/>
+          <packagedElement xmi:type="uml:Abstraction" xmi:id="_94xjkANSUJ-wA1iE7si-oQ" name="Refine SR-05" client="_tHt__QyxWNugEh5etxAWjA" supplier="_sTqeAOyfEfGjK68NFd5ymA"/>
+          <packagedElement xmi:type="uml:Abstraction" xmi:id="__JLU4bqrX6eaXtw-xzB-jw" name="Refine FR-04" client="_eleFMNvGWGOTuQGgXWk6bw" supplier="_MGDQQORKEfGD2PzXPcaESg"/>
+          <packagedElement xmi:type="uml:Abstraction" xmi:id="_xCVpSlqnU1CzS9IIIlB7rw" name="Refine SR-01" client="_eleFMNvGWGOTuQGgXWk6bw" supplier="_LG-jcORLEfGD2PzXPcaESg"/>
+          <packagedElement xmi:type="uml:Abstraction" xmi:id="_UjJNvRMqVnW7nnzZUS73HQ" name="Refine SR-02" client="_eleFMNvGWGOTuQGgXWk6bw" supplier="_VhUbYORLEfGD2PzXPcaESg"/>
+          <packagedElement xmi:type="uml:Abstraction" xmi:id="_X_8bbGPYXbyQL9G0rwE82A" name="Refine FR-06" client="_rV3BHJk0WWWeBN7VlI1YsQ" supplier="_xZX80ORKEfGD2PzXPcaESg"/>
+          <packagedElement xmi:type="uml:Abstraction" xmi:id="_tbx7zxpfXRyGsrb2QY4g3Q" name="Refine SR-04" client="_rV3BHJk0WWWeBN7VlI1YsQ" supplier="_WAk2cOyfEfGjK68NFd5ymA"/>
+        </packagedElement>
+      </packagedElement>
     </packagedElement>
     <packagedElement xmi:type="uml:Package" xmi:id="_mZhWgObbEfGP-dqCs_iRcA" name="Parameters">
       <packagedElement xmi:type="uml:Class" xmi:id="_u5ZF0ObbEfGP-dqCs_iRcA" name="BOMCalculation">
-        <ownedRule xmi:type="uml:Constraint" xmi:id="_H4-v4ObcEfGP-dqCs_iRcA" name="Constraint5">
-          <specification xmi:type="uml:OpaqueExpression" xmi:id="_H4_-AObcEfGP-dqCs_iRcA" name="constraintSpec">
-            <language>Natural language</language>
-            <body>BOM = Arm + Belt + Table&#xD;
-</body>
+        <ownedComment xmi:type="uml:Comment" xmi:id="_X84NOVGjX7CYdNMowUfa6g" annotatedElement="_u5ZF0ObbEfGP-dqCs_iRcA">
+          <body>Costs are in euros. Use the complete belt-set price once. The second arm contributes zero when absent.</body>
+        </ownedComment>
+        <ownedRule xmi:type="uml:Constraint" xmi:id="_H4-v4ObcEfGP-dqCs_iRcA" name="Calculate BOM" constrainedElement="_7Y4sYObbEfGP-dqCs_iRcA _OyEIPIYCUbCEl25A-0nFiA _Dx0tQObcEfGP-dqCs_iRcA _FQJFYObcEfGP-dqCs_iRcA _GoexUObcEfGP-dqCs_iRcA">
+          <specification xmi:type="uml:OpaqueExpression" xmi:id="_H4_-AObcEfGP-dqCs_iRcA">
+            <language>Mathematical notation</language>
+            <body>bom = arm1Cost + arm2Cost + beltSetCost + indexTableCost</body>
           </specification>
         </ownedRule>
-        <ownedAttribute xmi:type="uml:Property" xmi:id="_7Y4sYObbEfGP-dqCs_iRcA" name="Arm">
+        <ownedAttribute xmi:type="uml:Property" xmi:id="_7Y4sYObbEfGP-dqCs_iRcA" name="arm1Cost">
           <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Real"/>
         </ownedAttribute>
-        <ownedAttribute xmi:type="uml:Property" xmi:id="_Dx0tQObcEfGP-dqCs_iRcA" name="Belt">
+        <ownedAttribute xmi:type="uml:Property" xmi:id="_OyEIPIYCUbCEl25A-0nFiA" name="arm2Cost" visibility="public">
           <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Real"/>
         </ownedAttribute>
-        <ownedAttribute xmi:type="uml:Property" xmi:id="_FQJFYObcEfGP-dqCs_iRcA" name="Table">
+        <ownedAttribute xmi:type="uml:Property" xmi:id="_Dx0tQObcEfGP-dqCs_iRcA" name="beltSetCost">
           <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Real"/>
         </ownedAttribute>
-        <ownedAttribute xmi:type="uml:Property" xmi:id="_GoexUObcEfGP-dqCs_iRcA" name="BOM">
+        <ownedAttribute xmi:type="uml:Property" xmi:id="_FQJFYObcEfGP-dqCs_iRcA" name="indexTableCost">
+          <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Real"/>
+        </ownedAttribute>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="_GoexUObcEfGP-dqCs_iRcA" name="bom">
           <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Real"/>
         </ownedAttribute>
       </packagedElement>
       <packagedElement xmi:type="uml:Class" xmi:id="_vJIyAObbEfGP-dqCs_iRcA" name="SalesVolume">
-        <ownedRule xmi:type="uml:Constraint" xmi:id="_nBk_kObcEfGP-dqCs_iRcA" name="Constraint4">
-          <specification xmi:type="uml:OpaqueExpression" xmi:id="_nBk_kebcEfGP-dqCs_iRcA" name="constraintSpec">
-            <language>Natural language</language>
-            <body>Volume = max(0, 1500 + 2 * (5133.20 - Price) + 25 * (270.96 - M))</body>
+        <ownedComment xmi:type="uml:Comment" xmi:id="_vVtS2aCuUMebWnGVbjlDig" annotatedElement="_vJIyAObbEfGP-dqCs_iRcA">
+          <body>Makespan is in seconds per batch. The reference configuration has a selling price of 5,113.20 euros and a makespan of 270.96 seconds.</body>
+        </ownedComment>
+        <ownedRule xmi:type="uml:Constraint" xmi:id="_nBk_kObcEfGP-dqCs_iRcA" name="Estimate sales volume" constrainedElement="_eqYrIObcEfGP-dqCs_iRcA _jhjOYObcEfGP-dqCs_iRcA _lk0tsObcEfGP-dqCs_iRcA">
+          <specification xmi:type="uml:OpaqueExpression" xmi:id="_nBk_kebcEfGP-dqCs_iRcA">
+            <language>Mathematical notation</language>
+            <body>expectedVolume = max(0, 1500 + 2 * (5113.20 - sellingPrice)
+                      + 25 * (270.96 - makespanS))</body>
           </specification>
         </ownedRule>
-        <ownedAttribute xmi:type="uml:Property" xmi:id="_eqYrIObcEfGP-dqCs_iRcA" name="Price">
+        <ownedAttribute xmi:type="uml:Property" xmi:id="_eqYrIObcEfGP-dqCs_iRcA" name="sellingPrice">
           <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Real"/>
         </ownedAttribute>
-        <ownedAttribute xmi:type="uml:Property" xmi:id="_jhjOYObcEfGP-dqCs_iRcA" name="M">
+        <ownedAttribute xmi:type="uml:Property" xmi:id="_jhjOYObcEfGP-dqCs_iRcA" name="makespanS">
           <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Real"/>
         </ownedAttribute>
-        <ownedAttribute xmi:type="uml:Property" xmi:id="_lk0tsObcEfGP-dqCs_iRcA" name="Volume">
+        <ownedAttribute xmi:type="uml:Property" xmi:id="_lk0tsObcEfGP-dqCs_iRcA" name="expectedVolume">
           <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Real"/>
         </ownedAttribute>
       </packagedElement>
       <packagedElement xmi:type="uml:Class" xmi:id="_vTKQsObbEfGP-dqCs_iRcA" name="SellingPrice">
-        <ownedRule xmi:type="uml:Constraint" xmi:id="_RXQoMObcEfGP-dqCs_iRcA" name="Constraint3">
-          <specification xmi:type="uml:OpaqueExpression" xmi:id="_RXRPQObcEfGP-dqCs_iRcA" name="constraintSpec">
-            <language>Natural language</language>
-            <body>Price = 1.2 * (BOM + 1000)</body>
+        <ownedComment xmi:type="uml:Comment" xmi:id="_oV2BJBs6VaiiGJ6Ii_vRLg" annotatedElement="_vTKQsObbEfGP-dqCs_iRcA">
+          <body>Selling price is in euros per system. The unit cost includes the 1,000 euro allowance used by the existing model.</body>
+        </ownedComment>
+        <ownedRule xmi:type="uml:Constraint" xmi:id="_RXQoMObcEfGP-dqCs_iRcA" name="Calculate selling price" constrainedElement="_OQedcObcEfGP-dqCs_iRcA _OwnWEObcEfGP-dqCs_iRcA">
+          <specification xmi:type="uml:OpaqueExpression" xmi:id="_RXRPQObcEfGP-dqCs_iRcA">
+            <language>Mathematical notation</language>
+            <body>sellingPrice = 1.2 * (bom + 1000)</body>
           </specification>
         </ownedRule>
-        <ownedAttribute xmi:type="uml:Property" xmi:id="_OQedcObcEfGP-dqCs_iRcA" name="BOM">
+        <ownedAttribute xmi:type="uml:Property" xmi:id="_OQedcObcEfGP-dqCs_iRcA" name="bom">
           <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Real"/>
         </ownedAttribute>
-        <ownedAttribute xmi:type="uml:Property" xmi:id="_OwnWEObcEfGP-dqCs_iRcA" name="Price">
+        <ownedAttribute xmi:type="uml:Property" xmi:id="_OwnWEObcEfGP-dqCs_iRcA" name="sellingPrice">
           <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Real"/>
         </ownedAttribute>
       </packagedElement>
       <packagedElement xmi:type="uml:Class" xmi:id="_vdWugObbEfGP-dqCs_iRcA" name="ProfitEstimate">
-        <ownedRule xmi:type="uml:Constraint" xmi:id="_5QBtAObcEfGP-dqCs_iRcA" name="Constraint6">
-          <specification xmi:type="uml:OpaqueExpression" xmi:id="_5QCUEObcEfGP-dqCs_iRcA" name="constraintSpec">
-            <language>Natural language</language>
-            <body>Profit = Volume * (Price - BOM - 1000) - NRE</body>
+        <ownedComment xmi:type="uml:Comment" xmi:id="_DigreT63XOyBJjUT8aClAw" annotatedElement="_vdWugObbEfGP-dqCs_iRcA">
+          <body>Expected profit is in euros. The unit cost includes the 1,000 euro allowance. Deduct redesign cost once for the design.</body>
+        </ownedComment>
+        <ownedRule xmi:type="uml:Constraint" xmi:id="_5QBtAObcEfGP-dqCs_iRcA" name="Estimate profit" constrainedElement="_zXLqUObcEfGP-dqCs_iRcA _0opSMObcEfGP-dqCs_iRcA _1llbkObcEfGP-dqCs_iRcA _2lPhwObcEfGP-dqCs_iRcA _3igbQObcEfGP-dqCs_iRcA">
+          <specification xmi:type="uml:OpaqueExpression" xmi:id="_5QCUEObcEfGP-dqCs_iRcA">
+            <language>Mathematical notation</language>
+            <body>expectedProfit = expectedVolume * (sellingPrice - bom - 1000)
+                 - redesignCost</body>
           </specification>
         </ownedRule>
-        <ownedAttribute xmi:type="uml:Property" xmi:id="_zXLqUObcEfGP-dqCs_iRcA" name="Volume">
+        <ownedAttribute xmi:type="uml:Property" xmi:id="_zXLqUObcEfGP-dqCs_iRcA" name="expectedVolume">
           <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Real"/>
         </ownedAttribute>
-        <ownedAttribute xmi:type="uml:Property" xmi:id="_0opSMObcEfGP-dqCs_iRcA" name="Price">
+        <ownedAttribute xmi:type="uml:Property" xmi:id="_0opSMObcEfGP-dqCs_iRcA" name="sellingPrice">
           <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Real"/>
         </ownedAttribute>
-        <ownedAttribute xmi:type="uml:Property" xmi:id="_1llbkObcEfGP-dqCs_iRcA" name="BOM">
+        <ownedAttribute xmi:type="uml:Property" xmi:id="_1llbkObcEfGP-dqCs_iRcA" name="bom">
           <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Real"/>
         </ownedAttribute>
-        <ownedAttribute xmi:type="uml:Property" xmi:id="_2lPhwObcEfGP-dqCs_iRcA" name="NRE">
+        <ownedAttribute xmi:type="uml:Property" xmi:id="_2lPhwObcEfGP-dqCs_iRcA" name="redesignCost">
           <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Real"/>
         </ownedAttribute>
-        <ownedAttribute xmi:type="uml:Property" xmi:id="_3igbQObcEfGP-dqCs_iRcA" name="Profit">
+        <ownedAttribute xmi:type="uml:Property" xmi:id="_3igbQObcEfGP-dqCs_iRcA" name="expectedProfit">
           <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Real"/>
         </ownedAttribute>
       </packagedElement>
-      <packagedElement xmi:type="uml:Class" xmi:id="_nuWUEObeEfGP-dqCs_iRcA" name="DesingAnalysis">
-        <ownedAttribute xmi:type="uml:Property" xmi:id="_qPfbIObeEfGP-dqCs_iRcA" name="cBOM" type="_u5ZF0ObbEfGP-dqCs_iRcA"/>
-        <ownedAttribute xmi:type="uml:Property" xmi:id="_tevlYObeEfGP-dqCs_iRcA" name="cPrice" type="_vTKQsObbEfGP-dqCs_iRcA"/>
-        <ownedAttribute xmi:type="uml:Property" xmi:id="_wXSf0ObeEfGP-dqCs_iRcA" name="cVolume" type="_vJIyAObbEfGP-dqCs_iRcA"/>
-        <ownedAttribute xmi:type="uml:Property" xmi:id="_zPmwwObeEfGP-dqCs_iRcA" name="cProfit" type="_vdWugObbEfGP-dqCs_iRcA"/>
-        <ownedConnector xmi:type="uml:Connector" xmi:id="_4wTjwObfEfGP-dqCs_iRcA" name="BindingConnector5">
-          <end xmi:type="uml:ConnectorEnd" xmi:id="_4wWnEObfEfGP-dqCs_iRcA" role="_7Y4sYObbEfGP-dqCs_iRcA"/>
-          <end xmi:type="uml:ConnectorEnd" xmi:id="_4wWnEebfEfGP-dqCs_iRcA" role="_7Y4sYObbEfGP-dqCs_iRcA"/>
+      <packagedElement xmi:type="uml:Class" xmi:id="_FI4XXNkwV8ORKAznIbBntg" name="DesignLimits">
+        <ownedComment xmi:type="uml:Comment" xmi:id="_DafZgiv3UjizrXZ2tgFJow" annotatedElement="_FI4XXNkwV8ORKAznIbBntg">
+          <body>Eligibility checks PR-01, BR-01 and BR-01.1. Compare expected profit among eligible designs. Energy is in megajoules per batch.</body>
+        </ownedComment>
+        <ownedRule xmi:type="uml:Constraint" xmi:id="_i62ui3bsWJSgMNqMq9Pn_g" name="Check requirements" constrainedElement="_dmCODpUjXm61P3d5XIvpoA _-H5_pvMHVCm1muOlyttcrQ _4L-pStc_Ugmmk8ljzIeOzQ _ujQW7HTtW6axgjgDl4duDQ _3OAz6DVwXOWe1Pn8XT_6tg">
+          <specification xmi:type="uml:OpaqueExpression" xmi:id="_RRRV4REiWoGaqNMdB4Va3A">
+            <language>Mathematical notation</language>
+            <body>eligible = (energyMJ &lt; 2.0)
+  and (sellingPrice &lt; 5113.20 or makespanS &lt; 270.96)
+  and (bom &lt; 3261 or makespanS &lt; 270.96)</body>
+          </specification>
+        </ownedRule>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="_dmCODpUjXm61P3d5XIvpoA" name="bom" visibility="public">
+          <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Real"/>
+        </ownedAttribute>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="_-H5_pvMHVCm1muOlyttcrQ" name="sellingPrice" visibility="public">
+          <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Real"/>
+        </ownedAttribute>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="_4L-pStc_Ugmmk8ljzIeOzQ" name="makespanS" visibility="public">
+          <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Real"/>
+        </ownedAttribute>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="_ujQW7HTtW6axgjgDl4duDQ" name="energyMJ" visibility="public">
+          <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Real"/>
+        </ownedAttribute>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="_3OAz6DVwXOWe1Pn8XT_6tg" name="eligible" visibility="public">
+          <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Boolean"/>
+        </ownedAttribute>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="_nuWUEObeEfGP-dqCs_iRcA" name="DesignAnalysis">
+        <ownedComment xmi:type="uml:Comment" xmi:id="_hxLGQEh3UbG51hHFmE6_HQ" annotatedElement="_nuWUEObeEfGP-dqCs_iRcA">
+          <body>Use component costs for the selected configuration and supply the batch makespan and energy from the performance analysis. For a one-arm design, use zero for arm2Cost. Convert energy to megajoules before checking PR-01. The economics and eligibility diagrams bind the same analysis properties.</body>
+        </ownedComment>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="_qPfbIObeEfGP-dqCs_iRcA" name="cBOM" type="_u5ZF0ObbEfGP-dqCs_iRcA" aggregation="composite"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="_tevlYObeEfGP-dqCs_iRcA" name="cPrice" type="_vTKQsObbEfGP-dqCs_iRcA" aggregation="composite"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="_wXSf0ObeEfGP-dqCs_iRcA" name="cVolume" type="_vJIyAObbEfGP-dqCs_iRcA" aggregation="composite"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="_zPmwwObeEfGP-dqCs_iRcA" name="cProfit" type="_vdWugObbEfGP-dqCs_iRcA" aggregation="composite"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="_e2Ii-OPXUralAY6g_tv1pg" name="cLimits" type="_FI4XXNkwV8ORKAznIbBntg" aggregation="composite"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="_T5tW-kXDUQi28e5DqsxHdQ" name="arm1Cost" visibility="public">
+          <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Real"/>
+        </ownedAttribute>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="_LD6i2fK0UAOLFq0VvfLH9A" name="arm2Cost" visibility="public">
+          <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Real"/>
+          <defaultValue xmi:type="uml:LiteralReal" xmi:id="_HS-uHHxxV0iQSxli6R-vsw" value="0"/>
+        </ownedAttribute>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="_0WwweLaJV0OnBUwyBOtG8Q" name="beltSetCost" visibility="public">
+          <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Real"/>
+        </ownedAttribute>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="_jYZ-hTFfXBabdMyj_gE1BA" name="indexTableCost" visibility="public">
+          <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Real"/>
+        </ownedAttribute>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="_JwLuTi_8WGqmM5cIzGeg4g" name="makespanS" visibility="public">
+          <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Real"/>
+        </ownedAttribute>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="_vUBwRzKvVZuybdVmgjYMBA" name="redesignCost" visibility="public">
+          <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Real"/>
+          <defaultValue xmi:type="uml:LiteralReal" xmi:id="_9MoMby6FUYupMEkX-N1a3g" value="0"/>
+        </ownedAttribute>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="_j_c_n64bV2WpEmukGmDmDg" name="energyMJ" visibility="public">
+          <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Real"/>
+        </ownedAttribute>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="_pbTQKUM-UG6svtzcDEm-7w" name="bom" visibility="public">
+          <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Real"/>
+        </ownedAttribute>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="__1XwlnBWUPaPeWF2v94Oaw" name="sellingPrice" visibility="public">
+          <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Real"/>
+        </ownedAttribute>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="_etj6WfB1U6S88PVSe6K5IA" name="expectedProfit" visibility="public">
+          <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Real"/>
+        </ownedAttribute>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="_bM-UmcZ6Wt6ifFQKhlPUEA" name="eligible" visibility="public">
+          <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Boolean"/>
+        </ownedAttribute>
+        <ownedConnector xmi:type="uml:Connector" xmi:id="_cZ1JSDupVgu8oungmQ8ouA" name="Gantry 1 cost">
+          <end xmi:type="uml:ConnectorEnd" xmi:id="_tFuXLxJmVx6T0kYIMu4Cew" role="_T5tW-kXDUQi28e5DqsxHdQ"/>
+          <end xmi:type="uml:ConnectorEnd" xmi:id="_iyGUfGNEVoeCgRiTAahCvg" role="_7Y4sYObbEfGP-dqCs_iRcA"/>
         </ownedConnector>
-        <ownedConnector xmi:type="uml:Connector" xmi:id="_5SfDwObfEfGP-dqCs_iRcA" name="BindingConnector6">
-          <end xmi:type="uml:ConnectorEnd" xmi:id="_5Sfq0ObfEfGP-dqCs_iRcA" role="_Dx0tQObcEfGP-dqCs_iRcA"/>
-          <end xmi:type="uml:ConnectorEnd" xmi:id="_5SgR4ObfEfGP-dqCs_iRcA" role="_Dx0tQObcEfGP-dqCs_iRcA"/>
+        <ownedConnector xmi:type="uml:Connector" xmi:id="_e7NMmNaoW62m5m8JHFp8fQ" name="Gantry 2 cost">
+          <end xmi:type="uml:ConnectorEnd" xmi:id="_r7Cj8zNiWcO3UBWmxhskcA" role="_LD6i2fK0UAOLFq0VvfLH9A"/>
+          <end xmi:type="uml:ConnectorEnd" xmi:id="_jMBT6Z90UfG8Q0g8aelHqw" role="_OyEIPIYCUbCEl25A-0nFiA"/>
         </ownedConnector>
-        <ownedConnector xmi:type="uml:Connector" xmi:id="_5qc30ObfEfGP-dqCs_iRcA" name="BindingConnector7">
-          <end xmi:type="uml:ConnectorEnd" xmi:id="_5qeF8ObfEfGP-dqCs_iRcA" role="_FQJFYObcEfGP-dqCs_iRcA"/>
-          <end xmi:type="uml:ConnectorEnd" xmi:id="_5qeF8ebfEfGP-dqCs_iRcA" role="_FQJFYObcEfGP-dqCs_iRcA"/>
+        <ownedConnector xmi:type="uml:Connector" xmi:id="_1HjoOZYSXUOhNBEw6Pv7iw" name="Belt-set cost">
+          <end xmi:type="uml:ConnectorEnd" xmi:id="_PC6FyUdwXEa_Bg0RRt86LA" role="_0WwweLaJV0OnBUwyBOtG8Q"/>
+          <end xmi:type="uml:ConnectorEnd" xmi:id="_JjzVuN9bXsykp9XxAel8bw" role="_Dx0tQObcEfGP-dqCs_iRcA"/>
         </ownedConnector>
-        <ownedConnector xmi:type="uml:Connector" xmi:id="_6BBkwObfEfGP-dqCs_iRcA" name="BindingConnector8">
-          <end xmi:type="uml:ConnectorEnd" xmi:id="_6BCL0ObfEfGP-dqCs_iRcA" role="_GoexUObcEfGP-dqCs_iRcA"/>
-          <end xmi:type="uml:ConnectorEnd" xmi:id="_6BCL0ebfEfGP-dqCs_iRcA" role="_OQedcObcEfGP-dqCs_iRcA"/>
+        <ownedConnector xmi:type="uml:Connector" xmi:id="_dpuYmig2XEuflMG8vSBCuA" name="Index-table cost">
+          <end xmi:type="uml:ConnectorEnd" xmi:id="_LCC4C0e-XVqGH90UkehVeQ" role="_jYZ-hTFfXBabdMyj_gE1BA"/>
+          <end xmi:type="uml:ConnectorEnd" xmi:id="_G51O6J3YVJ6KCoGbLaCL1Q" role="_FQJFYObcEfGP-dqCs_iRcA"/>
         </ownedConnector>
-        <ownedConnector xmi:type="uml:Connector" xmi:id="_6g7z4ObfEfGP-dqCs_iRcA" name="BindingConnector9">
-          <end xmi:type="uml:ConnectorEnd" xmi:id="_6g9pEObfEfGP-dqCs_iRcA" role="_OwnWEObcEfGP-dqCs_iRcA"/>
-          <end xmi:type="uml:ConnectorEnd" xmi:id="_6g9pEebfEfGP-dqCs_iRcA" role="_0opSMObcEfGP-dqCs_iRcA"/>
+        <ownedConnector xmi:type="uml:Connector" xmi:id="_PlZOgC55XgSSUwHkRnm8UA" name="Calculated BOM">
+          <end xmi:type="uml:ConnectorEnd" xmi:id="_l5QF0lDBWT6ITyzGvl-rKg" role="_GoexUObcEfGP-dqCs_iRcA"/>
+          <end xmi:type="uml:ConnectorEnd" xmi:id="_W9C8CtG6VSKFfoYuBnIUkQ" role="_pbTQKUM-UG6svtzcDEm-7w"/>
         </ownedConnector>
-        <ownedConnector xmi:type="uml:Connector" xmi:id="_7AcaYObfEfGP-dqCs_iRcA" name="BindingConnector10">
-          <end xmi:type="uml:ConnectorEnd" xmi:id="_7AdBcObfEfGP-dqCs_iRcA" role="_jhjOYObcEfGP-dqCs_iRcA"/>
-          <end xmi:type="uml:ConnectorEnd" xmi:id="_7AdBcebfEfGP-dqCs_iRcA" role="_eqYrIObcEfGP-dqCs_iRcA"/>
+        <ownedConnector xmi:type="uml:Connector" xmi:id="_ry0UY-sNWrykubnAan0uVA" name="BOM for selling price">
+          <end xmi:type="uml:ConnectorEnd" xmi:id="_q2zwKqltXCCfEbKnuTre3A" role="_pbTQKUM-UG6svtzcDEm-7w"/>
+          <end xmi:type="uml:ConnectorEnd" xmi:id="_7keefnG2XkmK35ropRXXVw" role="_OQedcObcEfGP-dqCs_iRcA"/>
         </ownedConnector>
-        <ownedConnector xmi:type="uml:Connector" xmi:id="_8And8ObfEfGP-dqCs_iRcA" name="BindingConnector11">
-          <end xmi:type="uml:ConnectorEnd" xmi:id="_8AosEObfEfGP-dqCs_iRcA" role="_2lPhwObcEfGP-dqCs_iRcA"/>
-          <end xmi:type="uml:ConnectorEnd" xmi:id="_8AosEebfEfGP-dqCs_iRcA" role="_jhjOYObcEfGP-dqCs_iRcA"/>
+        <ownedConnector xmi:type="uml:Connector" xmi:id="_jqt4iQDEXRmbjnsDm1YyPw" name="BOM for profit">
+          <end xmi:type="uml:ConnectorEnd" xmi:id="_wTGCpFXsUOaX2ufLLIqugQ" role="_pbTQKUM-UG6svtzcDEm-7w"/>
+          <end xmi:type="uml:ConnectorEnd" xmi:id="_vNPIpHPoUZiM8k1wt8UkaA" role="_1llbkObcEfGP-dqCs_iRcA"/>
         </ownedConnector>
-        <ownedConnector xmi:type="uml:Connector" xmi:id="_8llMMObfEfGP-dqCs_iRcA" name="BindingConnector12">
-          <end xmi:type="uml:ConnectorEnd" xmi:id="_8lnBYObfEfGP-dqCs_iRcA" role="_lk0tsObcEfGP-dqCs_iRcA"/>
-          <end xmi:type="uml:ConnectorEnd" xmi:id="_8lnBYebfEfGP-dqCs_iRcA" role="_zXLqUObcEfGP-dqCs_iRcA"/>
+        <ownedConnector xmi:type="uml:Connector" xmi:id="_mrm2NNiIXtifNN9XSlOEng" name="Calculated selling price">
+          <end xmi:type="uml:ConnectorEnd" xmi:id="_h9ZmFloUV6OGU4XnliyVqg" role="_OwnWEObcEfGP-dqCs_iRcA"/>
+          <end xmi:type="uml:ConnectorEnd" xmi:id="_gWdx3DveWP6YWCrlpUdpEA" role="__1XwlnBWUPaPeWF2v94Oaw"/>
         </ownedConnector>
-        <ownedConnector xmi:type="uml:Connector" xmi:id="_9BXJQObfEfGP-dqCs_iRcA" name="BindingConnector13">
-          <end xmi:type="uml:ConnectorEnd" xmi:id="_9BYXYObfEfGP-dqCs_iRcA" role="_GoexUObcEfGP-dqCs_iRcA"/>
-          <end xmi:type="uml:ConnectorEnd" xmi:id="_9BYXYebfEfGP-dqCs_iRcA" role="_1llbkObcEfGP-dqCs_iRcA"/>
+        <ownedConnector xmi:type="uml:Connector" xmi:id="_sgcIgYeeUoGfXa4fU10LeA" name="Selling price for sales">
+          <end xmi:type="uml:ConnectorEnd" xmi:id="_k-9mXmpqUzaM7R2D96q9yg" role="__1XwlnBWUPaPeWF2v94Oaw"/>
+          <end xmi:type="uml:ConnectorEnd" xmi:id="_vvFD57RrVNydraLcd0NSew" role="_eqYrIObcEfGP-dqCs_iRcA"/>
         </ownedConnector>
-        <ownedConnector xmi:type="uml:Connector" xmi:id="_9fMUwObfEfGP-dqCs_iRcA" name="BindingConnector14">
-          <end xmi:type="uml:ConnectorEnd" xmi:id="_9fNi4ObfEfGP-dqCs_iRcA" role="_2lPhwObcEfGP-dqCs_iRcA"/>
-          <end xmi:type="uml:ConnectorEnd" xmi:id="_9fNi4ebfEfGP-dqCs_iRcA" role="_2lPhwObcEfGP-dqCs_iRcA"/>
+        <ownedConnector xmi:type="uml:Connector" xmi:id="_MBtgg6i4XqSNATIuDrki5A" name="Selling price for profit">
+          <end xmi:type="uml:ConnectorEnd" xmi:id="_nvNGdzKpVam8T5bn6EJVRA" role="__1XwlnBWUPaPeWF2v94Oaw"/>
+          <end xmi:type="uml:ConnectorEnd" xmi:id="_iImhEaxDXRiPDfCfBNoemg" role="_0opSMObcEfGP-dqCs_iRcA"/>
         </ownedConnector>
-        <ownedConnector xmi:type="uml:Connector" xmi:id="_AFaJEObgEfGP-dqCs_iRcA" name="BindingConnector15">
-          <end xmi:type="uml:ConnectorEnd" xmi:id="_AFbXMObgEfGP-dqCs_iRcA" role="_3igbQObcEfGP-dqCs_iRcA"/>
-          <end xmi:type="uml:ConnectorEnd" xmi:id="_AFb-QObgEfGP-dqCs_iRcA" role="_3igbQObcEfGP-dqCs_iRcA"/>
+        <ownedConnector xmi:type="uml:Connector" xmi:id="_gs6eWDrqV9ysOLwYO8dc5A" name="Makespan for sales">
+          <end xmi:type="uml:ConnectorEnd" xmi:id="_GoqLALr_VLW76VN0y9LD0w" role="_JwLuTi_8WGqmM5cIzGeg4g"/>
+          <end xmi:type="uml:ConnectorEnd" xmi:id="_mz6gId6dVyGrWXmvCP_PYQ" role="_jhjOYObcEfGP-dqCs_iRcA"/>
+        </ownedConnector>
+        <ownedConnector xmi:type="uml:Connector" xmi:id="_7pTaoHEBWym0_FgNHldbWA" name="Expected sales for profit">
+          <end xmi:type="uml:ConnectorEnd" xmi:id="_BDsxM5uEV-e7hV-ayHEfEg" role="_lk0tsObcEfGP-dqCs_iRcA"/>
+          <end xmi:type="uml:ConnectorEnd" xmi:id="_L0fbWfHiUJW12f_zetvI2Q" role="_zXLqUObcEfGP-dqCs_iRcA"/>
+        </ownedConnector>
+        <ownedConnector xmi:type="uml:Connector" xmi:id="_wd7aCrTqUNeOtJ1NroZV0g" name="Redesign cost for profit">
+          <end xmi:type="uml:ConnectorEnd" xmi:id="_ydMb6eJ8UfeEQUcGhw8Uyg" role="_vUBwRzKvVZuybdVmgjYMBA"/>
+          <end xmi:type="uml:ConnectorEnd" xmi:id="_1xHqP2R9WCOgxAf0P4QFvQ" role="_2lPhwObcEfGP-dqCs_iRcA"/>
+        </ownedConnector>
+        <ownedConnector xmi:type="uml:Connector" xmi:id="_QsX_dxo2Vnim5mrwu4JzGA" name="Calculated profit">
+          <end xmi:type="uml:ConnectorEnd" xmi:id="_8dWn-94AWK2fmFA2rh7LRw" role="_3igbQObcEfGP-dqCs_iRcA"/>
+          <end xmi:type="uml:ConnectorEnd" xmi:id="_t_vkjWfeXZWGAbA3_5laYA" role="_etj6WfB1U6S88PVSe6K5IA"/>
+        </ownedConnector>
+        <ownedConnector xmi:type="uml:Connector" xmi:id="_2AFjINd1U-KWCK22fc7eVg" name="BOM for eligibility">
+          <end xmi:type="uml:ConnectorEnd" xmi:id="__Di4iQNnW0mY0OIRj7FNQQ" role="_pbTQKUM-UG6svtzcDEm-7w"/>
+          <end xmi:type="uml:ConnectorEnd" xmi:id="_PyJRuGnjVXCDoERvTAusqg" role="_dmCODpUjXm61P3d5XIvpoA"/>
+        </ownedConnector>
+        <ownedConnector xmi:type="uml:Connector" xmi:id="_1V_paPhbXQq9lFs9MYlB0Q" name="Selling price for eligibility">
+          <end xmi:type="uml:ConnectorEnd" xmi:id="_U5pna_APWqKkrVB3toflkA" role="__1XwlnBWUPaPeWF2v94Oaw"/>
+          <end xmi:type="uml:ConnectorEnd" xmi:id="_OzBPeBMFUmOsUYwuOKCsow" role="_-H5_pvMHVCm1muOlyttcrQ"/>
+        </ownedConnector>
+        <ownedConnector xmi:type="uml:Connector" xmi:id="_-HUtjPbSUUqTGThkOrs4ww" name="Makespan for eligibility">
+          <end xmi:type="uml:ConnectorEnd" xmi:id="_fqFcpH78WS2XTJkvSTHwXQ" role="_JwLuTi_8WGqmM5cIzGeg4g"/>
+          <end xmi:type="uml:ConnectorEnd" xmi:id="_j19KvGHzX3anj0ybHDjpig" role="_4L-pStc_Ugmmk8ljzIeOzQ"/>
+        </ownedConnector>
+        <ownedConnector xmi:type="uml:Connector" xmi:id="_LEm_29QxXyKqK7nkCHqRNg" name="Energy for eligibility">
+          <end xmi:type="uml:ConnectorEnd" xmi:id="_oybLLFK5WL-R4yHB5MGFUw" role="_j_c_n64bV2WpEmukGmDmDg"/>
+          <end xmi:type="uml:ConnectorEnd" xmi:id="_S6hlnE4jVKSEdMR8faPvNA" role="_ujQW7HTtW6axgjgDl4duDQ"/>
+        </ownedConnector>
+        <ownedConnector xmi:type="uml:Connector" xmi:id="_GHiZJ357XmGr7psWhZXvfA" name="Calculated eligibility">
+          <end xmi:type="uml:ConnectorEnd" xmi:id="_J4YTsPJ4VRiK_Dk3AdKdnQ" role="_3OAz6DVwXOWe1Pn8XT_6tg"/>
+          <end xmi:type="uml:ConnectorEnd" xmi:id="_GgDaD79mUAijg2tOeitF7g" role="_bM-UmcZ6Wt6ifFQKhlPUEA"/>
         </ownedConnector>
       </packagedElement>
+      <packagedElement xmi:type="uml:Abstraction" xmi:id="_4CDz6ZQ3Xy-H513jDOnABg" name="Refine PR-01" client="_FI4XXNkwV8ORKAznIbBntg" supplier="_4RjgIORLEfGD2PzXPcaESg"/>
+      <packagedElement xmi:type="uml:Abstraction" xmi:id="_4OlP4_z4XZWA2_xEvgU5HQ" name="Refine BR-01" client="_FI4XXNkwV8ORKAznIbBntg" supplier="_1vmEQORMEfGD2PzXPcaESg"/>
+      <packagedElement xmi:type="uml:Abstraction" xmi:id="_Q4sEN2ceVtOsccStRdIECg" name="Refine BR-01.1" client="_FI4XXNkwV8ORKAznIbBntg" supplier="_AaHtQORNEfGD2PzXPcaESg"/>
+      <packagedElement xmi:type="uml:Abstraction" xmi:id="_s22fMV_GWwihTqdTzvU30Q" name="Refine BR-02" client="_vdWugObbEfGP-dqCs_iRcA" supplier="_KuuJkORNEfGD2PzXPcaESg"/>
     </packagedElement>
     <profileApplication xmi:type="uml:ProfileApplication" xmi:id="_Muhi8OPxEfGg8KH2-CF6mA">
       <eAnnotations xmi:type="ecore:EAnnotation" xmi:id="_MunpkOPxEfGg8KH2-CF6mA" source="http://www.eclipse.org/uml2/2.0.0/UML">
@@ -765,33 +1427,6 @@
   <ConstraintBlocks:ConstraintBlock xmi:id="_vJL1UObbEfGP-dqCs_iRcA" base_Class="_vJIyAObbEfGP-dqCs_iRcA"/>
   <ConstraintBlocks:ConstraintBlock xmi:id="_vTMs8ObbEfGP-dqCs_iRcA" base_Class="_vTKQsObbEfGP-dqCs_iRcA"/>
   <ConstraintBlocks:ConstraintBlock xmi:id="_vdX8oObbEfGP-dqCs_iRcA" base_Class="_vdWugObbEfGP-dqCs_iRcA"/>
-  <ConstraintBlocks:ConstraintBlock xmi:id="_nuYJQObeEfGP-dqCs_iRcA" base_Class="_nuWUEObeEfGP-dqCs_iRcA"/>
-  <Blocks:NestedConnectorEnd xmi:id="_4wWnEubfEfGP-dqCs_iRcA" base_Element="_4wWnEebfEfGP-dqCs_iRcA" propertyPath="_qPfbIObeEfGP-dqCs_iRcA" base_ConnectorEnd="_4wWnEebfEfGP-dqCs_iRcA"/>
-  <Blocks:BindingConnector xmi:id="_4wX1MObfEfGP-dqCs_iRcA" base_Connector="_4wTjwObfEfGP-dqCs_iRcA"/>
-  <Blocks:NestedConnectorEnd xmi:id="_5SgR4ebfEfGP-dqCs_iRcA" base_Element="_5SgR4ObfEfGP-dqCs_iRcA" propertyPath="_qPfbIObeEfGP-dqCs_iRcA" base_ConnectorEnd="_5SgR4ObfEfGP-dqCs_iRcA"/>
-  <Blocks:BindingConnector xmi:id="_5SgR4ubfEfGP-dqCs_iRcA" base_Connector="_5SfDwObfEfGP-dqCs_iRcA"/>
-  <Blocks:NestedConnectorEnd xmi:id="_5qeF8ubfEfGP-dqCs_iRcA" base_Element="_5qeF8ebfEfGP-dqCs_iRcA" propertyPath="_qPfbIObeEfGP-dqCs_iRcA" base_ConnectorEnd="_5qeF8ebfEfGP-dqCs_iRcA"/>
-  <Blocks:BindingConnector xmi:id="_5qetAObfEfGP-dqCs_iRcA" base_Connector="_5qc30ObfEfGP-dqCs_iRcA"/>
-  <Blocks:NestedConnectorEnd xmi:id="_6BCL0ubfEfGP-dqCs_iRcA" base_Element="_6BCL0ObfEfGP-dqCs_iRcA" propertyPath="_qPfbIObeEfGP-dqCs_iRcA" base_ConnectorEnd="_6BCL0ObfEfGP-dqCs_iRcA"/>
-  <Blocks:NestedConnectorEnd xmi:id="_6BCy4ObfEfGP-dqCs_iRcA" base_Element="_6BCL0ebfEfGP-dqCs_iRcA" propertyPath="_tevlYObeEfGP-dqCs_iRcA" base_ConnectorEnd="_6BCL0ebfEfGP-dqCs_iRcA"/>
-  <Blocks:BindingConnector xmi:id="_6BCy4ebfEfGP-dqCs_iRcA" base_Connector="_6BBkwObfEfGP-dqCs_iRcA"/>
-  <Blocks:NestedConnectorEnd xmi:id="_6g9pEubfEfGP-dqCs_iRcA" base_Element="_6g9pEObfEfGP-dqCs_iRcA" propertyPath="_tevlYObeEfGP-dqCs_iRcA" base_ConnectorEnd="_6g9pEObfEfGP-dqCs_iRcA"/>
-  <Blocks:NestedConnectorEnd xmi:id="_6g-QIObfEfGP-dqCs_iRcA" base_Element="_6g9pEebfEfGP-dqCs_iRcA" propertyPath="_zPmwwObeEfGP-dqCs_iRcA" base_ConnectorEnd="_6g9pEebfEfGP-dqCs_iRcA"/>
-  <Blocks:BindingConnector xmi:id="_6g-QIebfEfGP-dqCs_iRcA" base_Connector="_6g7z4ObfEfGP-dqCs_iRcA"/>
-  <Blocks:NestedConnectorEnd xmi:id="_7AdogObfEfGP-dqCs_iRcA" base_Element="_7AdBcebfEfGP-dqCs_iRcA" propertyPath="_wXSf0ObeEfGP-dqCs_iRcA" base_ConnectorEnd="_7AdBcebfEfGP-dqCs_iRcA"/>
-  <Blocks:BindingConnector xmi:id="_7AdogebfEfGP-dqCs_iRcA" base_Connector="_7AcaYObfEfGP-dqCs_iRcA"/>
-  <Blocks:NestedConnectorEnd xmi:id="_8AosEubfEfGP-dqCs_iRcA" base_Element="_8AosEebfEfGP-dqCs_iRcA" propertyPath="_wXSf0ObeEfGP-dqCs_iRcA" base_ConnectorEnd="_8AosEebfEfGP-dqCs_iRcA"/>
-  <Blocks:BindingConnector xmi:id="_8ApTIObfEfGP-dqCs_iRcA" base_Connector="_8And8ObfEfGP-dqCs_iRcA"/>
-  <Blocks:NestedConnectorEnd xmi:id="_8lnBYubfEfGP-dqCs_iRcA" base_Element="_8lnBYObfEfGP-dqCs_iRcA" propertyPath="_wXSf0ObeEfGP-dqCs_iRcA" base_ConnectorEnd="_8lnBYObfEfGP-dqCs_iRcA"/>
-  <Blocks:NestedConnectorEnd xmi:id="_8lnocObfEfGP-dqCs_iRcA" base_Element="_8lnBYebfEfGP-dqCs_iRcA" propertyPath="_zPmwwObeEfGP-dqCs_iRcA" base_ConnectorEnd="_8lnBYebfEfGP-dqCs_iRcA"/>
-  <Blocks:BindingConnector xmi:id="_8lnocebfEfGP-dqCs_iRcA" base_Connector="_8llMMObfEfGP-dqCs_iRcA"/>
-  <Blocks:NestedConnectorEnd xmi:id="_9BYXYubfEfGP-dqCs_iRcA" base_Element="_9BYXYObfEfGP-dqCs_iRcA" propertyPath="_qPfbIObeEfGP-dqCs_iRcA" base_ConnectorEnd="_9BYXYObfEfGP-dqCs_iRcA"/>
-  <Blocks:NestedConnectorEnd xmi:id="_9BY-cObfEfGP-dqCs_iRcA" base_Element="_9BYXYebfEfGP-dqCs_iRcA" propertyPath="_zPmwwObeEfGP-dqCs_iRcA" base_ConnectorEnd="_9BYXYebfEfGP-dqCs_iRcA"/>
-  <Blocks:BindingConnector xmi:id="_9BY-cebfEfGP-dqCs_iRcA" base_Connector="_9BXJQObfEfGP-dqCs_iRcA"/>
-  <Blocks:NestedConnectorEnd xmi:id="_9fNi4ubfEfGP-dqCs_iRcA" base_Element="_9fNi4ObfEfGP-dqCs_iRcA" propertyPath="_zPmwwObeEfGP-dqCs_iRcA" base_ConnectorEnd="_9fNi4ObfEfGP-dqCs_iRcA"/>
-  <Blocks:BindingConnector xmi:id="_9fOJ8ObfEfGP-dqCs_iRcA" base_Connector="_9fMUwObfEfGP-dqCs_iRcA"/>
-  <Blocks:NestedConnectorEnd xmi:id="_AFb-QebgEfGP-dqCs_iRcA" base_Element="_AFbXMObgEfGP-dqCs_iRcA" propertyPath="_zPmwwObeEfGP-dqCs_iRcA" base_ConnectorEnd="_AFbXMObgEfGP-dqCs_iRcA"/>
-  <Blocks:BindingConnector xmi:id="_AFb-QubgEfGP-dqCs_iRcA" base_Connector="_AFaJEObgEfGP-dqCs_iRcA"/>
   <Requirements:DeriveReqt xmi:id="_QiLSUOmlEfGozJ-Gjk-2WA" base_DirectedRelationship="_Qh7asOmlEfGozJ-Gjk-2WA" base_Abstraction="_Qh7asOmlEfGozJ-Gjk-2WA"/>
   <Requirements:DeriveReqt xmi:id="_Xzu0YOmlEfGozJ-Gjk-2WA" base_DirectedRelationship="_XzrxEOmlEfGozJ-Gjk-2WA" base_Abstraction="_XzrxEOmlEfGozJ-Gjk-2WA"/>
   <Requirements:DeriveReqt xmi:id="_iJ-PcOmlEfGozJ-Gjk-2WA" base_DirectedRelationship="_iJ7MIOmlEfGozJ-Gjk-2WA" base_Abstraction="_iJ7MIOmlEfGozJ-Gjk-2WA"/>
@@ -859,4 +1494,74 @@
   <Blocks:NestedConnectorEnd xmi:id="_WvIzF80bRI-5NTfDcMqmQg" base_Element="_ldn4MUg-QQWr6gXHEvA3eQ" propertyPath="_FeRnAuR2EfGjsdib3d454A" base_ConnectorEnd="_ldn4MUg-QQWr6gXHEvA3eQ"/>
   <Requirements:Requirement xmi:id="_WA5mkOyfEfGjK68NFd5ymA" base_NamedElement="_WAk2cOyfEfGjK68NFd5ymA" id="SR-04" text="The gantry arms must never collide with each other" base_Class="_WAk2cOyfEfGjK68NFd5ymA"/>
   <Requirements:Requirement xmi:id="_sTxLsOyfEfGjK68NFd5ymA" base_NamedElement="_sTqeAOyfEfGjK68NFd5ymA" id="SR-05" text="Tops and Bottoms must not be dropped or misaligned" base_Class="_sTqeAOyfEfGjK68NFd5ymA"/>
+  <Requirements:Refine xmi:id="_hVDeOgijWryCUtfcuw777g" base_DirectedRelationship="_yPb6EX1eUnqu8asruRz5nA" base_Abstraction="_yPb6EX1eUnqu8asruRz5nA"/>
+  <Requirements:Refine xmi:id="_HJpYJXVUX_-yJ57pSmoYjg" base_DirectedRelationship="_PyOYnHVzVxCOltrAPRMfug" base_Abstraction="_PyOYnHVzVxCOltrAPRMfug"/>
+  <Requirements:Refine xmi:id="_dg7tGvyEX4CFGRXNJG_4jw" base_DirectedRelationship="_DS8Yl0oKW0WTTshSKHpRSg" base_Abstraction="_DS8Yl0oKW0WTTshSKHpRSg"/>
+  <Requirements:Refine xmi:id="_xLd2DmJeVWqdoSkbCMNpLQ" base_DirectedRelationship="_5VS69fbmUoe1ztVWglKXIQ" base_Abstraction="_5VS69fbmUoe1ztVWglKXIQ"/>
+  <Requirements:Refine xmi:id="_WOTvbt7WUfWypwMD20FYeA" base_DirectedRelationship="_Bw6lZ8AHUYCPDV4a2xVduw" base_Abstraction="_Bw6lZ8AHUYCPDV4a2xVduw"/>
+  <Requirements:Refine xmi:id="_MLuGVOXAXNCOOhGYxqsdTA" base_DirectedRelationship="_OHhzMcFZWPKmdgrxAkPasA" base_Abstraction="_OHhzMcFZWPKmdgrxAkPasA"/>
+  <Requirements:Refine xmi:id="_Ma9tXTxtVVactbAywUGBkA" base_DirectedRelationship="_4dpLmiAqUoaIo_dIfh7fhg" base_Abstraction="_4dpLmiAqUoaIo_dIfh7fhg"/>
+  <Requirements:Refine xmi:id="_BlUi4aDQXXWcTggpIcfSEg" base_DirectedRelationship="_EhucXPlGUbCyd-Hx3Mriug" base_Abstraction="_EhucXPlGUbCyd-Hx3Mriug"/>
+  <Requirements:Refine xmi:id="_VVUt3MiZX5yMOs7SwOXkFQ" base_DirectedRelationship="_8G5LywMuWqawVkXnLNbLlw" base_Abstraction="_8G5LywMuWqawVkXnLNbLlw"/>
+  <Requirements:Refine xmi:id="_VBYZxOVgXZORJHVkA5lUJA" base_DirectedRelationship="_grVkbllPWfuap-tro0itEw" base_Abstraction="_grVkbllPWfuap-tro0itEw"/>
+  <Requirements:Refine xmi:id="_Ot1VtA3_WIaCwDJRpCRHew" base_DirectedRelationship="_tvoRthxgWIedNDgUn0Qr0g" base_Abstraction="_tvoRthxgWIedNDgUn0Qr0g"/>
+  <Requirements:Refine xmi:id="_lTGLIh5cWl2WfDqMFoAj9g" base_DirectedRelationship="_gwp9KYRYWq6q_E3zVyg1tA" base_Abstraction="_gwp9KYRYWq6q_E3zVyg1tA"/>
+  <Requirements:Refine xmi:id="_mGw27MC4XoubVXP290yhCA" base_DirectedRelationship="_cOXwJ0N3W9mqPLRFggQAXw" base_Abstraction="_cOXwJ0N3W9mqPLRFggQAXw"/>
+  <Requirements:Refine xmi:id="_VOx0PlBFXg-pbsHBnV8o_Q" base_DirectedRelationship="_bXnvE_7FVNqHMQZTkF8cdg" base_Abstraction="_bXnvE_7FVNqHMQZTkF8cdg"/>
+  <Requirements:Refine xmi:id="_yQD54hmYVTe5IQSLwMU2EQ" base_DirectedRelationship="_MK-__5HOWAqW7GRH7Re58w" base_Abstraction="_MK-__5HOWAqW7GRH7Re58w"/>
+  <Requirements:Refine xmi:id="_Ozjk1v6fVAqxyf2YD1CMUg" base_DirectedRelationship="_Py69uqH0VBeWyHmm9k-RcA" base_Abstraction="_Py69uqH0VBeWyHmm9k-RcA"/>
+  <Requirements:Refine xmi:id="_m1ZeS-NKWwCSsaQGauVRNQ" base_DirectedRelationship="_caCPVziEUDeN_lE3HFmGTQ" base_Abstraction="_caCPVziEUDeN_lE3HFmGTQ"/>
+  <Requirements:Refine xmi:id="_EWnEiBQ2VHyquYnNJDxmHQ" base_DirectedRelationship="_lyFnY9d6U4-DrJZ-RkM5Uw" base_Abstraction="_lyFnY9d6U4-DrJZ-RkM5Uw"/>
+  <Requirements:Refine xmi:id="_9wC5NXwmX-ak0wECczuvhw" base_DirectedRelationship="_9QB6JDRTXeSrSSK3bhz61A" base_Abstraction="_9QB6JDRTXeSrSSK3bhz61A"/>
+  <Requirements:Refine xmi:id="_AmPIPypYW9WDHhWVv3jqTQ" base_DirectedRelationship="_94xjkANSUJ-wA1iE7si-oQ" base_Abstraction="_94xjkANSUJ-wA1iE7si-oQ"/>
+  <Requirements:Refine xmi:id="_JtrIKMn0XWSp-V2Hdlef8A" base_DirectedRelationship="__JLU4bqrX6eaXtw-xzB-jw" base_Abstraction="__JLU4bqrX6eaXtw-xzB-jw"/>
+  <Requirements:Refine xmi:id="_r9xAYXrYVx6GmGTnNaz5BA" base_DirectedRelationship="_xCVpSlqnU1CzS9IIIlB7rw" base_Abstraction="_xCVpSlqnU1CzS9IIIlB7rw"/>
+  <Requirements:Refine xmi:id="_Rs0tZ7ymU16GeQHCXqAPzA" base_DirectedRelationship="_UjJNvRMqVnW7nnzZUS73HQ" base_Abstraction="_UjJNvRMqVnW7nnzZUS73HQ"/>
+  <Requirements:Refine xmi:id="_QHGjurcOWaeR-Ltvt8vgvg" base_DirectedRelationship="_X_8bbGPYXbyQL9G0rwE82A" base_Abstraction="_X_8bbGPYXbyQL9G0rwE82A"/>
+  <Requirements:Refine xmi:id="_0TBkA2Q9WaaIbOZ9jUzeLA" base_DirectedRelationship="_tbx7zxpfXRyGsrb2QY4g3Q" base_Abstraction="_tbx7zxpfXRyGsrb2QY4g3Q"/>
+  <Blocks:Block xmi:id="_nuYJQObeEfGP-dqCs_iRcA" base_Class="_nuWUEObeEfGP-dqCs_iRcA"/>
+  <ConstraintBlocks:ConstraintBlock xmi:id="_zXWAKIxQX9mIFP3AHqjguA" base_Class="_FI4XXNkwV8ORKAznIbBntg"/>
+  <Requirements:Refine xmi:id="_eqYO5hq2WNKxavvh_W9DWg" base_DirectedRelationship="_4CDz6ZQ3Xy-H513jDOnABg" base_Abstraction="_4CDz6ZQ3Xy-H513jDOnABg"/>
+  <Requirements:Refine xmi:id="_jf4whzChVwub6miJp66KNQ" base_DirectedRelationship="_4OlP4_z4XZWA2_xEvgU5HQ" base_Abstraction="_4OlP4_z4XZWA2_xEvgU5HQ"/>
+  <Requirements:Refine xmi:id="_eAenJ69bW5WKPBCITirOcQ" base_DirectedRelationship="_Q4sEN2ceVtOsccStRdIECg" base_Abstraction="_Q4sEN2ceVtOsccStRdIECg"/>
+  <Requirements:Refine xmi:id="_f6lJ-2SmWG61dwbcnLpu-g" base_DirectedRelationship="_s22fMV_GWwihTqdTzvU30Q" base_Abstraction="_s22fMV_GWwihTqdTzvU30Q"/>
+  <Blocks:NestedConnectorEnd xmi:id="_qxogz7oCVBKt6Car7fShJA" base_Element="_iyGUfGNEVoeCgRiTAahCvg" propertyPath="_qPfbIObeEfGP-dqCs_iRcA" base_ConnectorEnd="_iyGUfGNEVoeCgRiTAahCvg"/>
+  <Blocks:BindingConnector xmi:id="_8CeRmu8EVq-U5K3Ks7E7Gg" base_Connector="_cZ1JSDupVgu8oungmQ8ouA"/>
+  <Blocks:NestedConnectorEnd xmi:id="__2FVp_ZRWbuermO7SE4aKg" base_Element="_jMBT6Z90UfG8Q0g8aelHqw" propertyPath="_qPfbIObeEfGP-dqCs_iRcA" base_ConnectorEnd="_jMBT6Z90UfG8Q0g8aelHqw"/>
+  <Blocks:BindingConnector xmi:id="_ZmsRPQIBXeiZNw5dLb4MBA" base_Connector="_e7NMmNaoW62m5m8JHFp8fQ"/>
+  <Blocks:NestedConnectorEnd xmi:id="_7GNdGf9kVg6UEN_LTDGDIg" base_Element="_JjzVuN9bXsykp9XxAel8bw" propertyPath="_qPfbIObeEfGP-dqCs_iRcA" base_ConnectorEnd="_JjzVuN9bXsykp9XxAel8bw"/>
+  <Blocks:BindingConnector xmi:id="_WBriXHI7X_eNjhKv7h6BQg" base_Connector="_1HjoOZYSXUOhNBEw6Pv7iw"/>
+  <Blocks:NestedConnectorEnd xmi:id="_VsRyrIulW3GX2PQurdlEfg" base_Element="_G51O6J3YVJ6KCoGbLaCL1Q" propertyPath="_qPfbIObeEfGP-dqCs_iRcA" base_ConnectorEnd="_G51O6J3YVJ6KCoGbLaCL1Q"/>
+  <Blocks:BindingConnector xmi:id="_ksIr_498WPGkjdetjWnkBw" base_Connector="_dpuYmig2XEuflMG8vSBCuA"/>
+  <Blocks:NestedConnectorEnd xmi:id="_hB5rEB3IW_GW2CABOHW0Fw" base_Element="_l5QF0lDBWT6ITyzGvl-rKg" propertyPath="_qPfbIObeEfGP-dqCs_iRcA" base_ConnectorEnd="_l5QF0lDBWT6ITyzGvl-rKg"/>
+  <Blocks:BindingConnector xmi:id="_GG2Gpth2V6inkuWTI8srTg" base_Connector="_PlZOgC55XgSSUwHkRnm8UA"/>
+  <Blocks:NestedConnectorEnd xmi:id="_BJ7Z9VpgVHaxnRiqYe3Y9g" base_Element="_7keefnG2XkmK35ropRXXVw" propertyPath="_tevlYObeEfGP-dqCs_iRcA" base_ConnectorEnd="_7keefnG2XkmK35ropRXXVw"/>
+  <Blocks:BindingConnector xmi:id="_WYO68ZY7VGOn38jJIWPWLA" base_Connector="_ry0UY-sNWrykubnAan0uVA"/>
+  <Blocks:NestedConnectorEnd xmi:id="_fNadoWTbXyeswuSNdAXHmg" base_Element="_vNPIpHPoUZiM8k1wt8UkaA" propertyPath="_zPmwwObeEfGP-dqCs_iRcA" base_ConnectorEnd="_vNPIpHPoUZiM8k1wt8UkaA"/>
+  <Blocks:BindingConnector xmi:id="_hI65W_gFVVm71wRiReW4Wg" base_Connector="_jqt4iQDEXRmbjnsDm1YyPw"/>
+  <Blocks:NestedConnectorEnd xmi:id="_b4nb9ssNV7SwCoi9jwq8PA" base_Element="_h9ZmFloUV6OGU4XnliyVqg" propertyPath="_tevlYObeEfGP-dqCs_iRcA" base_ConnectorEnd="_h9ZmFloUV6OGU4XnliyVqg"/>
+  <Blocks:BindingConnector xmi:id="_kLvQPr3eX_ug9JzbCcjBFg" base_Connector="_mrm2NNiIXtifNN9XSlOEng"/>
+  <Blocks:NestedConnectorEnd xmi:id="_gU8TsLDpVhuaAqxnydZDCQ" base_Element="_vvFD57RrVNydraLcd0NSew" propertyPath="_wXSf0ObeEfGP-dqCs_iRcA" base_ConnectorEnd="_vvFD57RrVNydraLcd0NSew"/>
+  <Blocks:BindingConnector xmi:id="_n_Dz5GLsWj-K8XIEPT9vYA" base_Connector="_sgcIgYeeUoGfXa4fU10LeA"/>
+  <Blocks:NestedConnectorEnd xmi:id="_a-fPieI-XeqYOQ5xBHbzCQ" base_Element="_iImhEaxDXRiPDfCfBNoemg" propertyPath="_zPmwwObeEfGP-dqCs_iRcA" base_ConnectorEnd="_iImhEaxDXRiPDfCfBNoemg"/>
+  <Blocks:BindingConnector xmi:id="_1s2PdjYDUj6lnUhJbodS7A" base_Connector="_MBtgg6i4XqSNATIuDrki5A"/>
+  <Blocks:NestedConnectorEnd xmi:id="_HcPAXn6xWCitLPpqwZ6Htg" base_Element="_mz6gId6dVyGrWXmvCP_PYQ" propertyPath="_wXSf0ObeEfGP-dqCs_iRcA" base_ConnectorEnd="_mz6gId6dVyGrWXmvCP_PYQ"/>
+  <Blocks:BindingConnector xmi:id="_bEeuchfaXKKZohu9XqIfug" base_Connector="_gs6eWDrqV9ysOLwYO8dc5A"/>
+  <Blocks:NestedConnectorEnd xmi:id="_Cg41sGocVjKfZCxDLL4AGA" base_Element="_BDsxM5uEV-e7hV-ayHEfEg" propertyPath="_wXSf0ObeEfGP-dqCs_iRcA" base_ConnectorEnd="_BDsxM5uEV-e7hV-ayHEfEg"/>
+  <Blocks:NestedConnectorEnd xmi:id="_DUZXUxk9WQGY_KR_Q3kRyg" base_Element="_L0fbWfHiUJW12f_zetvI2Q" propertyPath="_zPmwwObeEfGP-dqCs_iRcA" base_ConnectorEnd="_L0fbWfHiUJW12f_zetvI2Q"/>
+  <Blocks:BindingConnector xmi:id="_RyJ_wjR1VsmzAGozZxIqcw" base_Connector="_7pTaoHEBWym0_FgNHldbWA"/>
+  <Blocks:NestedConnectorEnd xmi:id="_rD1ARBoxWleQHDj-LupTEQ" base_Element="_1xHqP2R9WCOgxAf0P4QFvQ" propertyPath="_zPmwwObeEfGP-dqCs_iRcA" base_ConnectorEnd="_1xHqP2R9WCOgxAf0P4QFvQ"/>
+  <Blocks:BindingConnector xmi:id="_NGhJat-kXCqpmNfX-HXtLw" base_Connector="_wd7aCrTqUNeOtJ1NroZV0g"/>
+  <Blocks:NestedConnectorEnd xmi:id="_q8PC5KiTXgeXJ8MRbTqbGQ" base_Element="_8dWn-94AWK2fmFA2rh7LRw" propertyPath="_zPmwwObeEfGP-dqCs_iRcA" base_ConnectorEnd="_8dWn-94AWK2fmFA2rh7LRw"/>
+  <Blocks:BindingConnector xmi:id="_DzDeUkf-Ufax7LDexno8AA" base_Connector="_QsX_dxo2Vnim5mrwu4JzGA"/>
+  <Blocks:NestedConnectorEnd xmi:id="_T27hU49mXDeBzRL89DeQsA" base_Element="_PyJRuGnjVXCDoERvTAusqg" propertyPath="_e2Ii-OPXUralAY6g_tv1pg" base_ConnectorEnd="_PyJRuGnjVXCDoERvTAusqg"/>
+  <Blocks:BindingConnector xmi:id="_jSLjhFq9ViyNGNkgMleziA" base_Connector="_2AFjINd1U-KWCK22fc7eVg"/>
+  <Blocks:NestedConnectorEnd xmi:id="_ys8dD3KnVNueE-Yy9VaLHg" base_Element="_OzBPeBMFUmOsUYwuOKCsow" propertyPath="_e2Ii-OPXUralAY6g_tv1pg" base_ConnectorEnd="_OzBPeBMFUmOsUYwuOKCsow"/>
+  <Blocks:BindingConnector xmi:id="_BkUJ7R6VVpSZt3zLlik6TA" base_Connector="_1V_paPhbXQq9lFs9MYlB0Q"/>
+  <Blocks:NestedConnectorEnd xmi:id="_Xc2pTdnPUz2JEVMaSx-6pg" base_Element="_j19KvGHzX3anj0ybHDjpig" propertyPath="_e2Ii-OPXUralAY6g_tv1pg" base_ConnectorEnd="_j19KvGHzX3anj0ybHDjpig"/>
+  <Blocks:BindingConnector xmi:id="_MBiR8ELvUvy-Mgn9qlZTiA" base_Connector="_-HUtjPbSUUqTGThkOrs4ww"/>
+  <Blocks:NestedConnectorEnd xmi:id="_kX4SFGKKVzKvNRlFtb4nlQ" base_Element="_S6hlnE4jVKSEdMR8faPvNA" propertyPath="_e2Ii-OPXUralAY6g_tv1pg" base_ConnectorEnd="_S6hlnE4jVKSEdMR8faPvNA"/>
+  <Blocks:BindingConnector xmi:id="_fDD-2rfSVGuce8wt_6qBmw" base_Connector="_LEm_29QxXyKqK7nkCHqRNg"/>
+  <Blocks:NestedConnectorEnd xmi:id="_qC8EIAVxVweOONXgvB_GDQ" base_Element="_J4YTsPJ4VRiK_Dk3AdKdnQ" propertyPath="_e2Ii-OPXUralAY6g_tv1pg" base_ConnectorEnd="_J4YTsPJ4VRiK_Dk3AdKdnQ"/>
+  <Blocks:BindingConnector xmi:id="_LnOnVp--UF2P6WCmHXWnfA" base_Connector="_GHiZJ357XmGr7psWhZXvfA"/>
 </xmi:XMI>
