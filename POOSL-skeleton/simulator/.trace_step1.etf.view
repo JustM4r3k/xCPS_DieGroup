@@ -1,0 +1,29 @@
+showClaims : true
+showEvents : true
+showClaimEvents : false
+showDependencies : true
+showSignals : true
+showTimeSeries : true
+showSignalMarkers : true
+activityView : false
+claimScaling : RESOURCE_AMOUNT
+sortAlphabetic : true
+rowOrder : 
+showClaimLabels : false
+useChartSpecificFontSize : false
+chartFontScale : 1.0
+autoScaleMeasurements : true
+claimGrouping : name
+eventGrouping : name
+claimColoring : pid
+eventColoring : event
+customColorPalette : 
+multiColorAttributes : 
+claimFiltering : 
+eventFiltering : 
+dependencyFiltering : 
+resourceFiltering : 
+signalFiltering : 
+timeSeriesFiltering : 
+rangeX : 0.0 ; 255.28545
+rangeY : 0.0 ; 22.500000000000004

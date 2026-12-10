@@ -5,7 +5,7 @@ import "vxcps-platform.poosl"
 // (1) Set your application here.
 // (2) Ensure that the platform parameters of VxCPS are appropriate: in the vxcspsconfiguration.yaml file
 // (3) Run this file as a POOSL simulation with the vxcps-trace.ini file using the run_poosl.py script.
-import "a1-load-bottoms.poosl"
+import "a3-full-batch.poosl"
 
 cluster class Everything(p : ModelParameters)
 ports
